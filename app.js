@@ -6,28 +6,26 @@
 const CITY_CONFIG = {
   shanghai: {
     id: 'shanghai',
-    title: 'Shanghai 3D',
-    flag: '🇨🇳',
+    title: 'TravelApp',
     country: 'Shanghai',
     view: { center: [121.494, 31.228], zoom: 13.4, pitch: 62, bearing: -24 },
-    metroFare: '~3–7 ¥',
+    metroFare: '~3 à 7 ¥',
     taxiLabel: 'Didi',
     taxiEstimate: (km) => {
       const min = Math.max(16, Math.round(14 + Math.max(0, km - 3) * 2.5));
-      return `Didi estimé ~${min}–${Math.round(min * 1.3)} ¥`;
+      return `Didi estimé ~${min} à ${Math.round(min * 1.3)} ¥`;
     }
   },
   seoul: {
     id: 'seoul',
-    title: 'Séoul 3D',
-    flag: '🇰🇷',
+    title: 'TravelApp',
     country: 'Seoul',
     view: { center: [127.008, 37.535], zoom: 12.6, pitch: 58, bearing: -14 },
-    metroFare: '~1 400–2 000 ₩',
+    metroFare: '~1 400 à 2 000 ₩',
     taxiLabel: 'Uber / Kakao T',
     taxiEstimate: (km) => {
       const min = Math.max(4800, Math.round((4800 + Math.max(0, km - 1.6) * 1050) / 500) * 500);
-      return `Taxi estimé ~${min.toLocaleString('fr-FR')}–${Math.round(min * 1.25 / 500) * 500} ₩`;
+      return `Taxi estimé ~${min.toLocaleString('fr-FR')} à ${Math.round(min * 1.25 / 500) * 500} ₩`;
     }
   }
 };
@@ -35,40 +33,40 @@ const CITY_CONFIG = {
 const MAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/liberty';
 
 const CATEGORIES = {
-  all: { label: 'Tous', emoji: '✨', color: '#38bdf8' },
-  hotel: { label: 'Hôtel', emoji: '🏨', color: '#8b5cf6' },
-  airport: { label: 'Aéroport', emoji: '✈️', color: '#0ea5e9' },
-  halal: { label: 'Restos Halal', emoji: '🍽️', color: '#16a34a' },
-  food: { label: 'Restos & Bars', emoji: '🥢', color: '#f97316' },
-  cafe: { label: 'Cafés & Thé', emoji: '☕', color: '#d97706' },
-  christmas: { label: 'Noël (Déc.)', emoji: '🎄', color: '#dc2626' },
-  sight: { label: 'Visites & Photo', emoji: '🏮', color: '#10b981' },
-  mosque: { label: 'Mosquées', emoji: '🕌', color: '#059669' },
-  park: { label: 'Parcs & Musées', emoji: '🎢', color: '#ec4899' },
-  shopping: { label: 'Shopping & Malls', emoji: '🛍️', color: '#f43f5e' },
-  spa: { label: 'Spas & Massage', emoji: '🧖', color: '#a855f7' },
-  daytrip: { label: 'Alentours', emoji: '🚄', color: '#14b8a6' }
+  all: { label: 'Tous', emoji: '•', color: '#007aff' },
+  hotel: { label: 'Hôtel', emoji: '🏨', color: '#5856d6' },
+  airport: { label: 'Aéroport', emoji: '✈️', color: '#007aff' },
+  halal: { label: 'Restos Halal', emoji: '🍽️', color: '#28a745' },
+  food: { label: 'Restos & Bars', emoji: '🥢', color: '#ff9500' },
+  cafe: { label: 'Cafés & Thé', emoji: '☕', color: '#a27246' },
+  christmas: { label: 'Noël', emoji: '🎄', color: '#ff3b30' },
+  sight: { label: 'Visites', emoji: '🏮', color: '#00a878' },
+  mosque: { label: 'Mosquées', emoji: '🕌', color: '#1b8a5a' },
+  park: { label: 'Parcs & Musées', emoji: '🎢', color: '#ff2d55' },
+  shopping: { label: 'Shopping', emoji: '🛍️', color: '#e63973' },
+  spa: { label: 'Spas', emoji: '♨️', color: '#af52de' },
+  daytrip: { label: 'Excursions', emoji: '🚄', color: '#00897b' }
 };
 
 const ALWAYS_SHOW_LABEL_CATEGORIES = new Set(['hotel', 'airport', 'daytrip']);
 
 const DAY_PLANS = {
   shanghai: [
-    { id: '0', short: 'Arr. 21', title: 'Lun 21 déc · Arrivée SHA T2 (16h55)', summary: 'Vol CA934 → Pékin T3 → CA1521 · Check-in Yihotel + 1ère skyline Pudong' },
-    { id: '1', short: 'J1 · 22', title: 'Mar 22 déc · Disneyland Shanghai', summary: '🏰 Journée Disney en semaine (Early Entry : Zootopia, TRON, Pirates) + Disneytown' },
-    { id: '2', short: 'J2 · 23', title: 'Mer 23 déc · Resto Capsules & Bund', summary: '🚀 No. 3 Warehouse (10h15) · Nanjing Rd · LV The Louis · The Bund & North Bund' },
-    { id: '3', short: 'J3 · 24 🎄', title: 'Jeu 24 déc · Réveillon & Banquet Impérial', summary: '🏮 Yu Garden · Marché Noël Rockbund · The Roof · 🎭 Banquet Impérial en Hanfu' },
-    { id: '4', short: 'J4 · 25', title: 'Ven 25 déc · Concession Française', summary: '🌿 Wukang Rd · Anfu Rd · Haus Nowhere · 13DE MARZO · Apoli · Jing\'an · Huxi Mosque' },
-    { id: '5', short: 'J5 · 26', title: 'Sam 26 déc · Canaux Zhujiajiao & Xintiandi', summary: '🚣 Zhujiajiao (barques & canaux) · Tianzifang · Xintiandi · Zhangyuan · Haidilao' },
-    { id: '6', short: 'J6 · 27', title: 'Dim 27 déc · Pudong, Serre & Tour Perle', summary: '🏙️ Greenhouse Garden · teamLab · Tour de la Perle (16h) / Shanghai Tower · 1000 Trees' },
-    { id: '7', short: 'J7 · 28 ✈️', title: 'Lun 28 déc · Spa YANG → Vol KE894 (01h30)', summary: '🛍️ Fake Market & Lunettes · 🧖 YANG Space Spa (16h30–21h30) → Didi PVG T1' }
+    { id: '0', short: 'Arr. 21', title: 'Lun 21 déc · Arrivée SHA T2 (16h55)', summary: 'Vol CA934 via Pékin T3, CA1521, check-in Yihotel et première skyline à Pudong' },
+    { id: '1', short: 'J1 · 22', title: 'Mar 22 déc · Disneyland Shanghai', summary: 'Journée Disney en semaine (Early Entry : Zootopia, TRON, Pirates) et Disneytown' },
+    { id: '2', short: 'J2 · 23', title: 'Mer 23 déc · No. 3 Warehouse & Bund', summary: 'No. 3 Warehouse à 10h15, Nanjing Rd, LV The Louis, The Bund et North Bund' },
+    { id: '3', short: 'J3 · 24', title: 'Jeu 24 déc · Réveillon & Banquet Impérial', summary: 'Yu Garden, marché de Noël Rockbund, The Roof et Banquet Impérial en Hanfu' },
+    { id: '4', short: 'J4 · 25', title: 'Ven 25 déc · Concession Française', summary: 'Wukang Rd, Anfu Rd, Uniqlo Flagship, Haus Nowhere, 13DE MARZO, Apoli et Jing\'an' },
+    { id: '5', short: 'J5 · 26', title: 'Sam 26 déc · Zhujiajiao & Xintiandi', summary: 'Canaux et barques à Zhujiajiao, puis Tianzifang, Xintiandi, Zhangyuan et Haidilao' },
+    { id: '6', short: 'J6 · 27', title: 'Dim 27 déc · Pudong & Tour Perle', summary: 'Greenhouse Garden, teamLab, Taikoo Li Qiantan, Tour de la Perle (16h) et 1000 Trees' },
+    { id: '7', short: 'J7 · 28', title: 'Lun 28 déc · Spa YANG puis vol 01h30', summary: 'Fake Market et lunettes, YANG Space Spa (16h30-21h30), puis Didi vers PVG T1 (KE894)' }
   ],
   seoul: [
-    { id: '1', short: 'J1 · 29 ✈️', title: 'Mar 29 déc · Arrivée 04h30 + Spa & Gangnam', summary: 'Bus 6009 → Hotel Tirol · ♨️ Club K Spa 24h · COEX Library · Terarosa · Gangnam' },
-    { id: '2', short: 'J2 · 30', title: 'Mer 30 déc · Palais, Hanok & Lanternes', summary: '🏯 Gyeongbokgung · Bukchon · Seosulla-gil & Ikseon-dong · Noël Gwanghwamun & Cheonggyecheon' },
-    { id: '3', short: 'J3 · 31 🎉', title: 'Jeu 31 déc · Myeongdong & Réveillon !', summary: '🎄 Myeongdong (Olive Young, Shinsegae, T-Money gratuite) · N Seoul Tower · Nouvel An' },
-    { id: '4', short: 'J4 · 1er', title: 'Ven 1er janv · Seongsu & Itaewon', summary: '☕ Seongsu (Seoul Forest, cafés viraux) · 🕌 Mosquée Centrale & Restos Halal Itaewon' },
-    { id: '5', short: 'J5 · 2 🎿', title: 'Sam 2 janv · Ski OU Hongdae + Spa Luxe', summary: '🎿 Option Ski (Elysian/Vivaldi) OU Hongdae + Aquafield · ⚠️ Vol 3 janv 08h40 ICN T1' }
+    { id: '1', short: 'J1 · 29', title: 'Mar 29 déc · Arrivée 04h30 & Gangnam', summary: 'Bus 6009 vers Hotel Tirol, Club K Spa 24h, Garosu-gil, Shinsegae/Goto Mall et COEX' },
+    { id: '2', short: 'J2 · 30', title: 'Mer 30 déc · Palais, Hanok & Lanternes', summary: 'Gyeongbokgung, Bukchon, Seosulla-gil, Ikseon-dong, Gwanghwamun et Cheonggyecheon' },
+    { id: '3', short: 'J3 · 31', title: 'Jeu 31 déc · Myeongdong & Réveillon', summary: 'Myeongdong (Olive Young, Musinsa, Uniqlo, Shinsegae), N Seoul Tower et Nouvel An' },
+    { id: '4', short: 'J4 · 1er', title: 'Ven 1er janv · Seongsu & Itaewon', summary: 'Seongsu (Seoul Forest, Olive Young N, cafés), Mosquée Centrale et restos halal Itaewon' },
+    { id: '5', short: 'J5 · 2', title: 'Sam 2 janv · Ski ou Hongdae + The Hyundai', summary: 'Option Ski (Elysian/Vivaldi) ou Hongdae, The Hyundai Seoul et Aquafield. Vol 3 janv 08h40 ICN T1' }
   ]
 };
 
@@ -142,7 +140,7 @@ const elRouteModeBtns = Array.from(document.querySelectorAll('.route-mode-btn'))
 
 const isMobileViewport = window.innerWidth <= 820;
 
-// Initialize MapLibre GL JS (OpenFreeMap Liberty 3D — 100% free, zero token, iOS-safe!)
+// Initialize MapLibre GL JS (OpenFreeMap Liberty 3D, 100% free, zero token, iOS-safe)
 const map = new maplibregl.Map({
   container: 'map',
   style: MAP_STYLE_URL,
@@ -376,8 +374,8 @@ function ensureMetroLayers() {
       state.stationPopup = new maplibregl.Popup({ offset: 10 })
         .setLngLat(coords)
         .setHTML(
-          `<div style="font-weight:700;font-size:13px;">🚇 ${escapeHtml(props.name)}</div>
-           <div style="font-size:11.5px;color:#94a3b8;margin:2px 0 6px;">${escapeHtml(props.cn)}</div>
+          `<div style="font-weight:700;font-size:13px;">${escapeHtml(props.name)}</div>
+           <div style="font-size:11.5px;color:#6e6e73;margin:2px 0 6px;">${escapeHtml(props.cn)}</div>
            <div style="display:flex;flex-wrap:wrap;gap:4px;">${badges}</div>`
         )
         .addTo(map);
@@ -822,7 +820,7 @@ function renderDayFilters() {
 
   const allBtn = document.createElement('button');
   allBtn.className = `day-pill ${state.activeDay === 'all' ? 'active' : ''}`;
-  allBtn.textContent = '📅 Tous les jours';
+  allBtn.textContent = 'Tous les jours';
   allBtn.addEventListener('click', () => {
     state.activeDay = 'all';
     renderDayFilters();
@@ -835,7 +833,7 @@ function renderDayFilters() {
     const btn = document.createElement('button');
     btn.className = `day-pill ${state.activeDay === d.id ? 'active' : ''}`;
     btn.textContent = d.short;
-    btn.title = `${d.title} — ${d.summary}`;
+    btn.title = `${d.title} : ${d.summary}`;
     btn.addEventListener('click', () => {
       state.activeDay = state.activeDay === d.id ? 'all' : d.id;
       if (state.activeDay !== 'all') {
@@ -906,7 +904,7 @@ function renderMarkers() {
     const alwaysLabel = ALWAYS_SHOW_LABEL_CATEGORIES.has(place.category) || place.id === 'shanghai-disneyland';
     el.className = `custom-marker${alwaysLabel ? ' always-label' : ''}`;
     el.dataset.id = place.id;
-    el.title = `${place.name} — ${place.type || cat.label}`;
+    el.title = `${place.name} (${place.type || cat.label})`;
     el.innerHTML = `
       <div class="marker-pin" style="background:${cat.color}">
         <span>${cat.emoji}</span>
@@ -944,7 +942,7 @@ function renderList() {
 
   elPlacesList.innerHTML = '';
   if (filtered.length === 0) {
-    elPlacesList.innerHTML = `<div style="padding:20px;text-align:center;color:#94a3b8;font-size:13px;">Aucun lieu trouvé.</div>`;
+    elPlacesList.innerHTML = `<div style="padding:24px;text-align:center;color:#6e6e73;font-size:13px;">Aucun lieu trouvé.</div>`;
     return;
   }
 
@@ -967,8 +965,8 @@ function renderList() {
         ${place.localName ? `<div class="place-local">${escapeHtml(place.localName)}</div>` : ''}
         <div class="place-sub">
           <span class="type-pill">${escapeHtml(typeLabel)}</span>
-          ${state.nearbyMode && state.userLocation ? `<span class="distance-pill">📍 ${escapeHtml(formatDistanceFromUser(place.coords))}</span>` : ''}
-          ${place.day !== null && place.day !== undefined && place.day !== '' ? `<span class="day-badge">📅 ${escapeHtml((getDayMeta(place.city || 'shanghai', place.day) || {}).short || 'J' + place.day)}</span>` : ''}
+          ${state.nearbyMode && state.userLocation ? `<span class="distance-pill">${escapeHtml(formatDistanceFromUser(place.coords))}</span>` : ''}
+          ${place.day !== null && place.day !== undefined && place.day !== '' ? `<span class="day-badge">${escapeHtml((getDayMeta(place.city || 'shanghai', place.day) || {}).short || 'J' + place.day)}</span>` : ''}
           ${place.neighborhood ? `<span>${escapeHtml(place.neighborhood)}</span>` : ''}
         </div>
       </div>
@@ -1034,14 +1032,14 @@ function showDetailCard(place) {
     const badges = st.lines
       .map((lid) => {
         const line = state.metro.lineMap[lid];
-        return `<span class="line-badge" style="background:${line ? line.color : '#38bdf8'}">${escapeHtml(lid)}</span>`;
+        return `<span class="line-badge" style="background:${line ? line.color : '#007aff'}">${escapeHtml(lid)}</span>`;
       })
       .join('');
     nearestHtml = `
       <div class="nearest-metro-box">
         <span>🚇 <strong>${escapeHtml(st.name)}</strong> (${escapeHtml(st.cn)})</span>
         ${badges}
-        <span style="color:#94a3b8;">· ~${st.walkMin} min à pied</span>
+        <span style="color:#6e6e73;">· ~${st.walkMin} min à pied</span>
       </div>
     `;
   }
@@ -1054,18 +1052,17 @@ function showDetailCard(place) {
 
   elDetailBody.innerHTML = `
     <div class="detail-badge" style="background:${cat.color}">
-      <span>${cat.emoji}</span>
       <span>${escapeHtml(typeLabel)}${place.neighborhood ? ` · ${escapeHtml(place.neighborhood)}` : ''}</span>
     </div>
-    ${dayMeta ? `<div style="margin-top:6px;"><span class="day-badge">📅 ${escapeHtml(dayMeta.title)}</span></div>` : ''}
+    ${dayMeta ? `<div style="margin-bottom:6px;"><span class="day-badge">${escapeHtml(dayMeta.title)}</span></div>` : ''}
     <h2 class="detail-title">${escapeHtml(place.name)}</h2>
     ${place.localName ? `<div class="detail-local">${escapeHtml(place.localName)}</div>` : ''}
-    ${place.address ? `<div class="detail-address">📍 ${escapeHtml(place.address)}</div>` : ''}
+    ${place.address ? `<div class="detail-address">${escapeHtml(place.address)}</div>` : ''}
     ${
       place.price || place.practical
         ? `<div class="detail-info-grid">
-            ${place.price ? `<div>💶 <strong>Prix :</strong> ${escapeHtml(place.price)}</div>` : ''}
-            ${place.practical ? `<div>⏰ <strong>Infos :</strong> ${escapeHtml(place.practical)}</div>` : ''}
+            ${place.price ? `<div><strong>Prix :</strong> ${escapeHtml(place.price)}</div>` : ''}
+            ${place.practical ? `<div><strong>Infos :</strong> ${escapeHtml(place.practical)}</div>` : ''}
           </div>`
         : ''
     }
@@ -1073,14 +1070,14 @@ function showDetailCard(place) {
     ${place.description ? `<p class="detail-desc">${escapeHtml(place.description)}</p>` : ''}
     ${
       place.tags && place.tags.length
-        ? `<div class="detail-tags">${place.tags.map((t) => `<span class="detail-tag">#${escapeHtml(t)}</span>`).join('')}</div>`
+        ? `<div class="detail-tags">${place.tags.map((t) => `<span class="detail-tag">${escapeHtml(t)}</span>`).join('')}</div>`
         : ''
     }
     <div class="detail-actions">
-      ${state.userLocation ? `<button id="detail-from-me-btn" class="action-btn primary">📍 Depuis ma position</button>` : ''}
-      ${!isHotel && hotel ? `<button id="detail-from-hotel-btn" class="action-btn${state.userLocation ? '' : ' primary'}">🏨 Trajet depuis mon hôtel</button>` : ''}
-      <button id="detail-measure-btn" class="action-btn">🧭 Itinéraire depuis ici</button>
-      <button id="detail-copy-cn" class="action-btn">📋 Copier adresse ${cityCfg.flag}</button>
+      ${state.userLocation ? `<button id="detail-from-me-btn" class="action-btn primary">Depuis ma position</button>` : ''}
+      ${!isHotel && hotel ? `<button id="detail-from-hotel-btn" class="action-btn${state.userLocation ? '' : ' primary'}">Depuis l'hôtel</button>` : ''}
+      <button id="detail-measure-btn" class="action-btn">Itinéraire</button>
+      <button id="detail-copy-cn" class="action-btn">Copier l'adresse</button>
       ${
         naverUrl
           ? `<a class="action-btn" href="${naverUrl}" target="_blank" rel="noopener">Naver Map</a>`
@@ -1088,7 +1085,7 @@ function showDetailCard(place) {
       }
       ${
         place.tiktokUrl
-          ? `<a class="action-btn tiktok" href="${escapeAttr(place.tiktokUrl)}" target="_blank" rel="noopener">🎵 TikTok</a>`
+          ? `<a class="action-btn tiktok" href="${escapeAttr(place.tiktokUrl)}" target="_blank" rel="noopener">TikTok</a>`
           : ''
       }
       <a class="action-btn" href="${gmapsUrl}" target="_blank" rel="noopener">Google Maps</a>
@@ -1187,7 +1184,7 @@ async function renderRoute() {
     elMeasureContent.innerHTML = `
       <div class="measure-endpoints">
         <div><strong>Départ :</strong> ${escapeHtml(a.name)}</div>
-        <div style="color:#94a3b8;"><strong>Arrivée :</strong> clique sur une destination sur la carte ou dans la liste…</div>
+        <div style="color:#6e6e73;"><strong>Arrivée :</strong> sélectionnez une destination sur la carte ou dans la liste.</div>
       </div>
     `;
     return;
@@ -1232,7 +1229,7 @@ async function renderRoute() {
             <div class="route-summary-sub">${km.toFixed(0)} km · hors réseau métro de Shanghai</div>
           </div>
         </div>
-        <div class="measure-note">Prends le métro (Ligne 2 ou 10) jusqu'à <strong>Hongqiao Railway Station</strong> puis le train G (~25–60 min).</div>
+        <div class="measure-note">Prenez le métro (Ligne 2 ou 10) jusqu'à <strong>Hongqiao Railway Station</strong> puis le train G (~25 à 60 min).</div>
         <div class="route-external-row">
           <a class="action-btn" href="${gmapsDirUrl}" target="_blank" rel="noopener">Voir sur Google Maps ↗</a>
         </div>
@@ -1284,7 +1281,7 @@ async function renderRoute() {
       stepsHtml.push(`
         <div class="metro-step">
           <span>✨</span>
-          <div>Les deux lieux partagent la même station — mieux vaut y aller <strong>à pied</strong> !</div>
+          <div>Les deux lieux partagent la même station, le plus rapide est d'y aller <strong>à pied</strong>.</div>
         </div>
       `);
     } else {
@@ -1297,8 +1294,8 @@ async function renderRoute() {
             <span class="line-badge" style="background:${leg.line.color}">${escapeHtml(leg.lineId)}</span>
             <div>
               <strong>${escapeHtml(leg.line.name)}</strong> · ${stops} arrêt${stops > 1 ? 's' : ''}<br/>
-              <span style="color:#94a3b8;">${escapeHtml(fromSt.name)} → ${escapeHtml(toSt.name)}</span>
-              ${idx < res.legs.length - 1 ? `<br/><span style="color:#38bdf8;">🔄 Correspondance à ${escapeHtml(toSt.name)}</span>` : ''}
+              <span style="color:#6e6e73;">${escapeHtml(fromSt.name)} → ${escapeHtml(toSt.name)}</span>
+              ${idx < res.legs.length - 1 ? `<br/><span style="color:#007aff;font-weight:600;">Correspondance à ${escapeHtml(toSt.name)}</span>` : ''}
             </div>
           </div>
         `);
@@ -1334,7 +1331,7 @@ async function renderRoute() {
   // Driving (Didi/Taxi) or Walking via OSRM live street routing
   elMeasureContent.innerHTML = `
     ${endpointsHtml}
-    <div style="padding:12px 0;color:#94a3b8;">Calcul du vrai itinéraire sur les rues de Shanghai…</div>
+    <div style="padding:12px 0;color:#6e6e73;">Calcul de l'itinéraire en cours...</div>
   `;
 
   const reqMode = state.routeMode;
@@ -1539,13 +1536,13 @@ map.on('click', () => {
 const DIET_CARDS = {
   zh: {
     big: '我不吃猪肉，也不要猪油。\n请推荐海鲜、鱼或素菜，谢谢！',
-    badge: '🚫 不要猪肉 · 不要猪油 (No Pork · No Lard)',
-    fr: '« Je ne mange pas de porc et pas de saindoux (graisse de porc). Pouvez-vous me recommander des plats aux fruits de mer, au poisson ou végétariens ? Merci ! »'
+    badge: '不要猪肉 · 不要猪油 (No Pork, No Lard)',
+    fr: '« Je ne mange pas de porc et pas de saindoux (graisse de porc). Pouvez-vous me recommander des plats aux fruits de mer, au poisson ou végétariens ? Merci. »'
   },
   ko: {
     big: '돼지고기와 돼지기름은 못 먹어요.\n해산물, 생선, 또는 채식 메뉴 추천해 주세요!',
-    badge: '🚫 돼지고기 X · 돼지기름 X (No Pork · No Lard)',
-    fr: '« Je ne mange pas de porc ni de graisse de porc. Pouvez-vous me recommander des plats aux fruits de mer, au poisson ou végétariens ? Merci ! »'
+    badge: '돼지고기 X · 돼지기름 X (No Pork, No Lard)',
+    fr: '« Je ne mange pas de porc ni de graisse de porc. Pouvez-vous me recommander des plats aux fruits de mer, au poisson ou végétariens ? Merci. »'
   }
 };
 
@@ -1598,8 +1595,8 @@ function updateNearbyBanner() {
   if (elLocateMe) elLocateMe.classList.add('active');
   if (elNearbyStatus) {
     elNearbyStatus.textContent = state.userLocationSimulated
-      ? '📍 Test autour de ton hôtel (hors Chine/Corée)'
-      : '📍 GPS en direct · Trié du plus proche au plus loin';
+      ? 'Aperçu autour de votre hôtel (hors Chine/Corée)'
+      : 'GPS en direct · Trié par distance';
   }
   elNearbyChips.forEach((btn) =>
     btn.classList.toggle('active', btn.dataset.cat === state.activeCategory)
@@ -1656,11 +1653,11 @@ function activateNearbyMode() {
   };
 
   if (!navigator.geolocation) {
-    fallbackToHotel('📍 GPS indisponible : simulation autour de ton hôtel !');
+    fallbackToHotel('GPS indisponible : aperçu autour de votre hôtel.');
     return;
   }
 
-  showToast('📍 Recherche de ta position GPS...', 2000);
+  showToast('Localisation en cours...', 2000);
   navigator.geolocation.getCurrentPosition(
     (pos) => {
       const gps = [pos.coords.longitude, pos.coords.latitude];
@@ -1670,13 +1667,13 @@ function activateNearbyMode() {
       if (distSh <= 120) {
         if (state.activeCity !== 'shanghai') switchCity('shanghai');
         applyNearbyLocation(gps, false, true);
-        showToast('📍 Position GPS détectée à Shanghai !');
+        showToast('Position détectée à Shanghai');
       } else if (distSl <= 120) {
         if (state.activeCity !== 'seoul') switchCity('seoul');
         applyNearbyLocation(gps, false, true);
-        showToast('📍 Position GPS détectée à Séoul !');
+        showToast('Position détectée à Séoul');
       } else {
-        fallbackToHotel('📍 Tu es hors Chine/Corée : simulation autour de ton hôtel (sur place, ton vrai GPS prendra le relais !)');
+        fallbackToHotel('Hors Chine/Corée : aperçu autour de votre hôtel. Sur place, votre GPS prendra le relais.');
         return;
       }
 

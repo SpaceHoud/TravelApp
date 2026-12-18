@@ -3,58 +3,73 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Voyage 3D — Shanghai &amp; Séoul</title>
-  <meta name="description" content="Carte interactive 3D de Shanghai et Séoul pour préparer notre voyage de décembre (Paris → Shanghai → Séoul → Paris)." />
-  <meta name="theme-color" content="#0f172a" />
+  <title>TravelApp</title>
+  <meta name="description" content="TravelApp : carte 3D interactive, programme par jour, métro et repères autour de vous pour Shanghai et Séoul." />
+  <meta name="theme-color" content="#f5f5f7" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Shanghai &amp; Séoul" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="TravelApp" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=20261218f" />
+  <link rel="stylesheet" href="./style.css?v=20261218g" />
 </head>
 <body>
   <div id="app">
     <!-- Map Container -->
-    <div id="map" aria-label="Carte interactive 3D de Shanghai"></div>
+    <div id="map" aria-label="Carte 3D interactive TravelApp"></div>
 
-    <!-- Mobile Toggle Button -->
-    <button id="mobile-toggle" class="glass-btn mobile-toggle" aria-label="Ouvrir la liste des lieux">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <line x1="3" y1="6" x2="21" y2="6"></line>
-        <line x1="3" y1="12" x2="21" y2="12"></line>
-        <line x1="3" y1="18" x2="21" y2="18"></line>
+    <!-- Mobile Bottom Pill Launcher (Apple Maps style) -->
+    <button id="mobile-toggle" class="apple-glass mobile-toggle" aria-label="Ouvrir TravelApp">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7.5"></circle>
+        <line x1="20" y1="20" x2="16.4" y2="16.4"></line>
       </svg>
-      <span>Lieux (<span id="mobile-count">0</span>)</span>
+      <span>Explorer</span>
+      <span class="mobile-pill-sep">·</span>
+      <span id="mobile-count" class="mobile-pill-count">0</span>
     </button>
 
-    <!-- Sidebar -->
+    <!-- Main Sheet / Sidebar (Apple Maps frosted panel) -->
     <aside id="sidebar" class="sidebar">
+      <div class="sheet-grabber mobile-only" aria-hidden="true"></div>
+
       <div class="sidebar-header">
         <div class="brand">
-          <div class="brand-badge">DEC</div>
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+            </svg>
+          </div>
           <div>
-            <h1 id="city-title">Shanghai 3D</h1>
-            <p class="subtitle">Paris → Shanghai → Séoul → Paris</p>
+            <h1 id="city-title">TravelApp</h1>
+            <p class="subtitle">Shanghai · Séoul · Décembre</p>
           </div>
         </div>
         <button id="close-sidebar" class="icon-btn mobile-only" aria-label="Fermer le panneau">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
         </button>
       </div>
 
-      <!-- City Switcher -->
-      <div class="city-switcher" role="tablist" aria-label="Choisir la ville">
-        <button class="city-tab active" data-city="shanghai">🇨🇳 Shanghai <span id="count-shanghai" class="city-tab-count">0</span></button>
-        <button class="city-tab" data-city="seoul">🇰🇷 Séoul <span id="count-seoul" class="city-tab-count">0</span></button>
+      <!-- iOS Segmented Control (City Switcher) -->
+      <div class="city-switcher-wrap">
+        <div class="city-switcher" role="tablist" aria-label="Choisir la ville">
+          <button class="city-tab active" data-city="shanghai">Shanghai <span id="count-shanghai" class="city-tab-count">0</span></button>
+          <button class="city-tab" data-city="seoul">Séoul <span id="count-seoul" class="city-tab-count">0</span></button>
+        </div>
+      </div>
+
+      <!-- Search (iOS inset search bar) -->
+      <div class="search-box">
+        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7.5"></circle>
+          <line x1="20" y1="20" x2="16.4" y2="16.4"></line>
+        </svg>
+        <input id="search-input" type="search" placeholder="Rechercher un lieu, quartier, marque..." autocomplete="off" />
       </div>
 
       <!-- Day-by-Day Program Filter -->
@@ -64,25 +79,21 @@
       <!-- Nearby GPS Active Banner -->
       <div id="nearby-banner" class="nearby-banner hidden">
         <div class="nearby-banner-top">
-          <span id="nearby-status">📍 Trié par distance autour de toi</span>
-          <button id="nearby-close" class="nearby-close-btn" title="Quitter le mode Autour de moi">✕</button>
+          <span id="nearby-status">Trié par distance autour de vous</span>
+          <button id="nearby-close" class="nearby-close-btn" aria-label="Quitter le mode Autour de moi">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
         </div>
         <div class="nearby-quick-chips">
-          <button class="nearby-chip active" data-cat="all">✨ Tout</button>
-          <button class="nearby-chip" data-cat="cafe">☕ Cafés</button>
-          <button class="nearby-chip" data-cat="halal">🍽️ Halal</button>
-          <button class="nearby-chip" data-cat="food">🥢 Restos</button>
-          <button class="nearby-chip" data-cat="shopping">🛍️ Shop</button>
+          <button class="nearby-chip active" data-cat="all">Tout</button>
+          <button class="nearby-chip" data-cat="cafe">Cafés</button>
+          <button class="nearby-chip" data-cat="halal">Halal</button>
+          <button class="nearby-chip" data-cat="food">Restos</button>
+          <button class="nearby-chip" data-cat="shopping">Shopping</button>
         </div>
-      </div>
-
-      <!-- Search -->
-      <div class="search-box">
-        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="11" cy="11" r="8"></circle>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-        </svg>
-        <input id="search-input" type="search" placeholder="Rechercher un lieu, quartier, tag..." autocomplete="off" />
       </div>
 
       <!-- Category Filters -->
@@ -99,53 +110,78 @@
 
       <!-- Footer -->
       <div class="sidebar-footer">
-        <span class="hint">Glisser pour bouger · 2 doigts pour incliner en 3D</span>
+        <span class="hint">2 doigts pour incliner en 3D</span>
       </div>
     </aside>
 
-    <!-- Map Floating Controls (Top Right) -->
+    <!-- Map Floating Controls (Apple Maps vertical frosted stack on mobile, compact bar on desktop) -->
     <div class="map-controls">
-      <button id="locate-me" class="glass-btn locate-btn" title="Me géolocaliser et afficher les lieux autour de moi">
-        <span>📍</span>
-        <span class="btn-label hide-sm">Autour de moi</span>
-      </button>
-      <button id="diet-card-btn" class="glass-btn" title="Carte Resto : Sans porc ni saindoux (Chinois / Coréen)">
-        <span>🃏</span>
-        <span class="btn-label hide-sm">Sans porc</span>
-      </button>
-      <button id="toggle-metro" class="glass-btn active" title="Afficher / masquer le réseau Métro">
-        <span>🚇</span>
-        <span class="btn-label hide-sm">Métro</span>
-      </button>
-      <button id="toggle-3d" class="glass-btn active" title="Inclinaison 3D / Vue du dessus">
-        <span class="btn-label">3D</span>
-      </button>
-      <button id="reset-view" class="glass-btn" title="Recentrer sur la skyline 3D de Shanghai">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="12" cy="12" r="3"></circle>
-          <path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
-        </svg>
-      </button>
-      <button id="measure-toggle" class="glass-btn" title="Calculer un itinéraire (Métro, Voiture/Didi, À pied)">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
-        </svg>
-        <span class="btn-label hide-sm">Itinéraire</span>
-      </button>
+      <div class="control-group apple-glass">
+        <button id="locate-me" class="ctrl-btn locate-btn" title="Autour de moi (GPS en direct)" aria-label="Autour de moi">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+          </svg>
+          <span class="btn-label hide-sm">Autour</span>
+        </button>
+        <button id="toggle-3d" class="ctrl-btn active" title="Inclinaison 3D / Vue du dessus" aria-label="Basculer 3D">
+          <span class="ctrl-text-icon">3D</span>
+        </button>
+        <button id="toggle-metro" class="ctrl-btn active" title="Afficher ou masquer le métro" aria-label="Réseau métro">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="3" width="14" height="15" rx="3"></rect>
+            <line x1="5" y1="11" x2="19" y2="11"></line>
+            <circle cx="9" cy="14.5" r="1" fill="currentColor" stroke="none"></circle>
+            <circle cx="15" cy="14.5" r="1" fill="currentColor" stroke="none"></circle>
+            <line x1="8" y1="21" x2="10" y2="18"></line>
+            <line x1="16" y1="21" x2="14" y2="18"></line>
+          </svg>
+          <span class="btn-label hide-sm">Métro</span>
+        </button>
+        <button id="reset-view" class="ctrl-btn" title="Recentrer la carte" aria-label="Recentrer">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="control-group apple-glass">
+        <button id="measure-toggle" class="ctrl-btn" title="Calculer un itinéraire" aria-label="Itinéraire">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18l6-6-6-6"></path>
+            <path d="M4 12h11"></path>
+          </svg>
+          <span class="btn-label hide-sm">Itinéraire</span>
+        </button>
+        <button id="diet-card-btn" class="ctrl-btn" title="Carte restaurant : sans porc ni saindoux" aria-label="Carte sans porc">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="2.5"></rect>
+            <line x1="7" y1="10" x2="17" y2="10"></line>
+            <line x1="7" y1="14" x2="13" y2="14"></line>
+          </svg>
+          <span class="btn-label hide-sm">Sans porc</span>
+        </button>
+      </div>
     </div>
 
-    <!-- Route Planner Panel (Google Maps style) -->
-    <div id="measure-panel" class="measure-panel hidden">
+    <!-- Route Planner Panel -->
+    <div id="measure-panel" class="measure-panel apple-glass hidden">
       <div class="measure-header">
         <div class="measure-title">
           <span class="pulse-dot"></span>
-          <strong>Itinéraire Shanghai</strong>
+          <strong>Itinéraire</strong>
         </div>
         <div class="measure-header-actions">
-          <button id="measure-from-hotel" class="mini-pill-btn" title="Mettre mon hôtel comme départ">🏨 Mon hôtel</button>
-          <button id="measure-swap" class="icon-btn" title="Inverser départ et arrivée" aria-label="Inverser">⇅</button>
+          <button id="measure-from-hotel" class="mini-pill-btn" title="Mettre l'hôtel comme départ">Hôtel</button>
+          <button id="measure-swap" class="icon-btn" title="Inverser départ et arrivée" aria-label="Inverser">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="7 16 3 12 7 8"></polyline>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <polyline points="17 8 21 12 17 16"></polyline>
+            </svg>
+          </button>
           <button id="measure-close" class="icon-btn" aria-label="Fermer l'itinéraire">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
               <line x1="18" y1="6" x2="6" y2="18"></line>
               <line x1="6" y1="6" x2="18" y2="18"></line>
             </svg>
@@ -153,19 +189,19 @@
         </div>
       </div>
       <div class="route-modes" role="tablist" aria-label="Mode de transport">
-        <button class="route-mode-btn active" data-mode="metro">🚇 Métro</button>
-        <button class="route-mode-btn" data-mode="driving">🚕 Voiture</button>
-        <button class="route-mode-btn" data-mode="walking">🚶 À pied</button>
+        <button class="route-mode-btn active" data-mode="metro">Métro</button>
+        <button class="route-mode-btn" data-mode="driving">Voiture</button>
+        <button class="route-mode-btn" data-mode="walking">À pied</button>
       </div>
       <div id="measure-content" class="measure-content">
-        Clique sur un premier lieu sur la carte ou dans la liste.
+        Sélectionnez un premier lieu sur la carte ou dans la liste.
       </div>
     </div>
 
     <!-- Place Detail Card -->
-    <div id="detail-card" class="detail-card hidden" aria-live="polite">
+    <div id="detail-card" class="detail-card apple-glass hidden" aria-live="polite">
       <button id="detail-close" class="icon-btn detail-close" aria-label="Fermer la fiche">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
@@ -178,11 +214,11 @@
       <div class="diet-modal-card">
         <div class="diet-modal-header">
           <div class="diet-lang-tabs">
-            <button class="diet-lang-btn active" data-lang="zh">🇨🇳 Chinois</button>
-            <button class="diet-lang-btn" data-lang="ko">🇰🇷 Coréen</button>
+            <button class="diet-lang-btn active" data-lang="zh">Chinois</button>
+            <button class="diet-lang-btn" data-lang="ko">Coréen</button>
           </div>
           <button id="diet-modal-close" class="icon-btn" aria-label="Fermer">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
               <line x1="18" y1="6" x2="6" y2="18"></line>
               <line x1="6" y1="6" x2="18" y2="18"></line>
             </svg>
@@ -192,11 +228,11 @@
       </div>
     </div>
 
-    <!-- Toast / Error Banner -->
+    <!-- Toast -->
     <div id="toast" class="toast hidden" role="status"></div>
   </div>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="./app.js?v=20261218f"></script>
+  <script src="./app.js?v=20261218g"></script>
 </body>
 </html>

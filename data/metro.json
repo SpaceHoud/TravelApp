@@ -1,127 +1,885 @@
 {
   "stations": {
-    "shanghai-railway": { "name": "Shanghai Railway Station", "cn": "上海火车站", "coords": [121.4556, 31.2496] },
-    "hanzhong-rd": { "name": "Hanzhong Road", "cn": "汉中路", "coords": [121.4586, 31.2416] },
-    "xinzha-rd": { "name": "Xinzha Road", "cn": "新闸路", "coords": [121.4682, 31.2384] },
-    "peoples-square": { "name": "People's Square", "cn": "人民广场", "coords": [121.4730, 31.2327] },
-    "south-huangpi-rd": { "name": "Site of the First CPC / South Huangpi Rd", "cn": "一大会址·黄陂南路", "coords": [121.4733, 31.2227] },
-    "south-shaanxi-rd": { "name": "South Shaanxi Road", "cn": "陕西南路", "coords": [121.4586, 31.2156] },
-    "changshu-rd": { "name": "Changshu Road", "cn": "常熟路", "coords": [121.4494, 31.2136] },
-    "hengshan-rd": { "name": "Hengshan Road", "cn": "衡山路", "coords": [121.4463, 31.2044] },
-    "xujiahui": { "name": "Xujiahui", "cn": "徐家汇", "coords": [121.4368, 31.1950] },
-    "shanghai-indoor-stadium": { "name": "Shanghai Indoor Stadium", "cn": "上海体育馆", "coords": [121.4375, 31.1826] },
-    "shanghai-south-railway": { "name": "Shanghai South Railway Station", "cn": "上海南站", "coords": [121.4297, 31.1544] },
-
-    "hongqiao-railway": { "name": "Hongqiao Railway Station", "cn": "虹桥火车站", "coords": [121.3189, 31.1941] },
-    "hongqiao-t2": { "name": "Hongqiao Airport T2", "cn": "虹桥2号航站楼", "coords": [121.3266, 31.1945] },
-    "hongqiao-t1": { "name": "Hongqiao Airport T1", "cn": "虹桥1号航站楼", "coords": [121.3474, 31.1932] },
-    "songhong-rd": { "name": "Songhong Road", "cn": "淞虹路", "coords": [121.3596, 31.2182] },
-    "beixinjing": { "name": "Beixinjing", "cn": "北新泾", "coords": [121.3738, 31.2163] },
-    "loushanguan-rd": { "name": "Loushanguan Road", "cn": "娄山关路", "coords": [121.4040, 31.2110] },
-    "zhongshan-park": { "name": "Zhongshan Park", "cn": "中山公园", "coords": [121.4158, 31.2180] },
-    "jiangsu-rd": { "name": "Jiangsu Road", "cn": "江苏路", "coords": [121.4305, 31.2205] },
-    "jingan-temple": { "name": "Jing'an Temple", "cn": "静安寺", "coords": [121.4452, 31.2236] },
-    "west-nanjing-rd": { "name": "West Nanjing Road", "cn": "南京西路", "coords": [121.4601, 31.2298] },
-    "east-nanjing-rd": { "name": "East Nanjing Road", "cn": "南京东路", "coords": [121.4846, 31.2381] },
-    "lujiazui": { "name": "Lujiazui", "cn": "陆家嘴", "coords": [121.5015, 31.2381] },
-    "pudong-south-rd": { "name": "Pudong South Road (Dongchang Rd)", "cn": "浦东南路", "coords": [121.5155, 31.2333] },
-    "century-avenue": { "name": "Century Avenue", "cn": "世纪大道", "coords": [121.5270, 31.2289] },
-    "science-tech-museum": { "name": "Shanghai Science & Tech Museum", "cn": "上海科技馆", "coords": [121.5442, 31.2194] },
-    "century-park": { "name": "Century Park", "cn": "世纪公园", "coords": [121.5508, 31.2103] },
-    "longyang-rd": { "name": "Longyang Road", "cn": "龙阳路", "coords": [121.5576, 31.2035] },
-    "zhangjiang-hitech": { "name": "Zhangjiang Hi-Tech", "cn": "张江高科", "coords": [121.5877, 31.2018] },
-    "guanglan-rd": { "name": "Guanglan Road", "cn": "广兰路", "coords": [121.6211, 31.2110] },
-    "chuansha": { "name": "Chuansha", "cn": "川沙", "coords": [121.6982, 31.1867] },
-    "pudong-airport": { "name": "Pudong Int'l Airport (PVG)", "cn": "浦东国际机场", "coords": [121.8065, 31.1502] },
-
-    "tangqiao": { "name": "Tangqiao", "cn": "塘桥", "coords": [121.5186, 31.2093] },
-    "lancun-rd": { "name": "Lancun Road", "cn": "蓝村路", "coords": [121.5275, 31.2115] },
-    "pudian-rd": { "name": "Pudian Road", "cn": "浦电路", "coords": [121.5320, 31.2225] },
-    "pudong-ave": { "name": "Pudong Avenue", "cn": "浦东大道", "coords": [121.5198, 31.2398] },
-    "yangshupu-rd": { "name": "Yangshupu Road", "cn": "杨树浦路", "coords": [121.5171, 31.2518] },
-    "dalian-rd": { "name": "Dalian Road", "cn": "大连路", "coords": [121.5130, 31.2577] },
-    "linping-rd": { "name": "Linping Road", "cn": "临平路", "coords": [121.5015, 31.2603] },
-    "hailun-rd": { "name": "Hailun Road", "cn": "海伦路", "coords": [121.4888, 31.2590] },
-    "baoshan-rd": { "name": "Baoshan Road", "cn": "宝山路", "coords": [121.4765, 31.2512] },
-    "zhongtan-rd": { "name": "Zhongtan Road", "cn": "中潭路", "coords": [121.4410, 31.2545] },
-    "zhenping-rd": { "name": "Zhenping Road", "cn": "镇坪路", "coords": [121.4316, 31.2465] },
-    "caoyang-rd": { "name": "Caoyang Road", "cn": "曹杨路", "coords": [121.4178, 31.2379] },
-    "jinshajiang-rd": { "name": "Jinshajiang Road", "cn": "金沙江路", "coords": [121.4133, 31.2321] },
-    "west-yanan-rd": { "name": "West Yan'an Road", "cn": "延安西路", "coords": [121.4170, 31.2096] },
-    "hongqiao-rd": { "name": "Hongqiao Road", "cn": "虹桥路", "coords": [121.4209, 31.1973] },
-    "yishan-rd": { "name": "Yishan Road", "cn": "宜山路", "coords": [121.4275, 31.1862] },
-    "shanghai-stadium": { "name": "Shanghai Stadium", "cn": "上海体育场", "coords": [121.4435, 31.1856] },
-    "dongan-rd": { "name": "Dong'an Road", "cn": "东安路", "coords": [121.4547, 31.1908] },
-    "damuqiao-rd": { "name": "Damuqiao Road", "cn": "大木桥路", "coords": [121.4633, 31.1942] },
-    "luban-rd": { "name": "Luban Road", "cn": "鲁班路", "coords": [121.4746, 31.1986] },
-    "south-xizang-rd": { "name": "South Xizang Road", "cn": "西藏南路", "coords": [121.4896, 31.2015] },
-    "nanpu-bridge": { "name": "Nanpu Bridge", "cn": "南浦大桥", "coords": [121.4998, 31.2063] },
-
-    "yuanshen-stadium": { "name": "Yuanshen Stadium", "cn": "源深体育中心", "coords": [121.5345, 31.2335] },
-    "childrens-medical": { "name": "Shanghai Children's Medical Center", "cn": "上海儿童医学中心", "coords": [121.5234, 31.2036] },
-    "linyi-xincun": { "name": "Linyi Xincun", "cn": "临沂新村", "coords": [121.5162, 31.1932] },
-    "west-gaoke-rd": { "name": "West Gaoke Road", "cn": "高科西路", "coords": [121.5096, 31.1858] },
-    "oriental-sports-center": { "name": "Oriental Sports Center", "cn": "东方体育中心", "coords": [121.4803, 31.1533] },
-
-    "changshou-rd": { "name": "Changshou Road", "cn": "长寿路", "coords": [121.4383, 31.2405] },
-    "changping-rd": { "name": "Changping Road", "cn": "昌平路", "coords": [121.4426, 31.2333] },
-    "zhaojiabang-rd": { "name": "Zhaojiabang Road", "cn": "肇嘉浜路", "coords": [121.4501, 31.1991] },
-    "middle-longhua-rd": { "name": "Middle Longhua Road", "cn": "龙华中路", "coords": [121.4570, 31.1846] },
-    "houtan": { "name": "Houtan", "cn": "后滩", "coords": [121.4737, 31.1715] },
-    "changqing-rd": { "name": "Changqing Road", "cn": "长清路", "coords": [121.4882, 31.1743] },
-    "yaohua-rd": { "name": "Yaohua Road", "cn": "耀华路", "coords": [121.4944, 31.1782] },
-    "huamu-rd": { "name": "Huamu Road", "cn": "花木路", "coords": [121.5632, 31.2116] },
-
-    "siping-rd": { "name": "Siping Road", "cn": "四平路", "coords": [121.5015, 31.2747] },
-    "qufu-rd": { "name": "Qufu Road", "cn": "曲阜路", "coords": [121.4716, 31.2423] },
-    "dashijie": { "name": "Dashijie", "cn": "大世界", "coords": [121.4792, 31.2269] },
-    "laoximen": { "name": "Laoximen", "cn": "老西门", "coords": [121.4836, 31.2186] },
-    "lujiabang-rd": { "name": "Lujiabang Road", "cn": "陆家浜路", "coords": [121.4865, 31.2115] },
-    "china-art-museum": { "name": "China Art Museum", "cn": "中华艺术宫", "coords": [121.4937, 31.1852] },
-
-    "zuibaichi-park": { "name": "Zuibaichi Park (Songjiang)", "cn": "醉白池", "coords": [121.2292, 31.0014] },
-    "songjiang-sports": { "name": "Songjiang Sports Center", "cn": "松江体育中心", "coords": [121.2305, 31.0155] },
-    "qibao": { "name": "Qibao", "cn": "七宝", "coords": [121.3490, 31.1553] },
-    "caohejing": { "name": "Caohejing Hi-Tech Park", "cn": "漕河泾开发区", "coords": [121.3992, 31.1707] },
-    "jiashan-rd": { "name": "Jiashan Road", "cn": "嘉善路", "coords": [121.4608, 31.2028] },
-    "dapuqiao": { "name": "Dapuqiao (Tianzifang)", "cn": "打浦桥", "coords": [121.4694, 31.2063] },
-    "madang-rd": { "name": "Madang Road", "cn": "马当路", "coords": [121.4770, 31.2096] },
-    "xiaonanmen": { "name": "Xiaonanmen", "cn": "小南门", "coords": [121.4981, 31.2165] },
-    "shangcheng-rd": { "name": "Shangcheng Road", "cn": "商城路", "coords": [121.5159, 31.2314] },
-
-    "longxi-rd": { "name": "Longxi Road", "cn": "龙溪路", "coords": [121.3797, 31.1942] },
-    "yili-rd": { "name": "Yili Road (Gubei)", "cn": "伊犁路", "coords": [121.4036, 31.1987] },
-    "jiaotong-uni": { "name": "Jiaotong University", "cn": "交通大学", "coords": [121.4352, 31.2024] },
-    "shanghai-library": { "name": "Shanghai Library", "cn": "上海图书馆", "coords": [121.4443, 31.2078] },
-    "xintiandi": { "name": "Xintiandi", "cn": "一大会址·新天地", "coords": [121.4750, 31.2163] },
-    "yuyuan-garden": { "name": "Yuyuan Garden", "cn": "豫园", "coords": [121.4875, 31.2278] },
-    "tiantong-rd": { "name": "Tiantong Road", "cn": "天潼路", "coords": [121.4820, 31.2439] },
-    "north-sichuan-rd": { "name": "North Sichuan Road", "cn": "四川北路", "coords": [121.4841, 31.2517] },
-
-    "zhenru": { "name": "Zhenru", "cn": "真如", "coords": [121.4071, 31.2508] },
-    "longde-rd": { "name": "Longde Road", "cn": "隆德路", "coords": [121.4234, 31.2305] },
-    "longhua": { "name": "Longhua", "cn": "龙华", "coords": [121.4535, 31.1731] },
-    "yunjin-rd": { "name": "Yunjin Road (West Bund)", "cn": "云锦路", "coords": [121.4581, 31.1665] },
-    "sanlin": { "name": "Sanlin", "cn": "三林", "coords": [121.5112, 31.1430] },
-    "luoshan-rd": { "name": "Luoshan Road", "cn": "罗山路", "coords": [121.5931, 31.1532] },
-    "kangxin-highway": { "name": "Kangxin Highway", "cn": "康新公路", "coords": [121.6152, 31.1310] },
-    "disney-resort": { "name": "Disney Resort", "cn": "迪士尼", "coords": [121.6637, 31.1434] },
-
-    "intl-cruise-terminal": { "name": "International Cruise Terminal (North Bund)", "cn": "国际客运中心", "coords": [121.4981, 31.2499] },
-    "tilanqiao": { "name": "Tilanqiao", "cn": "提篮桥", "coords": [121.5067, 31.2535] },
-
-    "wuning-rd": { "name": "Wuning Road", "cn": "武宁路", "coords": [121.4304, 31.2347] },
-    "jiangning-rd": { "name": "Jiangning Road (1000 Trees)", "cn": "江宁路", "coords": [121.4445, 31.2448] },
-    "natural-history-museum": { "name": "Shanghai Natural History Museum", "cn": "自然博物馆", "coords": [121.4623, 31.2367] },
-    "middle-huaihai-rd": { "name": "Middle Huaihai Road", "cn": "淮海中路", "coords": [121.4643, 31.2226] },
-    "world-expo-museum": { "name": "World Expo Museum", "cn": "世博会博物馆", "coords": [121.4816, 31.1972] },
-    "shibo-avenue": { "name": "Shibo Avenue (Expo Park)", "cn": "世博大道", "coords": [121.4841, 31.1830] },
-
-    "wild-animal-park": { "name": "Wild Animal Park", "cn": "野生动物园", "coords": [121.6994, 31.0507] },
-    "dishui-lake": { "name": "Dishui Lake (Astronomy Museum)", "cn": "滴水湖", "coords": [121.9261, 30.9070] },
-
-    "panlong-rd": { "name": "Panlong Road (Panlong Tiandi)", "cn": "蟠龙路", "coords": [121.3005, 31.1932] },
-    "zhujiajiao-st": { "name": "Zhujiajiao", "cn": "朱家角", "coords": [121.0558, 31.0992] }
+    "shanghai-railway": {
+      "name": "Shanghai Railway Station",
+      "cn": "上海火车站",
+      "coords": [
+        121.4556,
+        31.2496
+      ]
+    },
+    "hanzhong-rd": {
+      "name": "Hanzhong Road",
+      "cn": "汉中路",
+      "coords": [
+        121.4586,
+        31.2416
+      ]
+    },
+    "xinzha-rd": {
+      "name": "Xinzha Road",
+      "cn": "新闸路",
+      "coords": [
+        121.4682,
+        31.2384
+      ]
+    },
+    "peoples-square": {
+      "name": "People's Square",
+      "cn": "人民广场",
+      "coords": [
+        121.473,
+        31.2327
+      ]
+    },
+    "south-huangpi-rd": {
+      "name": "Site of the First CPC / South Huangpi Rd",
+      "cn": "一大会址·黄陂南路",
+      "coords": [
+        121.4733,
+        31.2227
+      ]
+    },
+    "south-shaanxi-rd": {
+      "name": "South Shaanxi Road",
+      "cn": "陕西南路",
+      "coords": [
+        121.4586,
+        31.2156
+      ]
+    },
+    "changshu-rd": {
+      "name": "Changshu Road",
+      "cn": "常熟路",
+      "coords": [
+        121.4494,
+        31.2136
+      ]
+    },
+    "hengshan-rd": {
+      "name": "Hengshan Road",
+      "cn": "衡山路",
+      "coords": [
+        121.4463,
+        31.2044
+      ]
+    },
+    "xujiahui": {
+      "name": "Xujiahui",
+      "cn": "徐家汇",
+      "coords": [
+        121.4368,
+        31.195
+      ]
+    },
+    "shanghai-indoor-stadium": {
+      "name": "Shanghai Indoor Stadium",
+      "cn": "上海体育馆",
+      "coords": [
+        121.4375,
+        31.1826
+      ]
+    },
+    "shanghai-south-railway": {
+      "name": "Shanghai South Railway Station",
+      "cn": "上海南站",
+      "coords": [
+        121.4297,
+        31.1544
+      ]
+    },
+    "hongqiao-railway": {
+      "name": "Hongqiao Railway Station",
+      "cn": "虹桥火车站",
+      "coords": [
+        121.3189,
+        31.1941
+      ]
+    },
+    "hongqiao-t2": {
+      "name": "Hongqiao Airport T2",
+      "cn": "虹桥2号航站楼",
+      "coords": [
+        121.3266,
+        31.1945
+      ]
+    },
+    "hongqiao-t1": {
+      "name": "Hongqiao Airport T1",
+      "cn": "虹桥1号航站楼",
+      "coords": [
+        121.3474,
+        31.1932
+      ]
+    },
+    "songhong-rd": {
+      "name": "Songhong Road",
+      "cn": "淞虹路",
+      "coords": [
+        121.3596,
+        31.2182
+      ]
+    },
+    "beixinjing": {
+      "name": "Beixinjing",
+      "cn": "北新泾",
+      "coords": [
+        121.3738,
+        31.2163
+      ]
+    },
+    "loushanguan-rd": {
+      "name": "Loushanguan Road",
+      "cn": "娄山关路",
+      "coords": [
+        121.404,
+        31.211
+      ]
+    },
+    "zhongshan-park": {
+      "name": "Zhongshan Park",
+      "cn": "中山公园",
+      "coords": [
+        121.4158,
+        31.218
+      ]
+    },
+    "jiangsu-rd": {
+      "name": "Jiangsu Road",
+      "cn": "江苏路",
+      "coords": [
+        121.4305,
+        31.2205
+      ]
+    },
+    "jingan-temple": {
+      "name": "Jing'an Temple",
+      "cn": "静安寺",
+      "coords": [
+        121.4452,
+        31.2236
+      ]
+    },
+    "west-nanjing-rd": {
+      "name": "West Nanjing Road",
+      "cn": "南京西路",
+      "coords": [
+        121.4601,
+        31.2298
+      ]
+    },
+    "east-nanjing-rd": {
+      "name": "East Nanjing Road",
+      "cn": "南京东路",
+      "coords": [
+        121.4846,
+        31.2381
+      ]
+    },
+    "lujiazui": {
+      "name": "Lujiazui",
+      "cn": "陆家嘴",
+      "coords": [
+        121.5015,
+        31.2381
+      ]
+    },
+    "pudong-south-rd": {
+      "name": "Pudong South Road (Dongchang Rd)",
+      "cn": "浦东南路",
+      "coords": [
+        121.5155,
+        31.2333
+      ]
+    },
+    "century-avenue": {
+      "name": "Century Avenue",
+      "cn": "世纪大道",
+      "coords": [
+        121.527,
+        31.2289
+      ]
+    },
+    "science-tech-museum": {
+      "name": "Shanghai Science & Tech Museum",
+      "cn": "上海科技馆",
+      "coords": [
+        121.5442,
+        31.2194
+      ]
+    },
+    "century-park": {
+      "name": "Century Park",
+      "cn": "世纪公园",
+      "coords": [
+        121.5508,
+        31.2103
+      ]
+    },
+    "longyang-rd": {
+      "name": "Longyang Road",
+      "cn": "龙阳路",
+      "coords": [
+        121.5576,
+        31.2035
+      ]
+    },
+    "zhangjiang-hitech": {
+      "name": "Zhangjiang Hi-Tech",
+      "cn": "张江高科",
+      "coords": [
+        121.5877,
+        31.2018
+      ]
+    },
+    "guanglan-rd": {
+      "name": "Guanglan Road",
+      "cn": "广兰路",
+      "coords": [
+        121.6211,
+        31.211
+      ]
+    },
+    "chuansha": {
+      "name": "Chuansha",
+      "cn": "川沙",
+      "coords": [
+        121.6982,
+        31.1867
+      ]
+    },
+    "pudong-airport": {
+      "name": "Pudong Int'l Airport (PVG)",
+      "cn": "浦东国际机场",
+      "coords": [
+        121.8065,
+        31.1502
+      ]
+    },
+    "tangqiao": {
+      "name": "Tangqiao",
+      "cn": "塘桥",
+      "coords": [
+        121.5186,
+        31.2093
+      ]
+    },
+    "lancun-rd": {
+      "name": "Lancun Road",
+      "cn": "蓝村路",
+      "coords": [
+        121.5275,
+        31.2115
+      ]
+    },
+    "pudian-rd": {
+      "name": "Pudian Road",
+      "cn": "浦电路",
+      "coords": [
+        121.532,
+        31.2225
+      ]
+    },
+    "pudong-ave": {
+      "name": "Pudong Avenue",
+      "cn": "浦东大道",
+      "coords": [
+        121.5198,
+        31.2398
+      ]
+    },
+    "yangshupu-rd": {
+      "name": "Yangshupu Road",
+      "cn": "杨树浦路",
+      "coords": [
+        121.5171,
+        31.2518
+      ]
+    },
+    "dalian-rd": {
+      "name": "Dalian Road",
+      "cn": "大连路",
+      "coords": [
+        121.513,
+        31.2577
+      ]
+    },
+    "linping-rd": {
+      "name": "Linping Road",
+      "cn": "临平路",
+      "coords": [
+        121.5015,
+        31.2603
+      ]
+    },
+    "hailun-rd": {
+      "name": "Hailun Road",
+      "cn": "海伦路",
+      "coords": [
+        121.4888,
+        31.259
+      ]
+    },
+    "baoshan-rd": {
+      "name": "Baoshan Road",
+      "cn": "宝山路",
+      "coords": [
+        121.4765,
+        31.2512
+      ]
+    },
+    "zhongtan-rd": {
+      "name": "Zhongtan Road",
+      "cn": "中潭路",
+      "coords": [
+        121.441,
+        31.2545
+      ]
+    },
+    "zhenping-rd": {
+      "name": "Zhenping Road",
+      "cn": "镇坪路",
+      "coords": [
+        121.4316,
+        31.2465
+      ]
+    },
+    "caoyang-rd": {
+      "name": "Caoyang Road",
+      "cn": "曹杨路",
+      "coords": [
+        121.4178,
+        31.2379
+      ]
+    },
+    "jinshajiang-rd": {
+      "name": "Jinshajiang Road",
+      "cn": "金沙江路",
+      "coords": [
+        121.4133,
+        31.2321
+      ]
+    },
+    "west-yanan-rd": {
+      "name": "West Yan'an Road",
+      "cn": "延安西路",
+      "coords": [
+        121.417,
+        31.2096
+      ]
+    },
+    "hongqiao-rd": {
+      "name": "Hongqiao Road",
+      "cn": "虹桥路",
+      "coords": [
+        121.4209,
+        31.1973
+      ]
+    },
+    "yishan-rd": {
+      "name": "Yishan Road",
+      "cn": "宜山路",
+      "coords": [
+        121.4275,
+        31.1862
+      ]
+    },
+    "shanghai-stadium": {
+      "name": "Shanghai Stadium",
+      "cn": "上海体育场",
+      "coords": [
+        121.4435,
+        31.1856
+      ]
+    },
+    "dongan-rd": {
+      "name": "Dong'an Road",
+      "cn": "东安路",
+      "coords": [
+        121.4547,
+        31.1908
+      ]
+    },
+    "damuqiao-rd": {
+      "name": "Damuqiao Road",
+      "cn": "大木桥路",
+      "coords": [
+        121.4633,
+        31.1942
+      ]
+    },
+    "luban-rd": {
+      "name": "Luban Road",
+      "cn": "鲁班路",
+      "coords": [
+        121.4746,
+        31.1986
+      ]
+    },
+    "south-xizang-rd": {
+      "name": "South Xizang Road",
+      "cn": "西藏南路",
+      "coords": [
+        121.4896,
+        31.2015
+      ]
+    },
+    "nanpu-bridge": {
+      "name": "Nanpu Bridge",
+      "cn": "南浦大桥",
+      "coords": [
+        121.4998,
+        31.2063
+      ]
+    },
+    "yuanshen-stadium": {
+      "name": "Yuanshen Stadium",
+      "cn": "源深体育中心",
+      "coords": [
+        121.5345,
+        31.2335
+      ]
+    },
+    "childrens-medical": {
+      "name": "Shanghai Children's Medical Center",
+      "cn": "上海儿童医学中心",
+      "coords": [
+        121.5234,
+        31.2036
+      ]
+    },
+    "linyi-xincun": {
+      "name": "Linyi Xincun",
+      "cn": "临沂新村",
+      "coords": [
+        121.5162,
+        31.1932
+      ]
+    },
+    "west-gaoke-rd": {
+      "name": "West Gaoke Road",
+      "cn": "高科西路",
+      "coords": [
+        121.5096,
+        31.1858
+      ]
+    },
+    "oriental-sports-center": {
+      "name": "Oriental Sports Center",
+      "cn": "东方体育中心",
+      "coords": [
+        121.4803,
+        31.1533
+      ]
+    },
+    "changshou-rd": {
+      "name": "Changshou Road",
+      "cn": "长寿路",
+      "coords": [
+        121.4383,
+        31.2405
+      ]
+    },
+    "changping-rd": {
+      "name": "Changping Road",
+      "cn": "昌平路",
+      "coords": [
+        121.4426,
+        31.2333
+      ]
+    },
+    "zhaojiabang-rd": {
+      "name": "Zhaojiabang Road",
+      "cn": "肇嘉浜路",
+      "coords": [
+        121.4501,
+        31.1991
+      ]
+    },
+    "middle-longhua-rd": {
+      "name": "Middle Longhua Road",
+      "cn": "龙华中路",
+      "coords": [
+        121.457,
+        31.1846
+      ]
+    },
+    "houtan": {
+      "name": "Houtan",
+      "cn": "后滩",
+      "coords": [
+        121.4737,
+        31.1715
+      ]
+    },
+    "changqing-rd": {
+      "name": "Changqing Road",
+      "cn": "长清路",
+      "coords": [
+        121.4882,
+        31.1743
+      ]
+    },
+    "yaohua-rd": {
+      "name": "Yaohua Road",
+      "cn": "耀华路",
+      "coords": [
+        121.4944,
+        31.1782
+      ]
+    },
+    "huamu-rd": {
+      "name": "Huamu Road",
+      "cn": "花木路",
+      "coords": [
+        121.5632,
+        31.2116
+      ]
+    },
+    "siping-rd": {
+      "name": "Siping Road",
+      "cn": "四平路",
+      "coords": [
+        121.5015,
+        31.2747
+      ]
+    },
+    "qufu-rd": {
+      "name": "Qufu Road",
+      "cn": "曲阜路",
+      "coords": [
+        121.4716,
+        31.2423
+      ]
+    },
+    "dashijie": {
+      "name": "Dashijie",
+      "cn": "大世界",
+      "coords": [
+        121.4792,
+        31.2269
+      ]
+    },
+    "laoximen": {
+      "name": "Laoximen",
+      "cn": "老西门",
+      "coords": [
+        121.4836,
+        31.2186
+      ]
+    },
+    "lujiabang-rd": {
+      "name": "Lujiabang Road",
+      "cn": "陆家浜路",
+      "coords": [
+        121.4865,
+        31.2115
+      ]
+    },
+    "china-art-museum": {
+      "name": "China Art Museum",
+      "cn": "中华艺术宫",
+      "coords": [
+        121.4937,
+        31.1852
+      ]
+    },
+    "zuibaichi-park": {
+      "name": "Zuibaichi Park (Songjiang)",
+      "cn": "醉白池",
+      "coords": [
+        121.2292,
+        31.0014
+      ]
+    },
+    "songjiang-sports": {
+      "name": "Songjiang Sports Center",
+      "cn": "松江体育中心",
+      "coords": [
+        121.2305,
+        31.0155
+      ]
+    },
+    "qibao": {
+      "name": "Qibao",
+      "cn": "七宝",
+      "coords": [
+        121.349,
+        31.1553
+      ]
+    },
+    "caohejing": {
+      "name": "Caohejing Hi-Tech Park",
+      "cn": "漕河泾开发区",
+      "coords": [
+        121.3992,
+        31.1707
+      ]
+    },
+    "jiashan-rd": {
+      "name": "Jiashan Road",
+      "cn": "嘉善路",
+      "coords": [
+        121.4608,
+        31.2028
+      ]
+    },
+    "dapuqiao": {
+      "name": "Dapuqiao (Tianzifang)",
+      "cn": "打浦桥",
+      "coords": [
+        121.4694,
+        31.2063
+      ]
+    },
+    "madang-rd": {
+      "name": "Madang Road",
+      "cn": "马当路",
+      "coords": [
+        121.477,
+        31.2096
+      ]
+    },
+    "xiaonanmen": {
+      "name": "Xiaonanmen",
+      "cn": "小南门",
+      "coords": [
+        121.4981,
+        31.2165
+      ]
+    },
+    "shangcheng-rd": {
+      "name": "Shangcheng Road",
+      "cn": "商城路",
+      "coords": [
+        121.5159,
+        31.2314
+      ]
+    },
+    "longxi-rd": {
+      "name": "Longxi Road",
+      "cn": "龙溪路",
+      "coords": [
+        121.3797,
+        31.1942
+      ]
+    },
+    "yili-rd": {
+      "name": "Yili Road (Gubei)",
+      "cn": "伊犁路",
+      "coords": [
+        121.4036,
+        31.1987
+      ]
+    },
+    "jiaotong-uni": {
+      "name": "Jiaotong University",
+      "cn": "交通大学",
+      "coords": [
+        121.4352,
+        31.2024
+      ]
+    },
+    "shanghai-library": {
+      "name": "Shanghai Library",
+      "cn": "上海图书馆",
+      "coords": [
+        121.4443,
+        31.2078
+      ]
+    },
+    "xintiandi": {
+      "name": "Xintiandi",
+      "cn": "一大会址·新天地",
+      "coords": [
+        121.475,
+        31.2163
+      ]
+    },
+    "yuyuan-garden": {
+      "name": "Yuyuan Garden",
+      "cn": "豫园",
+      "coords": [
+        121.4875,
+        31.2278
+      ]
+    },
+    "tiantong-rd": {
+      "name": "Tiantong Road",
+      "cn": "天潼路",
+      "coords": [
+        121.482,
+        31.2439
+      ]
+    },
+    "north-sichuan-rd": {
+      "name": "North Sichuan Road",
+      "cn": "四川北路",
+      "coords": [
+        121.4841,
+        31.2517
+      ]
+    },
+    "zhenru": {
+      "name": "Zhenru",
+      "cn": "真如",
+      "coords": [
+        121.4071,
+        31.2508
+      ]
+    },
+    "longde-rd": {
+      "name": "Longde Road",
+      "cn": "隆德路",
+      "coords": [
+        121.4234,
+        31.2305
+      ]
+    },
+    "longhua": {
+      "name": "Longhua",
+      "cn": "龙华",
+      "coords": [
+        121.4535,
+        31.1731
+      ]
+    },
+    "yunjin-rd": {
+      "name": "Yunjin Road (West Bund)",
+      "cn": "云锦路",
+      "coords": [
+        121.4581,
+        31.1665
+      ]
+    },
+    "sanlin": {
+      "name": "Sanlin",
+      "cn": "三林",
+      "coords": [
+        121.5112,
+        31.143
+      ]
+    },
+    "luoshan-rd": {
+      "name": "Luoshan Road",
+      "cn": "罗山路",
+      "coords": [
+        121.5931,
+        31.1532
+      ]
+    },
+    "kangxin-highway": {
+      "name": "Kangxin Highway",
+      "cn": "康新公路",
+      "coords": [
+        121.6152,
+        31.131
+      ]
+    },
+    "disney-resort": {
+      "name": "Disney Resort",
+      "cn": "迪士尼",
+      "coords": [
+        121.6637,
+        31.1434
+      ]
+    },
+    "intl-cruise-terminal": {
+      "name": "International Cruise Terminal (North Bund)",
+      "cn": "国际客运中心",
+      "coords": [
+        121.4981,
+        31.2499
+      ]
+    },
+    "tilanqiao": {
+      "name": "Tilanqiao",
+      "cn": "提篮桥",
+      "coords": [
+        121.5067,
+        31.2535
+      ]
+    },
+    "wuning-rd": {
+      "name": "Wuning Road",
+      "cn": "武宁路",
+      "coords": [
+        121.4304,
+        31.2347
+      ]
+    },
+    "jiangning-rd": {
+      "name": "Jiangning Road (1000 Trees)",
+      "cn": "江宁路",
+      "coords": [
+        121.4445,
+        31.2448
+      ]
+    },
+    "natural-history-museum": {
+      "name": "Shanghai Natural History Museum",
+      "cn": "自然博物馆",
+      "coords": [
+        121.4623,
+        31.2367
+      ]
+    },
+    "middle-huaihai-rd": {
+      "name": "Middle Huaihai Road",
+      "cn": "淮海中路",
+      "coords": [
+        121.4643,
+        31.2226
+      ]
+    },
+    "world-expo-museum": {
+      "name": "World Expo Museum",
+      "cn": "世博会博物馆",
+      "coords": [
+        121.4816,
+        31.1972
+      ]
+    },
+    "shibo-avenue": {
+      "name": "Shibo Avenue (Expo Park)",
+      "cn": "世博大道",
+      "coords": [
+        121.4841,
+        31.183
+      ]
+    },
+    "wild-animal-park": {
+      "name": "Wild Animal Park",
+      "cn": "野生动物园",
+      "coords": [
+        121.6994,
+        31.0507
+      ]
+    },
+    "dishui-lake": {
+      "name": "Dishui Lake (Astronomy Museum)",
+      "cn": "滴水湖",
+      "coords": [
+        121.9261,
+        30.907
+      ]
+    },
+    "panlong-rd": {
+      "name": "Panlong Road (Panlong Tiandi)",
+      "cn": "蟠龙路",
+      "coords": [
+        121.3005,
+        31.1932
+      ]
+    },
+    "zhujiajiao-st": {
+      "name": "Zhujiajiao",
+      "cn": "朱家角",
+      "coords": [
+        121.0558,
+        31.0992
+      ]
+    }
   },
   "lines": [
     {
@@ -129,14 +887,48 @@
       "name": "Ligne 1",
       "color": "#E4002B",
       "avgMinPerStop": 2.4,
-      "stations": ["shanghai-railway", "hanzhong-rd", "xinzha-rd", "peoples-square", "south-huangpi-rd", "south-shaanxi-rd", "changshu-rd", "hengshan-rd", "xujiahui", "shanghai-indoor-stadium", "shanghai-south-railway"]
+      "stations": [
+        "shanghai-railway",
+        "hanzhong-rd",
+        "xinzha-rd",
+        "peoples-square",
+        "south-huangpi-rd",
+        "south-shaanxi-rd",
+        "changshu-rd",
+        "hengshan-rd",
+        "xujiahui",
+        "shanghai-indoor-stadium",
+        "shanghai-south-railway"
+      ]
     },
     {
       "id": "L2",
       "name": "Ligne 2",
       "color": "#97D700",
       "avgMinPerStop": 2.6,
-      "stations": ["hongqiao-railway", "hongqiao-t2", "songhong-rd", "beixinjing", "loushanguan-rd", "zhongshan-park", "jiangsu-rd", "jingan-temple", "west-nanjing-rd", "peoples-square", "east-nanjing-rd", "lujiazui", "pudong-south-rd", "century-avenue", "science-tech-museum", "century-park", "longyang-rd", "zhangjiang-hitech", "guanglan-rd", "chuansha", "pudong-airport"]
+      "stations": [
+        "hongqiao-railway",
+        "hongqiao-t2",
+        "songhong-rd",
+        "beixinjing",
+        "loushanguan-rd",
+        "zhongshan-park",
+        "jiangsu-rd",
+        "jingan-temple",
+        "west-nanjing-rd",
+        "peoples-square",
+        "east-nanjing-rd",
+        "lujiazui",
+        "pudong-south-rd",
+        "century-avenue",
+        "science-tech-museum",
+        "century-park",
+        "longyang-rd",
+        "zhangjiang-hitech",
+        "guanglan-rd",
+        "chuansha",
+        "pudong-airport"
+      ]
     },
     {
       "id": "L4",
@@ -144,91 +936,250 @@
       "color": "#5F259F",
       "avgMinPerStop": 2.3,
       "loop": true,
-      "stations": ["tangqiao", "lancun-rd", "pudian-rd", "century-avenue", "pudong-ave", "yangshupu-rd", "dalian-rd", "linping-rd", "hailun-rd", "baoshan-rd", "shanghai-railway", "zhongtan-rd", "zhenping-rd", "caoyang-rd", "jinshajiang-rd", "zhongshan-park", "west-yanan-rd", "hongqiao-rd", "yishan-rd", "shanghai-indoor-stadium", "shanghai-stadium", "dongan-rd", "damuqiao-rd", "luban-rd", "south-xizang-rd", "nanpu-bridge", "tangqiao"]
+      "stations": [
+        "tangqiao",
+        "lancun-rd",
+        "pudian-rd",
+        "century-avenue",
+        "pudong-ave",
+        "yangshupu-rd",
+        "dalian-rd",
+        "linping-rd",
+        "hailun-rd",
+        "baoshan-rd",
+        "shanghai-railway",
+        "zhongtan-rd",
+        "zhenping-rd",
+        "caoyang-rd",
+        "jinshajiang-rd",
+        "zhongshan-park",
+        "west-yanan-rd",
+        "hongqiao-rd",
+        "yishan-rd",
+        "shanghai-indoor-stadium",
+        "shanghai-stadium",
+        "dongan-rd",
+        "damuqiao-rd",
+        "luban-rd",
+        "south-xizang-rd",
+        "nanpu-bridge",
+        "tangqiao"
+      ]
     },
     {
       "id": "L6",
       "name": "Ligne 6",
       "color": "#D9027D",
       "avgMinPerStop": 2.5,
-      "stations": ["yuanshen-stadium", "century-avenue", "pudian-rd", "lancun-rd", "childrens-medical", "linyi-xincun", "west-gaoke-rd", "oriental-sports-center"]
+      "stations": [
+        "yuanshen-stadium",
+        "century-avenue",
+        "pudian-rd",
+        "lancun-rd",
+        "childrens-medical",
+        "linyi-xincun",
+        "west-gaoke-rd",
+        "oriental-sports-center"
+      ]
     },
     {
       "id": "L7",
       "name": "Ligne 7",
       "color": "#FF6900",
       "avgMinPerStop": 2.4,
-      "stations": ["zhenping-rd", "changshou-rd", "changping-rd", "jingan-temple", "changshu-rd", "zhaojiabang-rd", "dongan-rd", "middle-longhua-rd", "houtan", "changqing-rd", "yaohua-rd", "west-gaoke-rd", "longyang-rd", "huamu-rd"]
+      "stations": [
+        "zhenping-rd",
+        "changshou-rd",
+        "changping-rd",
+        "jingan-temple",
+        "changshu-rd",
+        "zhaojiabang-rd",
+        "dongan-rd",
+        "middle-longhua-rd",
+        "houtan",
+        "changqing-rd",
+        "yaohua-rd",
+        "west-gaoke-rd",
+        "longyang-rd",
+        "huamu-rd"
+      ]
     },
     {
       "id": "L8",
       "name": "Ligne 8",
       "color": "#00A3E0",
       "avgMinPerStop": 2.4,
-      "stations": ["siping-rd", "qufu-rd", "peoples-square", "dashijie", "laoximen", "lujiabang-rd", "south-xizang-rd", "china-art-museum", "yaohua-rd", "oriental-sports-center"]
+      "stations": [
+        "siping-rd",
+        "qufu-rd",
+        "peoples-square",
+        "dashijie",
+        "laoximen",
+        "lujiabang-rd",
+        "south-xizang-rd",
+        "china-art-museum",
+        "yaohua-rd",
+        "oriental-sports-center"
+      ]
     },
     {
       "id": "L9",
       "name": "Ligne 9",
       "color": "#71C5E8",
       "avgMinPerStop": 2.8,
-      "stations": ["zuibaichi-park", "songjiang-sports", "qibao", "caohejing", "yishan-rd", "xujiahui", "zhaojiabang-rd", "jiashan-rd", "dapuqiao", "madang-rd", "lujiabang-rd", "xiaonanmen", "shangcheng-rd", "century-avenue"]
+      "stations": [
+        "zuibaichi-park",
+        "songjiang-sports",
+        "qibao",
+        "caohejing",
+        "yishan-rd",
+        "xujiahui",
+        "zhaojiabang-rd",
+        "jiashan-rd",
+        "dapuqiao",
+        "madang-rd",
+        "lujiabang-rd",
+        "xiaonanmen",
+        "shangcheng-rd",
+        "century-avenue"
+      ]
     },
     {
       "id": "L10",
       "name": "Ligne 10",
       "color": "#C1A7E2",
       "avgMinPerStop": 2.4,
-      "stations": ["hongqiao-railway", "hongqiao-t2", "hongqiao-t1", "longxi-rd", "yili-rd", "hongqiao-rd", "jiaotong-uni", "shanghai-library", "south-shaanxi-rd", "xintiandi", "laoximen", "yuyuan-garden", "east-nanjing-rd", "tiantong-rd", "north-sichuan-rd", "hailun-rd", "siping-rd"]
+      "stations": [
+        "hongqiao-railway",
+        "hongqiao-t2",
+        "hongqiao-t1",
+        "longxi-rd",
+        "yili-rd",
+        "hongqiao-rd",
+        "jiaotong-uni",
+        "shanghai-library",
+        "south-shaanxi-rd",
+        "xintiandi",
+        "laoximen",
+        "yuyuan-garden",
+        "east-nanjing-rd",
+        "tiantong-rd",
+        "north-sichuan-rd",
+        "hailun-rd",
+        "siping-rd"
+      ]
     },
     {
       "id": "L11",
       "name": "Ligne 11 (Disneyland)",
       "color": "#76232F",
       "avgMinPerStop": 3.0,
-      "stations": ["zhenru", "caoyang-rd", "longde-rd", "jiangsu-rd", "jiaotong-uni", "xujiahui", "longhua", "yunjin-rd", "oriental-sports-center", "sanlin", "luoshan-rd", "kangxin-highway", "disney-resort"]
+      "stations": [
+        "zhenru",
+        "caoyang-rd",
+        "longde-rd",
+        "jiangsu-rd",
+        "jiaotong-uni",
+        "xujiahui",
+        "longhua",
+        "yunjin-rd",
+        "oriental-sports-center",
+        "sanlin",
+        "luoshan-rd",
+        "kangxin-highway",
+        "disney-resort"
+      ]
     },
     {
       "id": "L12",
       "name": "Ligne 12",
       "color": "#007B5F",
       "avgMinPerStop": 2.4,
-      "stations": ["longhua", "middle-longhua-rd", "damuqiao-rd", "jiashan-rd", "south-shaanxi-rd", "west-nanjing-rd", "hanzhong-rd", "qufu-rd", "tiantong-rd", "intl-cruise-terminal", "tilanqiao", "dalian-rd"]
+      "stations": [
+        "longhua",
+        "middle-longhua-rd",
+        "damuqiao-rd",
+        "jiashan-rd",
+        "south-shaanxi-rd",
+        "west-nanjing-rd",
+        "hanzhong-rd",
+        "qufu-rd",
+        "tiantong-rd",
+        "intl-cruise-terminal",
+        "tilanqiao",
+        "dalian-rd"
+      ]
     },
     {
       "id": "L13",
       "name": "Ligne 13",
       "color": "#EF95CF",
       "avgMinPerStop": 2.4,
-      "stations": ["jinshajiang-rd", "longde-rd", "wuning-rd", "changshou-rd", "jiangning-rd", "hanzhong-rd", "natural-history-museum", "west-nanjing-rd", "middle-huaihai-rd", "xintiandi", "madang-rd", "world-expo-museum", "shibo-avenue", "changqing-rd"]
+      "stations": [
+        "jinshajiang-rd",
+        "longde-rd",
+        "wuning-rd",
+        "changshou-rd",
+        "jiangning-rd",
+        "hanzhong-rd",
+        "natural-history-museum",
+        "west-nanjing-rd",
+        "middle-huaihai-rd",
+        "xintiandi",
+        "madang-rd",
+        "world-expo-museum",
+        "shibo-avenue",
+        "changqing-rd"
+      ]
     },
     {
       "id": "L14",
       "name": "Ligne 14",
       "color": "#827A04",
       "avgMinPerStop": 2.3,
-      "stations": ["wuning-rd", "jingan-temple", "south-huangpi-rd", "dashijie", "yuyuan-garden", "lujiazui", "pudong-south-rd", "pudong-ave"]
+      "stations": [
+        "wuning-rd",
+        "jingan-temple",
+        "south-huangpi-rd",
+        "dashijie",
+        "yuyuan-garden",
+        "lujiazui",
+        "pudong-south-rd",
+        "pudong-ave"
+      ]
     },
     {
       "id": "L16",
       "name": "Ligne 16",
       "color": "#2CD5C4",
       "avgMinPerStop": 6.5,
-      "stations": ["longyang-rd", "luoshan-rd", "wild-animal-park", "dishui-lake"]
+      "stations": [
+        "longyang-rd",
+        "luoshan-rd",
+        "wild-animal-park",
+        "dishui-lake"
+      ]
     },
     {
       "id": "L17",
       "name": "Ligne 17 (Zhujiajiao)",
       "color": "#BC796F",
       "avgMinPerStop": 6.0,
-      "stations": ["hongqiao-railway", "panlong-rd", "zhujiajiao-st"]
+      "stations": [
+        "hongqiao-railway",
+        "panlong-rd",
+        "zhujiajiao-st"
+      ]
     },
     {
       "id": "MAGLEV",
       "name": "Maglev (430 km/h)",
       "color": "#06B6D4",
       "avgMinPerStop": 8.0,
-      "stations": ["longyang-rd", "pudong-airport"]
+      "stations": [
+        "longyang-rd",
+        "pudong-airport"
+      ]
     }
   ]
 }

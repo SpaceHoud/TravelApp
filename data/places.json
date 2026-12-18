@@ -1,6 +1,6 @@
 {
   "trip": {
-    "title": "Voyage Décembre — Shanghai & Séoul",
+    "title": "Voyage Décembre : Shanghai & Séoul",
     "route": "Paris → Shanghai → Séoul → Paris",
     "activeCity": "shanghai"
   },
@@ -8,7 +8,7 @@
     {
       "id": "my-hotel",
       "city": "shanghai",
-      "name": "Mon Hôtel — Yihotel (Lujiazui Riverside)",
+      "name": "Mon Hôtel : Yihotel (Lujiazui Riverside)",
       "localName": "上海市浦东新区浦明路1888号8号楼",
       "type": "Hôtel",
       "category": "hotel",
@@ -28,12 +28,12 @@
       "day": null,
       "tiktokUrl": "",
       "price": "Réservé",
-      "practical": "Check-in / base Pudong · Métro Tangqiao (L4) à ~8–10 min"
+      "practical": "Check-in / base Pudong · Métro Tangqiao (L4) à ~8-10 min"
     },
     {
       "id": "sha-airport",
       "city": "shanghai",
-      "name": "Arrivée — Aéroport Shanghai Hongqiao (SHA)",
+      "name": "Arrivée : Aéroport Shanghai Hongqiao (SHA)",
       "localName": "上海虹桥国际机场 (T2)",
       "type": "Aéroport · Arrivée (CDG → PEK T3 → SHA)",
       "category": "airport",
@@ -53,13 +53,13 @@
       ],
       "day": "0",
       "tiktokUrl": "",
-      "price": "Métro L2/L10 ~5–6 ¥ (~0,70 €) · Didi vers Yihotel ~90–130 ¥ (~12–17 €)",
-      "practical": "Trajet vers Yihotel : Didi direct ~35–45 min (pratique avec valises) ou Métro L2 → Century Ave → L4 Tangqiao (~55 min)"
+      "price": "Métro L2/L10 ~5-6 ¥ (~0,70 €) · Didi vers Yihotel ~90-130 ¥ (~12-17 €)",
+      "practical": "Trajet vers Yihotel : Didi direct ~35-45 min (pratique avec valises) ou Métro L2 → Century Ave → L4 Tangqiao (~55 min)"
     },
     {
       "id": "pvg-airport",
       "city": "shanghai",
-      "name": "Départ — Aéroport Shanghai Pudong (PVG · T1)",
+      "name": "Départ : Aéroport Shanghai Pudong (PVG · T1)",
       "localName": "上海浦东国际机场 1号航站楼 (T1)",
       "type": "Aéroport · Départ vers Séoul (PVG T1 → ICN T2)",
       "category": "airport",
@@ -79,7 +79,7 @@
       ],
       "day": "7",
       "tiktokUrl": "https://www.tiktok.com/@ukhotel_trip/photo/7698999445072923917",
-      "price": "Maglev 40–50 ¥ (~5–6 €) · Didi depuis Yihotel ~110–150 ¥ (~14–19 €)",
+      "price": "Maglev 40-50 ¥ (~5-6 €) · Didi depuis Yihotel ~110-150 ¥ (~14-19 €)",
       "practical": "Prévoir d'arriver 3h avant (contrôle sortie + sécurité Chine) · Bien descendre au Terminal 1 (T1)"
     },
     {
@@ -105,7 +105,7 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@bilel.japon/video/7687632535047769377",
       "price": "~250 ¥/pers (~32 €)",
-      "practical": "11h00–21h30 · Spécialité hotpot mouton"
+      "practical": "11h00-21h30 · Spécialité hotpot mouton"
     },
     {
       "id": "guanguanji-huangpu",
@@ -128,8 +128,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@bilel.japon/video/7696936789558250785",
-      "price": "~120–150 ¥/pers (~15–19 €)",
-      "practical": "11h00–22h00 · Très populaire, arriver tôt le soir"
+      "price": "~120-150 ¥/pers (~15-19 €)",
+      "practical": "11h00-22h00 · Très populaire, arriver tôt le soir"
     },
     {
       "id": "guanguanji-mediagang",
@@ -151,8 +151,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7706837192819199250",
-      "price": "~120–150 ¥/pers (~15–19 €)",
-      "practical": "11h00–22h00 · Centre commercial Media Gang B1"
+      "price": "~120-150 ¥/pers (~15-19 €)",
+      "practical": "11h00-22h00 · Centre commercial Media Gang B1"
     },
     {
       "id": "pinhuiwei-muslim",
@@ -175,8 +175,8 @@
       ],
       "day": "2",
       "tiktokUrl": "https://www.tiktok.com/@bilel.japon/video/7692468480578293024",
-      "price": "~80–120 ¥/pers (~10–15 €)",
-      "practical": "10h30–22h00 · Central sur Nanjing East Rd"
+      "price": "~80-120 ¥/pers (~10-15 €)",
+      "practical": "10h30-22h00 · Central sur Nanjing East Rd"
     },
     {
       "id": "ali-lando",
@@ -191,15 +191,15 @@
         121.4426,
         31.2325
       ],
-      "description": "Cuisine méditerranéenne halal très bien notée (~150–200 ¥/pers). Cité dans 3 TikToks (#34, #46, #66).",
+      "description": "Cuisine méditerranéenne halal très bien notée (~150-200 ¥/pers). Cité dans 3 TikToks (#34, #46, #66).",
       "tags": [
         "halal",
         "méditerranéen"
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7706837192819199250",
-      "price": "~150–200 ¥/pers (~19–26 €)",
-      "practical": "11h30–22h00 · Cuisine méditerranéenne halal"
+      "price": "~150-200 ¥/pers (~19-26 €)",
+      "practical": "11h30-22h00 · Cuisine méditerranéenne halal"
     },
     {
       "id": "qudamah-burger",
@@ -222,8 +222,8 @@
       ],
       "day": "5",
       "tiktokUrl": "https://www.tiktok.com/@halal.chopsticks/photo/7688789231912652064",
-      "price": "~40–70 ¥/pers (~5–9 €)",
-      "practical": "08h00–02h30 · Parfait pour manger tard"
+      "price": "~40-70 ¥/pers (~5-9 €)",
+      "practical": "08h00-02h30 · Parfait pour manger tard"
     },
     {
       "id": "souleiman-lanzhou",
@@ -238,7 +238,7 @@
         121.473,
         31.2348
       ],
-      "description": "Nouilles tirées à la main au bœuf de Lanzhou halal — « paling recommended » (#23, #30, #63).",
+      "description": "Nouilles tirées à la main au bœuf de Lanzhou halal : « paling recommended » (#23, #30, #63).",
       "tags": [
         "halal",
         "nouilles",
@@ -246,7 +246,7 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@khayr1nn7/photo/7700116135634799892",
-      "price": "~25–45 ¥/pers (~3–6 €)",
+      "price": "~25-45 ¥/pers (~3-6 €)",
       "practical": "Service rapide toute la journée"
     },
     {
@@ -270,7 +270,7 @@
       ],
       "day": "4",
       "tiktokUrl": "https://www.tiktok.com/@khayr1nn7/photo/7700116135634799892",
-      "price": "~20–40 ¥/pers (~3–5 €)",
+      "price": "~20-40 ¥/pers (~3-5 €)",
       "practical": "Petit-déj / déjeuner rapide sur Sinan Rd"
     },
     {
@@ -286,7 +286,7 @@
         121.5198,
         31.2314
       ],
-      "description": "Restaurant turc halal haut de gamme à Pudong (~250–350 ¥/pers).",
+      "description": "Restaurant turc halal haut de gamme à Pudong (~250-350 ¥/pers).",
       "tags": [
         "halal",
         "turc",
@@ -294,8 +294,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7706837192819199250",
-      "price": "~250–350 ¥/pers (~32–45 €)",
-      "practical": "11h30–22h30 · Cadre chic à Pudong"
+      "price": "~250-350 ¥/pers (~32-45 €)",
+      "practical": "11h30-22h30 · Cadre chic à Pudong"
     },
     {
       "id": "tajine-morocco",
@@ -310,7 +310,7 @@
         121.4888,
         31.2323
       ],
-      "description": "Restaurant marocain & lounge halal près du Bund (~350–600 ¥/pers).",
+      "description": "Restaurant marocain & lounge halal près du Bund (~350-600 ¥/pers).",
       "tags": [
         "halal",
         "marocain",
@@ -318,7 +318,7 @@
       ],
       "day": "2",
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7706837192819199250",
-      "price": "~350–600 ¥/pers (~45–77 €)",
+      "price": "~350-600 ¥/pers (~45-77 €)",
       "practical": "Soirée / lounge chic près du Bund · Réservation conseillée"
     },
     {
@@ -342,8 +342,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7700165095397084434",
-      "price": "~100–160 ¥/pers (~13–20 €)",
-      "practical": "11h00–22h00 · Golden Rainbow Mall LG1"
+      "price": "~100-160 ¥/pers (~13-20 €)",
+      "practical": "11h00-22h00 · Golden Rainbow Mall LG1"
     },
     {
       "id": "yanlange-muslim",
@@ -366,8 +366,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7700165095397084434",
-      "price": "~120–180 ¥/pers (~15–23 €)",
-      "practical": "11h00–21h30 · Pudong"
+      "price": "~120-180 ¥/pers (~15-23 €)",
+      "practical": "11h00-21h30 · Pudong"
     },
     {
       "id": "brothers-kebab",
@@ -390,8 +390,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7697064537949818120",
-      "price": "~50–90 ¥/pers (~6–12 €)",
-      "practical": "11h00–23h00 · Rapide & pratique"
+      "price": "~50-90 ¥/pers (~6-12 €)",
+      "practical": "11h00-23h00 · Rapide & pratique"
     },
     {
       "id": "eli-falafel",
@@ -414,8 +414,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7697064537949818120",
-      "price": "~60–110 ¥/pers (~8–14 €)",
-      "practical": "11h00–22h30 · Proche People's Square / Bund"
+      "price": "~60-110 ¥/pers (~8-14 €)",
+      "practical": "11h00-22h30 · Proche People's Square / Bund"
     },
     {
       "id": "sumanya-bistro",
@@ -438,8 +438,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7697064537949818120",
-      "price": "~90–150 ¥/pers (~12–19 €)",
-      "practical": "11h00–22h00 · À deux pas de Nanjing Rd"
+      "price": "~90-150 ¥/pers (~12-19 €)",
+      "practical": "11h00-22h00 · À deux pas de Nanjing Rd"
     },
     {
       "id": "nanmen-hotpot",
@@ -461,8 +461,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7697064537949818120",
-      "price": "~140–200 ¥/pers (~18–26 €)",
-      "practical": "11h00–22h00 · Hotpot pékinois halal"
+      "price": "~140-200 ¥/pers (~18-26 €)",
+      "practical": "11h00-22h00 · Hotpot pékinois halal"
     },
     {
       "id": "muslim-maliya",
@@ -484,7 +484,7 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7697064537949818120",
-      "price": "~80–130 ¥/pers (~10–17 €)",
+      "price": "~80-130 ¥/pers (~10-17 €)",
       "practical": "Midi & soir · Secteur Bund"
     },
     {
@@ -507,7 +507,7 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7697064537949818120",
-      "price": "~150–250 ¥/pers (~19–32 €)",
+      "price": "~150-250 ¥/pers (~19-32 €)",
       "practical": "Midi & soir · Secteur Bund"
     },
     {
@@ -530,8 +530,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7698562617186569480",
-      "price": "~80–140 ¥/pers (~10–18 €)",
-      "practical": "11h00–21h00 · Cuisine végétarienne historique"
+      "price": "~80-140 ¥/pers (~10-18 €)",
+      "practical": "11h00-21h00 · Cuisine végétarienne historique"
     },
     {
       "id": "rusu-yisheng",
@@ -553,8 +553,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7698562617186569480",
-      "price": "~60–110 ¥/pers (~8–14 €)",
-      "practical": "11h00–20h30 · Végétarien Putuo"
+      "price": "~60-110 ¥/pers (~8-14 €)",
+      "practical": "11h00-20h30 · Végétarien Putuo"
     },
     {
       "id": "ngs-supermarket-halal",
@@ -577,7 +577,7 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7702005153494306066",
-      "price": "Courses ~10–100 ¥",
+      "price": "Courses ~10-100 ¥",
       "practical": "Supermarché · Rayon halal dédié"
     },
     {
@@ -600,7 +600,7 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7702005153494306066",
-      "price": "Courses ~10–100 ¥",
+      "price": "Courses ~10-100 ¥",
       "practical": "Épicerie halal · Pudong"
     },
     {
@@ -623,7 +623,7 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7702005153494306066",
-      "price": "Courses ~30–150 ¥",
+      "price": "Courses ~30-150 ¥",
       "practical": "Boucherie / charcuterie halal · Concession Française"
     },
     {
@@ -646,7 +646,7 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7702005153494306066",
-      "price": "Courses ~15–80 ¥",
+      "price": "Courses ~15-80 ¥",
       "practical": "Épicerie halal · Putuo"
     },
     {
@@ -669,7 +669,7 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7702005153494306066",
-      "price": "Courses ~15–80 ¥",
+      "price": "Courses ~15-80 ¥",
       "practical": "Épicerie halal · Hongkou"
     },
     {
@@ -694,12 +694,12 @@
       "day": "2",
       "tiktokUrl": "https://www.tiktok.com/@georgeandcris/video/7699188432756575502",
       "price": "~180 ¥/pers (~23 €)",
-      "practical": "11h00–21h30 · File d'attente possible (prendre ticket tôt)"
+      "practical": "11h00-21h30 · File d'attente possible (prendre ticket tôt)"
     },
     {
       "id": "jinyan-jhotel",
       "city": "shanghai",
-      "name": "Jinyan Restaurant — J Hotel Shanghai Tower",
+      "name": "Jinyan Restaurant : J Hotel Shanghai Tower",
       "localName": "锦筵 (上海中心J酒店)",
       "type": "Restaurant gastronomique",
       "category": "food",
@@ -717,13 +717,13 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@charles_n_tonic/video/7691884262571674900",
-      "price": "~600–1200 ¥/pers (~75–155 €)",
+      "price": "~600-1200 ¥/pers (~75-155 €)",
       "practical": "Gastronomique luxe dans Shanghai Tower · Réservation obligatoire"
     },
     {
       "id": "regent-bund-rooftop",
       "city": "shanghai",
-      "name": "Condé Bar — Rooftop Regent Shanghai on the Bund",
+      "name": "Condé Bar : Rooftop Regent Shanghai on the Bund",
       "localName": "上海海鸥丽晶酒店5层 Condé Bar · 黄浦路60号",
       "type": "Rooftop / Bar vue 360°",
       "category": "food",
@@ -742,13 +742,13 @@
       ],
       "day": "2",
       "tiktokUrl": "https://www.tiktok.com/@monsieur.chocolatine/video/7689741357195283745",
-      "price": "~120–250 ¥/conso (~15–32 €)",
-      "practical": "17h30–00h30 · ⚠️ Réservation obligatoire pour la terrasse vue Bund"
+      "price": "~120-250 ¥/conso (~15-32 €)",
+      "practical": "17h30-00h30 · ⚠️ Réservation obligatoire pour la terrasse vue Bund"
     },
     {
       "id": "imperial-banquet",
       "city": "shanghai",
-      "name": "Xuyan — Banquet Impérial (Flagship Tang)",
+      "name": "Xuyan : Banquet Impérial (Flagship Tang)",
       "localName": "叙宴 (旗舰店) · 静安区汶水路40号",
       "type": "Banquet impérial & Spectacle",
       "category": "food",
@@ -758,7 +758,7 @@
         121.451,
         31.2945
       ],
-      "description": "Le flagship viral du banquet impérial immersif (thème dynastie Tang) : repas + spectacle théâtral + option costume Hanfu & maquillage (~350–600 ¥ le repas/spectacle, +~200 ¥ Hanfu/coiffure). Réservation sur Trip.com / Klook (arriver 1h30–2h avant si option costume) (#33).",
+      "description": "Le flagship viral du banquet impérial immersif (thème dynastie Tang) : repas + spectacle théâtral + option costume Hanfu & maquillage (~350-600 ¥ le repas/spectacle, +~200 ¥ Hanfu/coiffure). Réservation sur Trip.com / Klook (arriver 1h30-2h avant si option costume) (#33).",
       "tags": [
         "banquet impérial",
         "hanfu",
@@ -767,8 +767,8 @@
       ],
       "day": "3",
       "tiktokUrl": "https://www.tiktok.com/@isabella.brown082/photo/7700664648705510678",
-      "price": "350–600 ¥ (~45–77 €) · +~200 ¥ Hanfu",
-      "practical": "Déj ~11h50 / Dîner ~18h50 · Réservation Trip.com · Arriver 1h30–2h avant si costume"
+      "price": "350-600 ¥ (~45-77 €) · +~200 ¥ Hanfu",
+      "practical": "Déj ~11h50 / Dîner ~18h50 · Réservation Trip.com · Arriver 1h30-2h avant si costume"
     },
     {
       "id": "ji-chang-xing",
@@ -791,8 +791,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@isabella.brown082/photo/7700664648705510678",
-      "price": "~60–110 ¥/pers (~8–14 €)",
-      "practical": "10h30–21h30 · Spécialité nouilles aux œufs de crabe"
+      "price": "~60-110 ¥/pers (~8-14 €)",
+      "practical": "10h30-21h30 · Spécialité nouilles aux œufs de crabe"
     },
     {
       "id": "13de-marzo-cafe",
@@ -815,8 +815,8 @@
       ],
       "day": "4",
       "tiktokUrl": "https://www.tiktok.com/@sandencuisine/video/7703979192479665440",
-      "price": "~25–40 ¥ (~3–5 €) peluche incluse",
-      "practical": "10h00–21h00 · Petite file fréquente l'après-midi"
+      "price": "~25-40 ¥ (~3-5 €) peluche incluse",
+      "practical": "10h00-21h00 · Petite file fréquente l'après-midi"
     },
     {
       "id": "la-cour-cafe",
@@ -839,8 +839,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@kate.camera.roll/photo/7710215148467801357",
-      "price": "~60–150 ¥ (~8–19 €)",
-      "practical": "10h00–20h00 · Voir l'alpaga Xiao Qi en journée"
+      "price": "~60-150 ¥ (~8-19 €)",
+      "practical": "10h00-20h00 · Voir l'alpaga Xiao Qi en journée"
     },
     {
       "id": "tu-yue-house",
@@ -863,7 +863,7 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@isabella.brown082/photo/7700664648705510678",
-      "price": "~60–100 ¥ (~8–13 €)",
+      "price": "~60-100 ¥ (~8-13 €)",
       "practical": "Après-midi · Salon de thé avec lapins"
     },
     {
@@ -887,8 +887,8 @@
       ],
       "day": "4",
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7698562617186569480",
-      "price": "~45–90 ¥ (~6–12 €)",
-      "practical": "10h00–22h00 · Dans Haus Nowhere"
+      "price": "~45-90 ¥ (~6-12 €)",
+      "practical": "10h00-22h00 · Dans Haus Nowhere"
     },
     {
       "id": "cubic-3-coffee",
@@ -910,8 +910,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@realchinatravell/photo/7686447271474416927",
-      "price": "~30–45 ¥ (~4–6 €)",
-      "practical": "08h30–19h00 · Yongkang Rd"
+      "price": "~30-45 ¥ (~4-6 €)",
+      "practical": "08h30-19h00 · Yongkang Rd"
     },
     {
       "id": "metal-hands-coffee",
@@ -933,8 +933,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@realchinatravell/photo/7686447271474416927",
-      "price": "~35–50 ¥ (~5–6 €)",
-      "practical": "09h00–19h00 · Xiangyang South Rd"
+      "price": "~35-50 ¥ (~5-6 €)",
+      "practical": "09h00-19h00 · Xiangyang South Rd"
     },
     {
       "id": "honky-tonk-coffee",
@@ -956,8 +956,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@realchinatravell/photo/7686447271474416927",
-      "price": "~30–50 ¥ (~4–6 €)",
-      "practical": "09h00–19h00 · Coffee Walk Concession Française"
+      "price": "~30-50 ¥ (~4-6 €)",
+      "practical": "09h00-19h00 · Coffee Walk Concession Française"
     },
     {
       "id": "yichi-garden",
@@ -980,8 +980,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@realchinatravell/photo/7686447271474416927",
-      "price": "~50–100 ¥ (~6–13 €)",
-      "practical": "10h00–21h00 · Grand café-jardin"
+      "price": "~50-100 ¥ (~6-13 €)",
+      "practical": "10h00-21h00 · Grand café-jardin"
     },
     {
       "id": "guxiu-time-tea",
@@ -1003,7 +1003,7 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7698562617186569480",
-      "price": "~60–120 ¥ (~8–15 €)",
+      "price": "~60-120 ¥ (~8-15 €)",
       "practical": "Après-midi · Pause thé traditionnelle"
     },
     {
@@ -1027,7 +1027,7 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@minghan1004/photo/7692427120416443669",
-      "price": "~30–55 ¥ (~4–7 €)",
+      "price": "~30-55 ¥ (~4-7 €)",
       "practical": "Journée & golden hour · Vue skyline North Bund"
     },
     {
@@ -1043,7 +1043,7 @@
         121.4882,
         31.2435
       ],
-      "description": "Grand marché de Noël historique du Bund. Dates : 25 nov – 27 déc (#5).",
+      "description": "Grand marché de Noël historique du Bund. Dates : 25 nov, 27 déc (#5).",
       "tags": [
         "noël",
         "décembre",
@@ -1051,8 +1051,8 @@
       ],
       "day": "3",
       "tiktokUrl": "https://www.tiktok.com/@little.journey.tr3/photo/7709446864810118432",
-      "price": "~30–40 ¥ entrée (~4–5 €)",
-      "practical": "25 nov – 27 déc · Mer–Dim (vérifier créneaux soir)"
+      "price": "~30-40 ¥ entrée (~4-5 €)",
+      "practical": "25 nov, 27 déc · Mer-Dim (vérifier créneaux soir)"
     },
     {
       "id": "xmas-paulaner-northbund",
@@ -1067,7 +1067,7 @@
         121.4995,
         31.2485
       ],
-      "description": "Marché de Noël allemand face à la skyline de Pudong. Dates : 4 – 27 déc (#5).",
+      "description": "Marché de Noël allemand face à la skyline de Pudong. Dates : 4-27 déc (#5).",
       "tags": [
         "noël",
         "décembre",
@@ -1075,8 +1075,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@little.journey.tr3/photo/7709446864810118432",
-      "price": "~30–50 ¥ entrée (~4–6 €)",
-      "practical": "4 – 27 déc · Fin d'après-midi & soir face à la skyline"
+      "price": "~30-50 ¥ entrée (~4-6 €)",
+      "practical": "4-27 déc · Fin d'après-midi & soir face à la skyline"
     },
     {
       "id": "xmas-british-gubei",
@@ -1091,15 +1091,15 @@
         121.3948,
         31.1985
       ],
-      "description": "Marché hivernal ambiance britannique. Dates : 23 – 27 déc (#5).",
+      "description": "Marché hivernal ambiance britannique. Dates : 23-27 déc (#5).",
       "tags": [
         "noël",
         "décembre"
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@little.journey.tr3/photo/7709446864810118432",
-      "price": "Gratuit – ~30 ¥",
-      "practical": "23 – 27 déc · Zone internationale Hongqiao/Gubei"
+      "price": "Gratuit, ~30 ¥",
+      "practical": "23-27 déc · Zone internationale Hongqiao/Gubei"
     },
     {
       "id": "xmas-peninsula-tree",
@@ -1146,7 +1146,7 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@little.journey.tr3/photo/7709446864810118432",
-      "price": "~60–100 ¥ patinoire (~8–13 €)",
+      "price": "~60-100 ¥ patinoire (~8-13 €)",
       "practical": "Décembre · Bund Finance Center"
     },
     {
@@ -1162,7 +1162,7 @@
         121.4485,
         31.2255
       ],
-      "description": "Marché vintage & fête foraine rétro de Noël. Dates : 24 – 27 déc (#5).",
+      "description": "Marché vintage & fête foraine rétro de Noël. Dates : 24-27 déc (#5).",
       "tags": [
         "noël",
         "vintage",
@@ -1170,8 +1170,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@little.journey.tr3/photo/7709446864810118432",
-      "price": "~20–40 ¥",
-      "practical": "24 – 27 déc · District de Jing'an"
+      "price": "~20-40 ¥",
+      "practical": "24-27 déc · District de Jing'an"
     },
     {
       "id": "xmas-capitaland-dimple",
@@ -1186,7 +1186,7 @@
         121.4748,
         31.2116
       ],
-      "description": "Marché de Noël CapitaLand. Dates : 3 – 5 déc (#5).",
+      "description": "Marché de Noël CapitaLand. Dates : 3-5 déc (#5).",
       "tags": [
         "noël",
         "décembre"
@@ -1194,7 +1194,7 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@little.journey.tr3/photo/7709446864810118432",
       "price": "Gratuit",
-      "practical": "3 – 5 déc · CapitaLand Crystal"
+      "practical": "3-5 déc · CapitaLand Crystal"
     },
     {
       "id": "xmas-common-rare-fanji",
@@ -1209,7 +1209,7 @@
         121.4694,
         31.2188
       ],
-      "description": "Grand marché créateurs, design et food. Dates : 17 – 20 déc (#5).",
+      "description": "Grand marché créateurs, design et food. Dates : 17-20 déc (#5).",
       "tags": [
         "noël",
         "créateurs",
@@ -1217,8 +1217,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@little.journey.tr3/photo/7709446864810118432",
-      "price": "~30–50 ¥",
-      "practical": "17 – 20 déc · Xintiandi / Parc Fuxing"
+      "price": "~30-50 ¥",
+      "practical": "17-20 déc · Xintiandi / Parc Fuxing"
     },
     {
       "id": "xmas-onss-tacos",
@@ -1233,7 +1233,7 @@
         121.446,
         31.203
       ],
-      "description": "Festival de street-food spécial Noël. Dates : 24 – 27 déc (#5).",
+      "description": "Festival de street-food spécial Noël. Dates : 24-27 déc (#5).",
       "tags": [
         "noël",
         "food",
@@ -1241,8 +1241,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@little.journey.tr3/photo/7709446864810118432",
-      "price": "~30–50 ¥ + stands",
-      "practical": "24 – 27 déc · Hengshan Rd"
+      "price": "~30-50 ¥ + stands",
+      "practical": "24-27 déc · Hengshan Rd"
     },
     {
       "id": "xmas-taboji-changfeng",
@@ -1257,15 +1257,15 @@
         121.3982,
         31.2266
       ],
-      "description": "Marché hivernal sur le thème des animaux (27 – 29 nov) (#5).",
+      "description": "Marché hivernal sur le thème des animaux (27-29 nov) (#5).",
       "tags": [
         "noël",
         "animaux"
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@little.journey.tr3/photo/7709446864810118432",
-      "price": "~20–40 ¥",
-      "practical": "27 – 29 nov · Changfeng / Joy City"
+      "price": "~20-40 ¥",
+      "practical": "27-29 nov · Changfeng / Joy City"
     },
     {
       "id": "xmas-bakery-fest",
@@ -1280,7 +1280,7 @@
         121.462,
         31.225
       ],
-      "description": "Boulangeries artisanales & pâtisseries édition Noël : 19–20 déc, 24–27 déc, 1–3 jan (#5).",
+      "description": "Boulangeries artisanales & pâtisseries édition Noël : 19-20 déc, 24-27 déc, 1-3 jan (#5).",
       "tags": [
         "noël",
         "boulangerie",
@@ -1288,8 +1288,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@little.journey.tr3/photo/7709446864810118432",
-      "price": "~20–40 ¥ + stands",
-      "practical": "19–20 déc, 24–27 déc, 1–3 jan"
+      "price": "~20-40 ¥ + stands",
+      "practical": "19-20 déc, 24-27 déc, 1-3 jan"
     },
     {
       "id": "the-bund",
@@ -1314,7 +1314,7 @@
       "day": "2",
       "tiktokUrl": "https://www.tiktok.com/@air_voyages/video/7699972141646630177",
       "price": "Gratuit · Croisière ~120 ¥",
-      "practical": "24h/24 · Prévoir 1h30–2h · Illuminations 18h–22h/23h"
+      "practical": "24h/24 · Prévoir 1h30-2h · Illuminations 18h-22h/23h"
     },
     {
       "id": "north-bund-park",
@@ -1362,7 +1362,7 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@minghan1004/photo/7692427120416443669",
       "price": "Gratuit",
-      "practical": "24h/24 · Spot photo 20–30 min"
+      "practical": "24h/24 · Spot photo 20-30 min"
     },
     {
       "id": "huqiu-rockbund-photo",
@@ -1410,7 +1410,7 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@minghan1004/photo/7692427120416443669",
       "price": "Gratuit",
-      "practical": "Mer/Jeu/Sam/Dim 09h00–17h00 · Photo iconique depuis l'entrée"
+      "practical": "Mer/Jeu/Sam/Dim 09h00-17h00 · Photo iconique depuis l'entrée"
     },
     {
       "id": "china-securities-museum",
@@ -1433,7 +1433,7 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@minghan1004/photo/7692427120416443669",
       "price": "Gratuit (sur résa)",
-      "practical": "Mar–Dim · Extérieur libre 24h/24"
+      "practical": "Mar-Dim · Extérieur libre 24h/24"
     },
     {
       "id": "shanghai-tower",
@@ -1457,7 +1457,7 @@
       "day": "6",
       "tiktokUrl": "https://www.tiktok.com/@1hourtravelguides_/photo/7704099385595972895",
       "price": "180 ¥ observatoire (~23 €) · Extérieur gratuit",
-      "practical": "08h30–21h30 · 118e étage · Prévoir 1h30"
+      "practical": "08h30-21h30 · 118e étage · Prévoir 1h30"
     },
     {
       "id": "oriental-pearl",
@@ -1480,7 +1480,7 @@
       "day": "6",
       "tiktokUrl": "https://www.tiktok.com/@traveltoqin/video/7694967374176374023",
       "price": "199 ¥ « Deux Boules » (~25 €) · Resto tournant 378 ¥",
-      "practical": "09h00–21h00 · Arriver à 16h00 pile (jour + coucher de soleil + nuit, 2h–2h30) · Métro Lujiazui L2/L14"
+      "practical": "09h00-21h00 · Arriver à 16h00 pile (jour + coucher de soleil + nuit, 2h-2h30) · Métro Lujiazui L2/L14"
     },
     {
       "id": "yu-garden",
@@ -1504,7 +1504,7 @@
       "day": "3",
       "tiktokUrl": "https://www.tiktok.com/@miss.gayane/photo/7705366604019748129",
       "price": "40 ¥ jardin (~5 €) · Bazar gratuit",
-      "practical": "Jardin 09h00–16h30 · Show lumineux toutes les heures 19h30–22h"
+      "practical": "Jardin 09h00-16h30 · Show lumineux toutes les heures 19h30-22h"
     },
     {
       "id": "1933-old-millfun",
@@ -1528,7 +1528,7 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@travel_with_zied/photo/7684272230708038934",
       "price": "Gratuit",
-      "practical": "09h00–22h00 · Prévoir 1h–1h30"
+      "practical": "09h00-22h00 · Prévoir 1h-1h30"
     },
     {
       "id": "jingan-temple",
@@ -1552,7 +1552,7 @@
       "day": "4",
       "tiktokUrl": "https://www.tiktok.com/@traveltoqin/video/7694967374176374023",
       "price": "50 ¥ (~6,5 €)",
-      "practical": "07h30–17h00 · Prévoir 1h–1h30"
+      "practical": "07h30-17h00 · Prévoir 1h-1h30"
     },
     {
       "id": "longhua-temple",
@@ -1576,7 +1576,7 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@kaisa.travel.euro/video/7704371344363834646",
       "price": "Gratuit (encens offert)",
-      "practical": "07h00–16h30 · Prévoir 1h–1h30"
+      "practical": "07h00-16h30 · Prévoir 1h-1h30"
     },
     {
       "id": "zhenru-temple",
@@ -1599,7 +1599,7 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@travel_with_zied/photo/7684272230708038934",
       "price": "10 ¥ (~1,3 €)",
-      "practical": "06h00–16h00 · Temple calme hors circuits"
+      "practical": "06h00-16h00 · Temple calme hors circuits"
     },
     {
       "id": "shanghai-greenhouse-garden",
@@ -1622,8 +1622,8 @@
       ],
       "day": "6",
       "tiktokUrl": "https://www.tiktok.com/@lina_china_privatetravel/photo/7699882217815756045",
-      "price": "98–100 ¥ (~13 €)",
-      "practical": "09h00–21h00 (dernière entrée 20h30, fermé lundi) · ~3h · Métro Houtan (L7, 10 min à pied)"
+      "price": "98-100 ¥ (~13 €)",
+      "practical": "09h00-21h00 (dernière entrée 20h30, fermé lundi) · ~3h · Métro Houtan (L7, 10 min à pied)"
     },
     {
       "id": "suzhou-creek-cruise",
@@ -1646,8 +1646,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@isabella.brown082/photo/7700664648705510678",
-      "price": "60–100 ¥ (~8–13 €)",
-      "practical": "Croisière ~30–60 min · Superbe à la tombée de la nuit"
+      "price": "60-100 ¥ (~8-13 €)",
+      "practical": "Croisière ~30-60 min · Superbe à la tombée de la nuit"
     },
     {
       "id": "changfeng-park",
@@ -1670,7 +1670,7 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7698562617186569480",
       "price": "Gratuit",
-      "practical": "05h00–21h30 · Balade lac"
+      "practical": "05h00-21h30 · Balade lac"
     },
     {
       "id": "songjiang-mosque",
@@ -1695,7 +1695,7 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@travel_with_zied/video/7679013795137654018",
       "price": "Gratuit",
-      "practical": "08h00–16h30 · Prévoir 1h (+ repas halal à côté)"
+      "practical": "08h00-16h30 · Prévoir 1h (+ repas halal à côté)"
     },
     {
       "id": "fuyou-road-mosque",
@@ -1766,8 +1766,8 @@
       ],
       "day": "1",
       "tiktokUrl": "https://www.tiktok.com/@little.journey.tr3/photo/7709446864810118432",
-      "price": "~475–719 ¥ (~60–92 € selon jour)",
-      "practical": "08h30–21h30 · Journée entière · Appli Shanghai Disney Resort obligatoire"
+      "price": "~475-719 ¥ (~60-92 € selon jour)",
+      "practical": "08h30-21h30 · Journée entière · Appli Shanghai Disney Resort obligatoire"
     },
     {
       "id": "teamlab-borderless",
@@ -1790,8 +1790,8 @@
       ],
       "day": "6",
       "tiktokUrl": "https://www.tiktok.com/@isabella.brown082/photo/7700664648705510678",
-      "price": "~229–249 ¥ (~29–32 €)",
-      "practical": "10h30–20h30 (fermé lun) · Prévoir 2h–2h30 · Réserver à l'avance"
+      "price": "~229-249 ¥ (~29-32 €)",
+      "practical": "10h30-20h30 (fermé lun) · Prévoir 2h-2h30 · Réserver à l'avance"
     },
     {
       "id": "shanghai-astronomy-museum",
@@ -1815,7 +1815,7 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@little.journey.tr3/photo/7694961522820304161",
       "price": "30 ¥ (~4 €)",
-      "practical": "Mar–Dim 09h30–16h00 · Réservation WeChat/Trip.com 3 jours avant · Demi-journée"
+      "practical": "Mar-Dim 09h30-16h00 · Réservation WeChat/Trip.com 3 jours avant · Demi-journée"
     },
     {
       "id": "shanghai-natural-history",
@@ -1839,7 +1839,7 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@little.journey.tr3/photo/7694961522820304161",
       "price": "30 ¥ (~4 €)",
-      "practical": "Mar–Dim 09h00–17h00 · Prévoir 2h–3h"
+      "practical": "Mar-Dim 09h00-17h00 · Prévoir 2h-3h"
     },
     {
       "id": "shanghai-science-museum",
@@ -1863,7 +1863,7 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@little.journey.tr3/photo/7694961522820304161",
       "price": "45 ¥ (~6 €)",
-      "practical": "Mar–Dim 09h00–17h00 · Vérifier réouverture expo"
+      "practical": "Mar-Dim 09h00-17h00 · Vérifier réouverture expo"
     },
     {
       "id": "shanghai-ocean-aquarium",
@@ -1887,7 +1887,7 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@little.journey.tr3/photo/7694961522820304161",
       "price": "160 ¥ (~20 €)",
-      "practical": "09h00–18h00 · Prévoir 1h30–2h"
+      "practical": "09h00-18h00 · Prévoir 1h30-2h"
     },
     {
       "id": "shanghai-museum",
@@ -1911,7 +1911,7 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7697064537949818120",
       "price": "Gratuit (sur résa)",
-      "practical": "Mar–Dim 09h00–17h00 (fermé lun) · Réserver sur WeChat avec passeport"
+      "practical": "Mar-Dim 09h00-17h00 (fermé lun) · Réserver sur WeChat avec passeport"
     },
     {
       "id": "shanghai-wild-animal-park",
@@ -1935,7 +1935,7 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@lina_china_privatetravel/photo/7700226750290218253",
       "price": "165 ¥ (~21 €)",
-      "practical": "09h00–17h00 · Demi-journée / journée"
+      "practical": "09h00-17h00 · Demi-journée / journée"
     },
     {
       "id": "shanghai-romance-show",
@@ -1957,7 +1957,7 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@lina_china_privatetravel/photo/7699882217815756045",
-      "price": "~260–340 ¥ (~33–44 €)",
+      "price": "~260-340 ¥ (~33-44 €)",
       "practical": "Spectacle 1h + parc immersif · Réserver sur Trip.com"
     },
     {
@@ -1982,7 +1982,7 @@
       "day": "2",
       "tiktokUrl": "https://www.tiktok.com/@traveltoqin/video/7694967374176374023",
       "price": "Gratuit (sur résa)",
-      "practical": "10h00–22h00 · Réserver créneau gratuit via mini-programme LV WeChat"
+      "practical": "10h00-22h00 · Réserver créneau gratuit via mini-programme LV WeChat"
     },
     {
       "id": "french-concession-wukang",
@@ -2007,7 +2007,7 @@
       "day": "4",
       "tiktokUrl": "https://www.tiktok.com/@yns.prk/photo/7692465883133873429",
       "price": "Gratuit (balade)",
-      "practical": "Idéal matin ou fin d'aprem · Prévoir 2h–3h"
+      "practical": "Idéal matin ou fin d'aprem · Prévoir 2h-3h"
     },
     {
       "id": "tianzifang",
@@ -2031,7 +2031,7 @@
       "day": "5",
       "tiktokUrl": "https://www.tiktok.com/@travel_with_zied/photo/7684272230708038934",
       "price": "Gratuit (accès)",
-      "practical": "10h00–22h00 · Prévoir 1h30"
+      "practical": "10h00-22h00 · Prévoir 1h30"
     },
     {
       "id": "xintiandi",
@@ -2055,7 +2055,7 @@
       "day": "5",
       "tiktokUrl": "https://www.tiktok.com/@travel_with_zied/photo/7684272230708038934",
       "price": "Gratuit (accès)",
-      "practical": "10h00–23h00 · Top fin d'aprem & soirée"
+      "practical": "10h00-23h00 · Top fin d'aprem & soirée"
     },
     {
       "id": "nanjing-road",
@@ -2079,7 +2079,7 @@
       "day": "2",
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7685939004734180626",
       "price": "Gratuit (accès)",
-      "practical": "24h/24 (boutiques 10h–22h) · Prévoir 2h"
+      "practical": "24h/24 (boutiques 10h-22h) · Prévoir 2h"
     },
     {
       "id": "gentle-monster-haus",
@@ -2103,7 +2103,7 @@
       "day": "4",
       "tiktokUrl": "https://www.tiktok.com/@marion.font/photo/7681103012709928225",
       "price": "Gratuit (entrée)",
-      "practical": "10h00–22h00 · Prévoir 45 min"
+      "practical": "10h00-22h00 · Prévoir 45 min"
     },
     {
       "id": "fake-market-ap-plaza",
@@ -2118,7 +2118,7 @@
         121.5437,
         31.2183
       ],
-      "description": "Grand marché souterrain pour souvenirs, vêtements, sacs et gadgets — super ambiance, négociation obligatoire (#6) !",
+      "description": "Grand marché souterrain pour souvenirs, vêtements, sacs et gadgets : super ambiance, négociation obligatoire (#6) !",
       "tags": [
         "shopping",
         "négociation",
@@ -2127,7 +2127,7 @@
       "day": "7",
       "tiktokUrl": "https://www.tiktok.com/@marion.font/photo/7681103012709928225",
       "price": "Entrée gratuite · Négocier -60 à -70%",
-      "practical": "10h00–20h00 · Prévoir 1h30–2h"
+      "practical": "10h00-20h00 · Prévoir 1h30-2h"
     },
     {
       "id": "1000-trees",
@@ -2151,7 +2151,7 @@
       "day": "6",
       "tiktokUrl": "https://www.tiktok.com/@marion.font/photo/7681103012709928225",
       "price": "Gratuit",
-      "practical": "10h00–22h00 · 30 min photo extérieure / promenade Suzhou Creek"
+      "practical": "10h00-22h00 · 30 min photo extérieure / promenade Suzhou Creek"
     },
     {
       "id": "panlong-tiandi",
@@ -2175,7 +2175,7 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@lina_china_privatetravel/photo/7699882217815756045",
       "price": "Gratuit (accès)",
-      "practical": "10h00–22h00 · Super en fin d'aprem & soirée"
+      "practical": "10h00-22h00 · Super en fin d'aprem & soirée"
     },
     {
       "id": "global-harbor-mall",
@@ -2198,7 +2198,7 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7698562617186569480",
       "price": "Gratuit (accès)",
-      "practical": "10h00–22h00 · Grand mall Putuo"
+      "practical": "10h00-22h00 · Grand mall Putuo"
     },
     {
       "id": "super-brand-mall",
@@ -2222,7 +2222,7 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@1hourtravelguides_/photo/7704099385595972895",
       "price": "Gratuit (accès)",
-      "practical": "10h00–22h00 · Lujiazui"
+      "practical": "10h00-22h00 · Lujiazui"
     },
     {
       "id": "qibao-old-street",
@@ -2244,8 +2244,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@marion.font/photo/7681103012709928225",
-      "price": "Gratuit · Snacks ~10–30 ¥",
-      "practical": "09h00–21h00 · ~50 min en métro L9"
+      "price": "Gratuit · Snacks ~10-30 ¥",
+      "practical": "09h00-21h00 · ~50 min en métro L9"
     },
     {
       "id": "chuansha-ancient-town",
@@ -2291,7 +2291,7 @@
       ],
       "day": "7",
       "tiktokUrl": "https://www.tiktok.com/@yns.prk/photo/7692465883133873429",
-      "price": "~300–500 ¥ (~38–64 €) forfait 18–24h",
+      "price": "~300-500 ¥ (~38-64 €) forfait 18-24h",
       "practical": "24h/24 · Bains, fruits, repos · Très proche de ton hôtel !"
     },
     {
@@ -2314,7 +2314,7 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@isabella.brown082/photo/7700664648705510678",
-      "price": "~250–450 ¥ (~32–58 €)",
+      "price": "~250-450 ¥ (~32-58 €)",
       "practical": "24h/24 · Sources chaudes & spa"
     },
     {
@@ -2337,8 +2337,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@yns.prk/photo/7692465883133873429",
-      "price": "~250–450 ¥/séance (~32–58 €)",
-      "practical": "11h00–23h00 · Réservation conseillée"
+      "price": "~250-450 ¥/séance (~32-58 €)",
+      "practical": "11h00-23h00 · Réservation conseillée"
     },
     {
       "id": "pudor-spa",
@@ -2362,7 +2362,7 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@jujujucloe/photo/7688400724966804756",
-      "price": "~300–600 ¥ (~38–77 €) buffet inclus",
+      "price": "~300-600 ¥ (~38-77 €) buffet inclus",
       "practical": "Ouvert tard / 24h · Massage 80 min + buffet à volonté + cinéma"
     },
     {
@@ -2373,7 +2373,7 @@
       "type": "Excursion journée (25 min TGV)",
       "category": "daytrip",
       "neighborhood": "Jiangsu (Alentours)",
-      "address": "25–30 min en TGV depuis Shanghai",
+      "address": "25-30 min en TGV depuis Shanghai",
       "coords": [
         120.6258,
         31.3204
@@ -2387,7 +2387,7 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@miatravelschina/video/7705182141520432404",
-      "price": "TGV ~40 ¥/trajet (~5 €) · Jardins ~40–80 ¥",
+      "price": "TGV ~40 ¥/trajet (~5 €) · Jardins ~40-80 ¥",
       "practical": "25 min TGV depuis Hongqiao · Journée complète"
     },
     {
@@ -2412,7 +2412,7 @@
       "day": "5",
       "tiktokUrl": "https://www.tiktok.com/@gochinanow_/photo/7702380748157897997",
       "price": "Métro ~7 ¥ · Village gratuit (barque ~60 ¥)",
-      "practical": "08h30–17h00 · Demi-journée (Ligne 17)"
+      "practical": "08h30-17h00 · Demi-journée (Ligne 17)"
     },
     {
       "id": "qiandeng",
@@ -2434,7 +2434,7 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@travel_with_zied/photo/7684272230708038934",
-      "price": "~40–60 ¥ entrée (~5–8 €)",
+      "price": "~40-60 ¥ entrée (~5-8 €)",
       "practical": "Demi-journée · Village d'eau calme"
     },
     {
@@ -2444,7 +2444,7 @@
       "localName": "杭州 · 西湖",
       "type": "Excursion ville (TGV)",
       "category": "daytrip",
-      "neighborhood": "Zhejiang (~45–60 min TGV)",
+      "neighborhood": "Zhejiang (~45-60 min TGV)",
       "address": "West Lake, Hangzhou",
       "coords": [
         120.1551,
@@ -2459,7 +2459,7 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@kate.camera.roll/photo/7697147564449090830",
       "price": "TGV ~73 ¥/trajet (~9 €) · Lac gratuit",
-      "practical": "45–60 min TGV depuis Hongqiao · Journée complète"
+      "practical": "45-60 min TGV depuis Hongqiao · Journée complète"
     },
     {
       "id": "wuxi-daytrip",
@@ -2504,7 +2504,7 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@kate.camera.roll/photo/7697147564449090830",
-      "price": "TGV ~70–90 ¥/trajet (~9–11 €)",
+      "price": "TGV ~70-90 ¥/trajet (~9-11 €)",
       "practical": "Excursion journée · Villages d'eau & lac"
     },
     {
@@ -2529,8 +2529,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@aishainchina/photo/7692476684636917000",
-      "price": "~120–180 ¥/pers (~15–23 €)",
-      "practical": "11h30–22h30 · Thé offert · Proche Nanjing Rd"
+      "price": "~120-180 ¥/pers (~15-23 €)",
+      "practical": "11h30-22h30 · Thé offert · Proche Nanjing Rd"
     },
     {
       "id": "mado-nanjing",
@@ -2553,7 +2553,7 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@aishainchina/photo/7689525774012927239",
-      "price": "~80–150 ¥/pers (~10–19 €)",
+      "price": "~80-150 ¥/pers (~10-19 €)",
       "practical": "Matin & journée · Idéal petit-déjeuner turc"
     },
     {
@@ -2577,8 +2577,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@alpha_balde06/photo/7690336348879850760",
-      "price": "~100–150 ¥/pers (~13–19 €)",
-      "practical": "11h00–22h00 · Pudong"
+      "price": "~100-150 ¥/pers (~13-19 €)",
+      "practical": "11h00-22h00 · Pudong"
     },
     {
       "id": "changyingsan-brother",
@@ -2601,8 +2601,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@alpha_balde06/photo/7690336348879850760",
-      "price": "~130–180 ¥/pers (~17–23 €)",
-      "practical": "11h00–22h30 · Hotpot marmite cuivre"
+      "price": "~130-180 ¥/pers (~17-23 €)",
+      "practical": "11h00-22h30 · Hotpot marmite cuivre"
     },
     {
       "id": "muslim-ningxia-impression",
@@ -2625,8 +2625,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@alpha_balde06/photo/7690336348879850760",
-      "price": "~120–180 ¥/pers (~15–23 €)",
-      "practical": "11h00–21h30 · Spécialité agneau du Ningxia"
+      "price": "~120-180 ¥/pers (~15-23 €)",
+      "practical": "11h00-21h30 · Spécialité agneau du Ningxia"
     },
     {
       "id": "yershari-xuhui",
@@ -2649,8 +2649,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@alpha_balde06/photo/7690336348879850760",
-      "price": "~100–150 ¥/pers (~13–19 €)",
-      "practical": "11h00–22h00 · Ambiance Route de la Soie"
+      "price": "~100-150 ¥/pers (~13-19 €)",
+      "practical": "11h00-22h00 · Ambiance Route de la Soie"
     },
     {
       "id": "yixin-zhai",
@@ -2673,8 +2673,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@alpha_balde06/photo/7690336348879850760",
-      "price": "~40–80 ¥/pers (~5–10 €)",
-      "practical": "07h00–20h30 · Culte pour les raviolis bœuf poêlés"
+      "price": "~40-80 ¥/pers (~5-10 €)",
+      "practical": "07h00-20h30 · Culte pour les raviolis bœuf poêlés"
     },
     {
       "id": "asa-restaurant",
@@ -2697,8 +2697,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@alpha_balde06/photo/7690336348879850760",
-      "price": "~120–180 ¥/pers (~15–23 €)",
-      "practical": "11h30–22h00 · Grillades moyen-orientales"
+      "price": "~120-180 ¥/pers (~15-23 €)",
+      "practical": "11h30-22h00 · Grillades moyen-orientales"
     },
     {
       "id": "hui-flavour",
@@ -2720,7 +2720,7 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@thintini/photo/7700251303213010184",
-      "price": "~70–110 ¥/pers (~9–14 €)",
+      "price": "~70-110 ¥/pers (~9-14 €)",
       "practical": "Midi & soir · Centre"
     },
     {
@@ -2744,13 +2744,13 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@sellytandian/photo/7701341783367666964",
-      "price": "~180–280 ¥/pers (~23–36 €)",
-      "practical": "11h00–14h00 & 17h00–21h30 · 1★ Michelin · Prévoir file ou résa"
+      "price": "~180-280 ¥/pers (~23-36 €)",
+      "practical": "11h00-14h00 & 17h00-21h30 · 1★ Michelin · Prévoir file ou résa"
     },
     {
       "id": "lost-heaven-bund",
       "city": "shanghai",
-      "name": "Lost Heaven — The Bund (Michelin)",
+      "name": "Lost Heaven : The Bund (Michelin)",
       "localName": "花马天堂云南餐厅 · 黄浦区延安东路17号",
       "type": "Restaurant Michelin (Yunnan)",
       "category": "food",
@@ -2768,8 +2768,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@sellytandian/photo/7701341783367666964",
-      "price": "~220–350 ¥/pers (~28–45 €)",
-      "practical": "11h30–14h00 & 17h30–22h30 · Réservation conseillée le soir"
+      "price": "~220-350 ¥/pers (~28-45 €)",
+      "practical": "11h30-14h00 & 17h30-22h30 · Réservation conseillée le soir"
     },
     {
       "id": "lailai-xiaolong",
@@ -2792,8 +2792,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@sellytandian/photo/7701341783367666964",
-      "price": "~40–80 ¥/pers (~5–10 €)",
-      "practical": "08h00–20h00 · Bib Gourmand Michelin · Éviter 12h–13h30"
+      "price": "~40-80 ¥/pers (~5-10 €)",
+      "practical": "08h00-20h00 · Bib Gourmand Michelin · Éviter 12h-13h30"
     },
     {
       "id": "da-hu-chun",
@@ -2808,7 +2808,7 @@
         121.4865,
         31.2335
       ],
-      "description": "Institution fondée en 1932, Bib Gourmand Michelin pour ses shengjianbao (brioches poêlées) — top au petit-déj (#24).",
+      "description": "Institution fondée en 1932, Bib Gourmand Michelin pour ses shengjianbao (brioches poêlées) : top au petit-déj (#24).",
       "tags": [
         "michelin",
         "shengjianbao",
@@ -2816,8 +2816,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@sellytandian/photo/7701341783367666964",
-      "price": "~25–45 ¥/pers (~3–6 €)",
-      "practical": "07h00–19h30 · Bib Gourmand · Top au petit-déjeuner"
+      "price": "~25-45 ¥/pers (~3-6 €)",
+      "practical": "07h00-19h30 · Bib Gourmand · Top au petit-déjeuner"
     },
     {
       "id": "wei-xiang-zhai",
@@ -2840,8 +2840,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@morganedehb/photo/7708445463468395808",
-      "price": "~25–45 ¥/pers (~3–6 €)",
-      "practical": "07h00–20h30 · Service express, très fréquenté à midi"
+      "price": "~25-45 ¥/pers (~3-6 €)",
+      "practical": "07h00-20h30 · Service express, très fréquenté à midi"
     },
     {
       "id": "li-bai-xie",
@@ -2864,8 +2864,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@olove_tour/photo/7698400356203515166",
-      "price": "~120–200 ¥/pers (~15–26 €)",
-      "practical": "11h00–22h00 · Demander table fenêtre vue Bund"
+      "price": "~120-200 ¥/pers (~15-26 €)",
+      "practical": "11h00-22h00 · Demander table fenêtre vue Bund"
     },
     {
       "id": "yangs-dumpling",
@@ -2888,8 +2888,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@olove_tour/photo/7698400356203515166",
-      "price": "~20–35 ¥/pers (~3–5 €)",
-      "practical": "07h00–21h30 · Street food incontournable"
+      "price": "~20-35 ¥/pers (~3-5 €)",
+      "practical": "07h00-21h30 · Street food incontournable"
     },
     {
       "id": "xian-de-lai",
@@ -2912,8 +2912,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@haley.tran_/photo/7688381979481361682",
-      "price": "~30–50 ¥/pers (~4–6 €)",
-      "practical": "08h30–21h00 · Spécialité locale rapide"
+      "price": "~30-50 ¥/pers (~4-6 €)",
+      "practical": "08h30-21h00 · Spécialité locale rapide"
     },
     {
       "id": "jia-jia-tang-bao",
@@ -2935,8 +2935,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@roadtoasiavibes/photo/7699369376868273440",
-      "price": "~35–60 ¥/pers (~5–8 €)",
-      "practical": "07h30–20h00 · Souvent en rupture en fin de journée"
+      "price": "~35-60 ¥/pers (~5-8 €)",
+      "practical": "07h30-20h00 · Souvent en rupture en fin de journée"
     },
     {
       "id": "nanxiang-steamed-bun",
@@ -2959,8 +2959,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@roadtoasiavibes/photo/7699369376868273440",
-      "price": "~50–100 ¥/pers (~6–13 €)",
-      "practical": "09h00–21h00 · Queue fréquente au cœur de Yuyuan"
+      "price": "~50-100 ¥/pers (~6-13 €)",
+      "practical": "09h00-21h00 · Queue fréquente au cœur de Yuyuan"
     },
     {
       "id": "old-jesse",
@@ -2982,8 +2982,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@roadtoasiavibes/photo/7699369376868273440",
-      "price": "~200–300 ¥/pers (~26–39 €)",
-      "practical": "11h30–14h00 & 17h00–22h00 · Réservation fortement conseillée"
+      "price": "~200-300 ¥/pers (~26-39 €)",
+      "practical": "11h30-14h00 & 17h00-22h00 · Réservation fortement conseillée"
     },
     {
       "id": "yangfang-333",
@@ -3006,7 +3006,7 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@bl.sj/photo/7697870425463835922",
-      "price": "~25–150 ¥/pers (~3–19 €)",
+      "price": "~25-150 ¥/pers (~3-19 €)",
       "practical": "Multi-adresses locales centre Huangpu"
     },
     {
@@ -3030,8 +3030,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@roadtoasiavibes/photo/7699369376868273440",
-      "price": "Entrée gratuite · Conso ~60–120 ¥",
-      "practical": "Soirée 19h00–03h00 · Bars & clubs"
+      "price": "Entrée gratuite · Conso ~60-120 ¥",
+      "practical": "Soirée 19h00-03h00 · Bars & clubs"
     },
     {
       "id": "le-labo-cafe-xintiandi",
@@ -3054,8 +3054,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@jessykai2/photo/7705394721639828769",
-      "price": "~40–65 ¥ (~5–8 €)",
-      "practical": "10h00–22h00 · Xintiandi North Block"
+      "price": "~40-65 ¥ (~5-8 €)",
+      "practical": "10h00-22h00 · Xintiandi North Block"
     },
     {
       "id": "maison-margiela-cafe",
@@ -3078,8 +3078,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@jessykai2/photo/7705394721639828769",
-      "price": "~50–95 ¥ (~6–12 €)",
-      "practical": "10h00–22h00 · JC Plaza Jing'an"
+      "price": "~50-95 ¥ (~6-12 €)",
+      "practical": "10h00-22h00 · JC Plaza Jing'an"
     },
     {
       "id": "matcha-wang",
@@ -3102,8 +3102,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@jessykai2/photo/7705394721639828769",
-      "price": "~30–48 ¥ (~4–6 €)",
-      "practical": "10h30–21h00 · Latte art panda"
+      "price": "~30-48 ¥ (~4-6 €)",
+      "practical": "10h30-21h00 · Latte art panda"
     },
     {
       "id": "the-matcha-tokyo",
@@ -3126,8 +3126,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@jessykai2/photo/7705394721639828769",
-      "price": "~35–60 ¥ (~5–8 €)",
-      "practical": "10h00–21h30 · Matcha & tiramisu"
+      "price": "~35-60 ¥ (~5-8 €)",
+      "practical": "10h00-21h30 · Matcha & tiramisu"
     },
     {
       "id": "plusone-coffee",
@@ -3150,8 +3150,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@kate.camera.roll/photo/7696850905714511118",
-      "price": "~35–65 ¥ (~5–8 €)",
-      "practical": "09h30–19h30 · Café & tiramisu"
+      "price": "~35-65 ¥ (~5-8 €)",
+      "practical": "09h30-19h30 · Café & tiramisu"
     },
     {
       "id": "apoli-itabakery",
@@ -3174,8 +3174,8 @@
       ],
       "day": "4",
       "tiktokUrl": "https://www.tiktok.com/@franklyfahmida/photo/7704798755609972000",
-      "price": "~30–70 ¥ (~4–9 €)",
-      "practical": "09h00–20h00 · Y aller tôt pour avoir tout le choix"
+      "price": "~30-70 ¥ (~4-9 €)",
+      "practical": "09h00-20h00 · Y aller tôt pour avoir tout le choix"
     },
     {
       "id": "sloppy-gin",
@@ -3198,8 +3198,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@morganedehb/photo/7708445463468395808",
-      "price": "~35–65 ¥ (~4–8 €)",
-      "practical": "10h00–20h00 · Proche Wukang Rd"
+      "price": "~35-65 ¥ (~4-8 €)",
+      "practical": "10h00-20h00 · Proche Wukang Rd"
     },
     {
       "id": "the-vessel-cafe",
@@ -3224,7 +3224,7 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@kate.camera.roll/photo/7707894418535124254",
       "price": "~68 ¥ café + gâteau (~9 €)",
-      "practical": "10h00–20h00 · 7e étage Shamei Bldg · Top au coucher du soleil"
+      "practical": "10h00-20h00 · 7e étage Shamei Bldg · Top au coucher du soleil"
     },
     {
       "id": "molly-tea",
@@ -3247,8 +3247,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@haley.tran_/photo/7688381979481361682",
-      "price": "~18–26 ¥ (~2,5–3,5 €)",
-      "practical": "10h00–22h00 · Commande rapide via mini-programme ou comptoir"
+      "price": "~18-26 ¥ (~2,5-3,5 €)",
+      "practical": "10h00-22h00 · Commande rapide via mini-programme ou comptoir"
     },
     {
       "id": "te-tea",
@@ -3270,7 +3270,7 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@pristyq/photo/7700158209549438229",
-      "price": "~45–90 ¥ (~6–12 €)",
+      "price": "~45-90 ¥ (~6-12 €)",
       "practical": "Après-midi · Salon de thé minimaliste"
     },
     {
@@ -3295,8 +3295,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@kate.camera.roll/photo/7696850905714511118",
-      "price": "100–150 ¥ (~13–19 €)",
-      "practical": "10h00–21h00 · Y aller fin d'aprem pour la vue nocturne sur le Bund"
+      "price": "100-150 ¥ (~13-19 €)",
+      "practical": "10h00-21h00 · Y aller fin d'aprem pour la vue nocturne sur le Bund"
     },
     {
       "id": "power-station-of-art",
@@ -3311,7 +3311,7 @@
         121.4847,
         31.2025
       ],
-      "description": "Ancienne centrale électrique devenue musée d'art contemporain — GRATUIT sur réservation WeChat la veille (fermé lundi) (#43).",
+      "description": "Ancienne centrale électrique devenue musée d'art contemporain : GRATUIT sur réservation WeChat la veille (fermé lundi) (#43).",
       "tags": [
         "musée",
         "gratuit",
@@ -3320,7 +3320,7 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@dankertlevitsky/photo/7704253879038364950",
       "price": "Gratuit (expos temp. ~60 ¥)",
-      "practical": "Mar–Dim 11h00–19h00 (fermé lun) · Réserver sur WeChat"
+      "practical": "Mar-Dim 11h00-19h00 (fermé lun) · Réserver sur WeChat"
     },
     {
       "id": "china-art-museum",
@@ -3335,7 +3335,7 @@
         121.4937,
         31.1852
       ],
-      "description": "Monumental pavillon chinois rouge de l'Expo 2010 — entrée GRATUITE (réserver via WeChat la veille, fermé lundi) (#1, #43).",
+      "description": "Monumental pavillon chinois rouge de l'Expo 2010 : entrée GRATUITE (réserver via WeChat la veille, fermé lundi) (#1, #43).",
       "tags": [
         "musée",
         "gratuit",
@@ -3344,7 +3344,7 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@coraliedjelil/photo/7710936261980114208",
       "price": "Gratuit (sur résa)",
-      "practical": "Mar–Dim 10h00–18h00 (fermé lun) · Juste à côté de ton hôtel !"
+      "practical": "Mar-Dim 10h00-18h00 (fermé lun) · Juste à côté de ton hôtel !"
     },
     {
       "id": "shanghai-museum-east",
@@ -3368,7 +3368,7 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@coraliedjelil/photo/7710936261980114208",
       "price": "Gratuit (sur résa)",
-      "practical": "Mer–Lun 10h00–18h00 (fermé mar) · Réserver sur WeChat avec passeport"
+      "practical": "Mer-Lun 10h00-18h00 (fermé mar) · Réserver sur WeChat avec passeport"
     },
     {
       "id": "m50-art-district",
@@ -3392,7 +3392,7 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@coraliedjelil/photo/7710936261980114208",
       "price": "Gratuit",
-      "practical": "10h00–18h00 · Prévoir 1h–1h30"
+      "practical": "10h00-18h00 · Prévoir 1h-1h30"
     },
     {
       "id": "rockbund-art-museum",
@@ -3415,8 +3415,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@kate.camera.roll/photo/7696850905714511118",
-      "price": "Gratuit – ~60 ¥ selon expo",
-      "practical": "Mer–Dim 11h00–20h00 · Prévoir 1h"
+      "price": "Gratuit, ~60 ¥ selon expo",
+      "practical": "Mer-Dim 11h00-20h00 · Prévoir 1h"
     },
     {
       "id": "urban-planning-museum",
@@ -3440,7 +3440,7 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@coraliedjelil/photo/7710936261980114208",
       "price": "30 ¥ (~4 €)",
-      "practical": "Jeu–Mar 09h00–17h00 (fermé mer) · Prévoir 1h30"
+      "practical": "Jeu-Mar 09h00-17h00 (fermé mer) · Prévoir 1h30"
     },
     {
       "id": "jade-buddha-temple",
@@ -3464,7 +3464,7 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@morganedehb/photo/7708445463468395808",
       "price": "20 ¥ (~2,5 €)",
-      "practical": "08h00–16h30 · Prévoir 1h"
+      "practical": "08h00-16h30 · Prévoir 1h"
     },
     {
       "id": "st-ignatius-cathedral",
@@ -3488,7 +3488,7 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@coraliedjelil/photo/7710936261980114208",
       "price": "Gratuit",
-      "practical": "Mar–Sam 09h00–16h00 · Extérieur libre"
+      "practical": "Mar-Sam 09h00-16h00 · Extérieur libre"
     },
     {
       "id": "huangpu-ferry-2yuan",
@@ -3513,7 +3513,7 @@
       "day": "0",
       "tiktokUrl": "https://www.tiktok.com/@dankertlevitsky/photo/7704253879038364950",
       "price": "2 ¥ (~0,25 € !)",
-      "practical": "07h00–22h00 · Traversée 10 min · Pont supérieur au coucher du soleil"
+      "practical": "07h00-22h00 · Traversée 10 min · Pont supérieur au coucher du soleil"
     },
     {
       "id": "lujiazui-exit6-spot",
@@ -3585,7 +3585,7 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@iris_wallen241/photo/7701427691362290976",
       "price": "Gratuit",
-      "practical": "05h00–22h00 · Vue de nuit sur Pudong"
+      "practical": "05h00-22h00 · Vue de nuit sur Pudong"
     },
     {
       "id": "west-bund-waterfront",
@@ -3609,7 +3609,7 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@kate.camera.roll/photo/7707894418535124254",
       "price": "Gratuit",
-      "practical": "24h/24 · Balade 1h30–2h"
+      "practical": "24h/24 · Balade 1h30-2h"
     },
     {
       "id": "fuxing-park",
@@ -3633,7 +3633,7 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@coraliedjelil/photo/7710936261980114208",
       "price": "Gratuit",
-      "practical": "05h00–21h00 · Très animé le matin"
+      "practical": "05h00-21h00 · Très animé le matin"
     },
     {
       "id": "century-park",
@@ -3657,7 +3657,7 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@coraliedjelil/photo/7710936261980114208",
       "price": "Gratuit",
-      "practical": "05h00–21h00 · Grand parc Pudong"
+      "practical": "05h00-21h00 · Grand parc Pudong"
     },
     {
       "id": "binjiang-forest-park",
@@ -3681,7 +3681,7 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@kate.camera.roll/photo/7696850905714511118",
       "price": "Gratuit",
-      "practical": "08h00–17h00 · Grand parc nature au nord"
+      "practical": "08h00-17h00 · Grand parc nature au nord"
     },
     {
       "id": "sheshan-forest-basilica",
@@ -3705,7 +3705,7 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@coraliedjelil/photo/7710936261980114208",
       "price": "Gratuit",
-      "practical": "08h30–17h00 · Demi-journée à l'ouest"
+      "practical": "08h30-17h00 · Demi-journée à l'ouest"
     },
     {
       "id": "huaihai-flagships",
@@ -3715,7 +3715,7 @@
       "type": "Rue shopping / Flagships",
       "category": "shopping",
       "neighborhood": "Huangpu (Huaihai Middle Rd)",
-      "address": "798–988 Huaihai Middle Road, Huangpu",
+      "address": "798-988 Huaihai Middle Road, Huangpu",
       "coords": [
         121.459,
         31.2195
@@ -3729,8 +3729,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@chinayouth_/photo/7698648895076748566",
-      "price": "Budget boutiques ~100–2500 ¥",
-      "practical": "10h00–22h00 · Songmont, PANE, DOCUMENTS, Tamburins"
+      "price": "Budget boutiques ~100-2500 ¥",
+      "practical": "10h00-22h00 · Songmont, PANE, DOCUMENTS, Tamburins"
     },
     {
       "id": "harmay-anfu",
@@ -3754,8 +3754,8 @@
       ],
       "day": "4",
       "tiktokUrl": "https://www.tiktok.com/@chinayouth_/photo/7698648895076748566",
-      "price": "Budget ~70–700 ¥ (~10–90 €)",
-      "practical": "10h00–22h00 · Harmay, Tagi, To Summer, New Theatre"
+      "price": "Budget ~70-700 ¥ (~10-90 €)",
+      "practical": "10h00-22h00 · Harmay, Tagi, To Summer, New Theatre"
     },
     {
       "id": "goodbai-yanqing",
@@ -3770,7 +3770,7 @@
         121.4508,
         31.2162
       ],
-      "description": "Flagship de la marque lifestyle de Bai Jingting dans une villa vintage de Shanghai + café juste à côté ($20–100) (#27).",
+      "description": "Flagship de la marque lifestyle de Bai Jingting dans une villa vintage de Shanghai + café juste à côté ($20-100) (#27).",
       "tags": [
         "mode",
         "villa",
@@ -3778,8 +3778,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@chinayouth_/photo/7698648895076748566",
-      "price": "Budget ~150–700 ¥ (~20–90 €)",
-      "practical": "11h00–21h00 · Villa Yanqing Rd"
+      "price": "Budget ~150-700 ¥ (~20-90 €)",
+      "practical": "11h00-21h00 · Villa Yanqing Rd"
     },
     {
       "id": "julu-road",
@@ -3803,7 +3803,7 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@alicevoyageastices123/video/7709446370792344865",
       "price": "Gratuit (balade)",
-      "practical": "11h00–23h00 · Boutiques, cafés & Qipaos Changle Rd"
+      "practical": "11h00-23h00 · Boutiques, cafés & Qipaos Changle Rd"
     },
     {
       "id": "yongyuan-yuyuan-lu",
@@ -3827,7 +3827,7 @@
       "day": "4",
       "tiktokUrl": "https://www.tiktok.com/@bl.sj/photo/7697870425463835922",
       "price": "Gratuit (balade)",
-      "practical": "10h30–21h30 · Créateurs locaux"
+      "practical": "10h30-21h30 · Créateurs locaux"
     },
     {
       "id": "qipu-road-market",
@@ -3851,7 +3851,7 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@franklyfahmida/photo/7704798755609972000",
       "price": "Qipao ~150 ¥ (~20 €) après négo",
-      "practical": "08h00–17h30 · Négocier au tiers du prix annoncé"
+      "practical": "08h00-17h30 · Négocier au tiers du prix annoncé"
     },
     {
       "id": "south-bund-fabric-market",
@@ -3874,8 +3874,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@coraliedjelil/photo/7710936261980114208",
-      "price": "Chemise ~200 ¥ · Costume/Manteau ~800–1500 ¥",
-      "practical": "09h30–18h00 · Prévoir 2–4 jours pour confection + essayage"
+      "price": "Chemise ~200 ¥ · Costume/Manteau ~800-1500 ¥",
+      "practical": "09h30-18h00 · Prévoir 2-4 jours pour confection + essayage"
     },
     {
       "id": "hongqiao-pearl-market",
@@ -3899,7 +3899,7 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@coraliedjelil/photo/7710936261980114208",
       "price": "Entrée gratuite · Négocier",
-      "practical": "09h30–19h00 · Perles & souvenirs"
+      "practical": "09h30-19h00 · Perles & souvenirs"
     },
     {
       "id": "shanghai-woman-vintage-shop",
@@ -3922,8 +3922,8 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@iris_wallen241/photo/7701427691362290976",
-      "price": "Souvenirs ~25–100 ¥ (~3–13 €)",
-      "practical": "09h30–21h30 · Près de Yuyuan"
+      "price": "Souvenirs ~25-100 ¥ (~3-13 €)",
+      "practical": "09h30-21h30 · Près de Yuyuan"
     },
     {
       "id": "popmart-miniso-nanjing",
@@ -3947,7 +3947,7 @@
       "day": "2",
       "tiktokUrl": "https://www.tiktok.com/@haley.tran_/photo/7688381979481361682",
       "price": "Figurines ~69 ¥ (~9 €)",
-      "practical": "10h00–22h00 · Nanjing East Rd"
+      "practical": "10h00-22h00 · Nanjing East Rd"
     },
     {
       "id": "wujiaochang-night-market",
@@ -3970,18 +3970,18 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@roadtoasiavibes/photo/7699369376868273440",
-      "price": "Snacks ~15–50 ¥",
-      "practical": "18h00–23h30 · Marché nocturne animé"
+      "price": "Snacks ~15-50 ¥",
+      "practical": "18h00-23h30 · Marché nocturne animé"
     },
     {
       "id": "gongyan-palace-banquet",
       "city": "shanghai",
-      "name": "Gongyan — Shanghai Palace Banquet (宫宴)",
+      "name": "Gongyan : Shanghai Palace Banquet (宫宴)",
       "localName": "宫宴 · 静安区北京西路1485号",
       "type": "Banquet impérial & Spectacle",
       "category": "food",
       "neighborhood": "Jing'an (Métro Jing'an Temple)",
-      "address": "Floors 1–2, Bldg 1, 1485 Beijing West Road, Jing'an",
+      "address": "Floors 1-2, Bldg 1, 1485 Beijing West Road, Jing'an",
       "coords": [
         121.4488,
         31.2275
@@ -3995,13 +3995,13 @@
       ],
       "day": "3",
       "tiktokUrl": "https://www.tiktok.com/@isabella.brown082/photo/7700664648705510678",
-      "price": "350–600 ¥ (~45–77 €) · +~200 ¥ Hanfu",
+      "price": "350-600 ¥ (~45-77 €) · +~200 ¥ Hanfu",
       "practical": "Déj ~12h00 / Dîner ~19h00 · Réservation Trip.com / Klook · Très central"
     },
     {
       "id": "xuyan-north-bund",
       "city": "shanghai",
-      "name": "Xuyan — Banquet Impérial (North Bund)",
+      "name": "Xuyan : Banquet Impérial (North Bund)",
       "localName": "叙宴 (北外滩店) · 东大名路999号北外滩来福士3层",
       "type": "Banquet impérial & Spectacle",
       "category": "food",
@@ -4020,7 +4020,7 @@
       ],
       "day": "3",
       "tiktokUrl": "https://www.tiktok.com/@isabella.brown082/photo/7700664648705510678",
-      "price": "350–600 ¥ (~45–77 €) · +~200 ¥ Hanfu",
+      "price": "350-600 ¥ (~45-77 €) · +~200 ¥ Hanfu",
       "practical": "Déj ~11h50 / Dîner ~18h50 · Réservation Trip.com · Proche de ton hôtel"
     },
     {
@@ -4036,8 +4036,8 @@
         121.4083,
         31.2345
       ],
-      "price": "~25–65 ¥ (~3–8 €)",
-      "practical": "10h00–22h00 · Direct en métro Ligne 4 depuis ton hôtel (station Jinshajiang Rd)",
+      "price": "~25-65 ¥ (~3-8 €)",
+      "practical": "10h00-22h00 · Direct en métro Ligne 4 depuis ton hôtel (station Jinshajiang Rd)",
       "description": "Boulangerie-pâtisserie française virale sur TikTok/Xiaohongshu dans le mall Global Harbor, connue pour sa façade bleue et or façon Paris et ses viennoiseries/pâtisseries.",
       "tags": [
         "boulangerie",
@@ -4051,7 +4051,7 @@
     {
       "id": "seoul-hotel-tirol",
       "city": "seoul",
-      "name": "Mon Hôtel — Hotel Tirol (Gangnam / Sinsa)",
+      "name": "Mon Hôtel : Hotel Tirol (Gangnam / Sinsa)",
       "localName": "티롤관광호텔 · 서울특별시 서초구 나루터로 64",
       "type": "Hôtel",
       "category": "hotel",
@@ -4062,7 +4062,7 @@
         37.5143
       ],
       "price": "Réservé",
-      "practical": "À 3–5 min à pied de Sinsa Station (Sortie 4, Ligne 3 & Shinbundang) · Juste à côté de Garosu-gil !",
+      "practical": "À 3-5 min à pied de Sinsa Station (Sortie 4, Ligne 3 & Shinbundang) · Juste à côté de Garosu-gil !",
       "description": "Notre hôtel à Séoul ! Emplacement canon à Sinsa / Gangnam : direct sur la Ligne 3 vers Myeongdong (Chungmuro), Bukchon (Anguk) et Gyeongbokgung, et 2 arrêts de Gangnam Station sur la Shinbundang.",
       "tags": [
         "mon hôtel",
@@ -4076,7 +4076,7 @@
     {
       "id": "seoul-incheon-airport",
       "city": "seoul",
-      "name": "Arrivée — Aéroport Incheon (ICN · T2)",
+      "name": "Arrivée : Aéroport Incheon (ICN · T2)",
       "localName": "인천국제공항 제2여객터미널 (T2)",
       "type": "Aéroport · Arrivée (PVG T1 → ICN T2)",
       "category": "airport",
@@ -4101,7 +4101,7 @@
     {
       "id": "seoul-incheon-t1",
       "city": "seoul",
-      "name": "Départ — Aéroport Incheon (ICN · T1)",
+      "name": "Départ : Aéroport Incheon (ICN · T1)",
       "localName": "인천국제공항 제1여객터미널 (T1)",
       "type": "Aéroport · Départ (ICN T1 → Varsovie WAW → CDG)",
       "category": "airport",
@@ -4137,7 +4137,7 @@
         121.4425,
         31.2248
       ],
-      "price": "~45–80 ¥ (~6–10 €)",
+      "price": "~45-80 ¥ (~6-10 €)",
       "practical": "3 adresses à Shanghai (chercher « USTADONERCI Yousita » sur Amap) · Halal sans panneau visible",
       "description": "Wraps döner, bowls, snacks et riz au lait turc sütlaç halal.",
       "tags": [
@@ -4152,7 +4152,7 @@
     {
       "id": "kebi-shushu-kebabs",
       "city": "shanghai",
-      "name": "Kebi Shushu — Kebabs on The Grille",
+      "name": "Kebi Shushu : Kebabs on The Grille",
       "localName": "Kebabs on The Grille · 黄陂北路227号中区广场103室",
       "type": "Restaurant halal indien",
       "category": "halal",
@@ -4162,8 +4162,8 @@
         121.4722,
         31.2339
       ],
-      "price": "~100–160 ¥/pers (~13–20 €)",
-      "practical": "11h00–22h00 · Juste à côté de People's Square",
+      "price": "~100-160 ¥/pers (~13-20 €)",
+      "practical": "11h00-22h00 · Juste à côté de People's Square",
       "description": "Grillades et cuisine indienne halal recommandée autour de People's Square.",
       "tags": [
         "halal",
@@ -4186,8 +4186,8 @@
         121.4818,
         31.2367
       ],
-      "price": "~70–120 ¥/pers (~9–15 €)",
-      "practical": "10h30–22h00 · Directement sur Nanjing East Road",
+      "price": "~70-120 ¥/pers (~9-15 €)",
+      "practical": "10h30-22h00 · Directement sur Nanjing East Road",
       "description": "Adresse halal super centrale sur Nanjing East Road.",
       "tags": [
         "halal",
@@ -4210,8 +4210,8 @@
         121.4774,
         31.2348
       ],
-      "price": "~110–170 ¥/pers (~14–22 €)",
-      "practical": "11h00–22h30 · Dispose d'une salle de prière sur place",
+      "price": "~110-170 ¥/pers (~14-22 €)",
+      "practical": "11h00-22h30 · Dispose d'une salle de prière sur place",
       "description": "Cuisine indienne et turque halal très centrale avec salle de prière.",
       "tags": [
         "halal",
@@ -4235,8 +4235,8 @@
         121.4796,
         31.2356
       ],
-      "price": "~80–130 ¥/pers (~10–17 €)",
-      "practical": "11h00–22h00 · Proche People's Square",
+      "price": "~80-130 ¥/pers (~10-17 €)",
+      "practical": "11h00-22h00 · Proche People's Square",
       "description": "Spécialités halal du Xinjiang au cœur de Huangpu.",
       "tags": [
         "halal",
@@ -4258,8 +4258,8 @@
         121.6968,
         31.192
       ],
-      "price": "~60–100 ¥/pers (~8–13 €)",
-      "practical": "10h30–21h00 · Parfait après une journée à Shanghai Disneyland !",
+      "price": "~60-100 ¥/pers (~8-13 €)",
+      "practical": "10h30-21h00 · Parfait après une journée à Shanghai Disneyland !",
       "description": "Hotpot individuel halal idéal en solo ou à deux, juste à côté de Disneyland.",
       "tags": [
         "halal",
@@ -4282,7 +4282,7 @@
         121.4372,
         31.2412
       ],
-      "price": "~15–50 ¥ (~2–6 €)",
+      "price": "~15-50 ¥ (~2-6 €)",
       "practical": "Journée · Combiner avec la Mosquée Huxi & le marché halal du vendredi",
       "description": "Gâteaux, biscuits et douceurs ouïghoures halal juste à côté de la mosquée Huxi.",
       "tags": [
@@ -4306,8 +4306,8 @@
         121.4665,
         31.2298
       ],
-      "price": "~40–80 ¥/pers (~5–10 €)",
-      "practical": "11h00–22h00 · Aussi présent à Suzhou & Hangzhou",
+      "price": "~40-80 ¥/pers (~5-10 €)",
+      "practical": "11h00-22h00 · Aussi présent à Suzhou & Hangzhou",
       "description": "Spécialités halal de Xi'an (nouilles biangbiang, roujiamo au bœuf).",
       "tags": [
         "halal",
@@ -4324,14 +4324,14 @@
       "localName": "德克士清真店 · 嘉定区安亭镇墨玉南路1080号109室",
       "type": "Fast-food halal",
       "category": "halal",
-      "neighborhood": "Jiading (Anting — Ouest)",
+      "neighborhood": "Jiading (Anting : Ouest)",
       "address": "Room 109, 1080 Moyu South Road, Anting, Jiading",
       "coords": [
         121.168,
         31.2885
       ],
-      "price": "~35–60 ¥ (~5–8 €)",
-      "practical": "10h00–22h00 · ⚠️ UNIQUEMENT la branche Jiading Anting est halal",
+      "price": "~35-60 ¥ (~5-8 €)",
+      "practical": "10h00-22h00 · ⚠️ UNIQUEMENT la branche Jiading Anting est halal",
       "description": "Burgers, poulet frit et snacks version certifiée halal de Dicos.",
       "tags": [
         "halal",
@@ -4402,7 +4402,7 @@
         121.562,
         31.265
       ],
-      "price": "EKA gratuit · Banquet ~350–600 ¥",
+      "price": "EKA gratuit · Banquet ~350-600 ¥",
       "practical": "Double spot Pudong : parc architectural shopping ultra esthétique + 4e adresse Banquet Impérial (Shuyanfu) !",
       "description": "Ancien chantier naval transformé en quartier design/shopping ultra photogénique (top 3 de @nessahuangg) + banquet impérial Shuyanfu sur place.",
       "tags": [
@@ -4427,7 +4427,7 @@
         121.4602,
         31.2361
       ],
-      "price": "~15–35 ¥ (~2–5 €)",
+      "price": "~15-35 ¥ (~2-5 €)",
       "practical": "Matin · Petit-déj authentique de Shanghai",
       "description": "Petite adresse culte de petit-déjeuner shanghaïen local.",
       "tags": [
@@ -4451,8 +4451,8 @@
         121.4808,
         31.2355
       ],
-      "price": "~130–180 ¥/pers (~17–23 €)",
-      "practical": "Ouvert très tard (souvent jusqu'à 03h–07h) · Service légendaire + spectacle nouilles",
+      "price": "~130-180 ¥/pers (~17-23 €)",
+      "practical": "Ouvert très tard (souvent jusqu'à 03h-07h) · Service légendaire + spectacle nouilles",
       "description": "La chaîne de fondue chinoise la plus célèbre pour son service XXL (manucure/snacks pendant l'attente, danse des nouilles).",
       "tags": [
         "hotpot",
@@ -4476,7 +4476,7 @@
         31.2112
       ],
       "price": "Gratuit",
-      "practical": "10h00–22h00 · Décoration de Noël anges & perles géantes en décembre !",
+      "practical": "10h00-22h00 · Décoration de Noël anges & perles géantes en décembre !",
       "description": "Bâtiment rouge végétalisé et verrière monumentale signés Jean Nouvel (architecte de l'IMA à Paris), décoré pour Noël en décembre.",
       "tags": [
         "noël",
@@ -4490,7 +4490,7 @@
     {
       "id": "yoyak-snow-expo-airpark",
       "city": "shanghai",
-      "name": "YOYAK Art Exhibition — Expo Neige (AIRPARK)",
+      "name": "YOYAK Art Exhibition : Expo Neige (AIRPARK)",
       "localName": "YOYAK 艺术展 · AIRPARK 鸿寿坊/空中公园",
       "type": "Exposition Neige & Café caché",
       "category": "christmas",
@@ -4500,7 +4500,7 @@
         121.423,
         31.2245
       ],
-      "price": "~50–100 ¥ (~6–13 €)",
+      "price": "~50-100 ¥ (~6-13 €)",
       "practical": "Ouvert jusqu'au 21 février 2027 · Neige toute la journée + coins photo + café caché",
       "description": "Expo hivernale virale où il neige toute la journée dans un décor de rue de Séoul sous la neige !",
       "tags": [
@@ -4526,7 +4526,7 @@
         31.2233
       ],
       "price": "Gratuit",
-      "practical": "Meilleur horaire : 17h00–18h30 en semaine (lumières allumées, moins de foule)",
+      "practical": "Meilleur horaire : 17h00-18h30 en semaine (lumières allumées, moins de foule)",
       "description": "Les meilleurs spots de sapins gratuits en décembre : Circus Tree à Jing'an Kerry, 20 sapins thématiques à Disneytown, sapin géant Xintiandi et The Hub.",
       "tags": [
         "noël",
@@ -4549,7 +4549,7 @@
         121.4988,
         31.2494
       ],
-      "price": "~120–180 ¥ (~15–23 €)",
+      "price": "~120-180 ¥ (~15-23 €)",
       "practical": "Top au coucher de soleil & de nuit · Sans la foule du Bund",
       "description": "Vue panoramique spectaculaire sur Le Bund, Lujiazui et le fleuve Huangpu en même temps depuis les 320m de la tour White Magnolia.",
       "tags": [
@@ -4599,7 +4599,7 @@
         31.2244
       ],
       "price": "Entrée gratuite · Luxe d'occasion",
-      "practical": "10h00–22h00 · Louis Vuitton, Cartier, Dior, Gucci, Rolex, Apple d'occasion",
+      "practical": "10h00-22h00 · Louis Vuitton, Cartier, Dior, Gucci, Rolex, Apple d'occasion",
       "description": "Immense boutique sur 2 étages dédiée au luxe et à la tech de seconde main authentifiés.",
       "tags": [
         "seconde main",
@@ -4623,7 +4623,7 @@
         31.2315
       ],
       "price": "Gratuit (accès)",
-      "practical": "10h00–22h00 · À 2 pas de LV The Louis & West Nanjing Rd",
+      "practical": "10h00-22h00 · À 2 pas de LV The Louis & West Nanjing Rd",
       "description": "Plus grand ensemble historique de ruelles shikumen restaurées de Shanghai, rempli de pop-ups et boutiques esthétiques (top 3 shopping de @nessahuangg).",
       "tags": [
         "shikumen",
@@ -4648,7 +4648,7 @@
         31.2505
       ],
       "price": "~200 ¥ (~25 €) examen + lunettes",
-      "practical": "09h30–19h00 · Test de vue sur place et lunettes prêtes en 20 minutes !",
+      "practical": "09h30-19h00 · Test de vue sur place et lunettes prêtes en 20 minutes !",
       "description": "Bon plan viral (#emfoodie_) : refaire ses lunettes de vue ou solaires à sa vue en 20 minutes pour ~200 ¥.",
       "tags": [
         "lunettes",
@@ -4671,7 +4671,7 @@
         126.9234,
         37.5567
       ],
-      "price": "~15 000–25 000 ₩ (~10–17 €)",
+      "price": "~15 000-25 000 ₩ (~10-17 €)",
       "practical": "Très populaire à Hongdae · Cuisine coréenne 100 % halal",
       "description": "Incontournable de la cuisine coréenne halal à Hongdae, présent dans plusieurs de tes TikToks.",
       "tags": [
@@ -4695,8 +4695,8 @@
         126.9968,
         37.5335
       ],
-      "price": "~14 000–24 000 ₩ (~9–16 €)",
-      "practical": "11h30–21h00 · Jajangmyeon, Bibimbap, Bulgogi & BBQ halal",
+      "price": "~14 000-24 000 ₩ (~9-16 €)",
+      "practical": "11h30-21h00 · Jajangmyeon, Bibimbap, Bulgogi & BBQ halal",
       "description": "Institution coréenne certifiée halal tenue par des musulmans, juste à côté de la Mosquée Centrale de Séoul.",
       "tags": [
         "halal",
@@ -4720,8 +4720,8 @@
         126.9885,
         37.5605
       ],
-      "price": "~25 000–45 000 ₩/pers (~17–30 €)",
-      "practical": "11h30–22h00 · En plein cœur de Myeongdong",
+      "price": "~25 000-45 000 ₩/pers (~17-30 €)",
+      "practical": "11h30-22h00 · En plein cœur de Myeongdong",
       "description": "Barbecue coréen certifié halal très pratique pendant ta visite de Myeongdong / Namsan.",
       "tags": [
         "halal",
@@ -4744,7 +4744,7 @@
         127.0332,
         37.4988
       ],
-      "price": "~18 000–35 000 ₩ (~12–23 €)",
+      "price": "~18 000-35 000 ₩ (~12-23 €)",
       "practical": "À ~10 min en métro/taxi de ton Hotel Tirol !",
       "description": "Restaurant certifié halal directement dans Gangnam.",
       "tags": [
@@ -4768,8 +4768,8 @@
         127.0268,
         37.4995
       ],
-      "price": "~12 000–20 000 ₩ (~8–13 €)",
-      "practical": "11h00–22h30 · Validé super gourmand à 2 arrêts de Sinsa (Hotel Tirol)",
+      "price": "~12 000-20 000 ₩ (~8-13 €)",
+      "practical": "11h00-22h30 · Validé super gourmand à 2 arrêts de Sinsa (Hotel Tirol)",
       "description": "Wings et burgers poulet bien gourmands à Gangnam.",
       "tags": [
         "halal",
@@ -4793,8 +4793,8 @@
         126.9218,
         37.5542
       ],
-      "price": "~15 000–28 000 ₩ (~10–19 €)",
-      "practical": "11h30–22h00 · En plein Hongdae",
+      "price": "~15 000-28 000 ₩ (~10-19 €)",
+      "practical": "11h30-22h00 · En plein Hongdae",
       "description": "Spécialités coréennes halal à Hongdae (aussi réputé pour le poulet & plats mijotés).",
       "tags": [
         "halal",
@@ -4817,7 +4817,7 @@
         126.9248,
         37.5554
       ],
-      "price": "~15 000–25 000 ₩ (~10–17 €)",
+      "price": "~15 000-25 000 ₩ (~10-17 €)",
       "practical": "Midi & soir · Cité dans le guide Hongdae & l'itinéraire 3 jours",
       "description": "Pizzas halal très appréciées à Séoul.",
       "tags": [
@@ -4841,7 +4841,7 @@
         126.9912,
         37.5618
       ],
-      "price": "~12 000–18 000 ₩ (~8–12 €)",
+      "price": "~12 000-18 000 ₩ (~8-12 €)",
       "practical": "Direct depuis ton hôtel via Ligne 3 (station Chungmuro) !",
       "description": "Street food façon New York 100 % halal au cœur de Myeongdong.",
       "tags": [
@@ -4865,7 +4865,7 @@
         127.0715,
         37.5472
       ],
-      "price": "~14 000–25 000 ₩ (~9–17 €)",
+      "price": "~14 000-25 000 ₩ (~9-17 €)",
       "practical": "Dispose d'une salle de prière sur place · Super pratique après Seongsu",
       "description": "Nouveau restaurant coréen halal près de Seongsu et Konkuk Univ.",
       "tags": [
@@ -4890,7 +4890,7 @@
         127.0642,
         37.5425
       ],
-      "price": "~10 000–16 000 ₩ (~7–11 €)",
+      "price": "~10 000-16 000 ₩ (~7-11 €)",
       "practical": "Pratique pendant ta balade shopping & cafés à Seongsu",
       "description": "Kebab halal recommandé dans le guide Seongsu.",
       "tags": [
@@ -4904,7 +4904,7 @@
     {
       "id": "seoul-gosame-sinchon",
       "city": "seoul",
-      "name": "Gosame (고삼이 — Poisson grillé)",
+      "name": "Gosame (고삼이 : Poisson grillé)",
       "localName": "고삼이 · 서대문구 연세로7안길 38",
       "type": "Restaurant coréen poisson grillé (halal-friendly)",
       "category": "halal",
@@ -4914,8 +4914,8 @@
         126.9355,
         37.5578
       ],
-      "price": "~11 000–16 000 ₩ (~7–11 €)",
-      "practical": "11h00–14h30 & 16h30–20h30 · Très apprécié des étudiants & voyageurs musulmans",
+      "price": "~11 000-16 000 ₩ (~7-11 €)",
+      "practical": "11h00-14h30 & 16h30-20h30 · Très apprécié des étudiants & voyageurs musulmans",
       "description": "Super cantine coréenne spécialisée en maquereau et poissons grillés au feu de bois (sans porc).",
       "tags": [
         "poisson grillé",
@@ -4939,7 +4939,7 @@
         126.9351,
         37.5574
       ],
-      "price": "~9 000–15 000 ₩ (~6–10 €)",
+      "price": "~9 000-15 000 ₩ (~6-10 €)",
       "practical": "Rapide & abordable près de Sinchon / Hongdae",
       "description": "Deux adresses rapides kebabs & burgers halal côte à côte à Sinchon.",
       "tags": [
@@ -4964,7 +4964,7 @@
         126.9945,
         37.5345
       ],
-      "price": "~10 000–25 000 ₩ (~7–17 €)",
+      "price": "~10 000-25 000 ₩ (~7-17 €)",
       "practical": "Quartier n°1 halal de Séoul : 집밥김선생 (34-19), PB+ Pizza/Burger (132-8), Alpedo (baklavas), Lepak Laa, Resto Marocain !",
       "description": "Toute la rue autour de la mosquée d'Itaewon regorge de restaurants 100 % halal (coréen, turc, marocain, malaisien, burgers).",
       "tags": [
@@ -4989,7 +4989,7 @@
         126.9742,
         37.5772
       ],
-      "price": "~15 000–25 000 ₩ (~10–17 €)",
+      "price": "~15 000-25 000 ₩ (~10-17 €)",
       "practical": "Super pratique juste après la visite du Palais Gyeongbokgung !",
       "description": "Bonne adresse halal validée juste à côté du palais royal.",
       "tags": [
@@ -5013,7 +5013,7 @@
         126.9935,
         37.5625
       ],
-      "price": "~10 000–18 000 ₩ (~7–12 €)",
+      "price": "~10 000-18 000 ₩ (~7-12 €)",
       "practical": "Cités dans l'itinéraire Jour 1 Myeongdong & Namsan",
       "description": "Poulpe grillé/bulgogi et bols de riz coréens rapides près de Myeongdong.",
       "tags": [
@@ -5027,7 +5027,7 @@
     {
       "id": "seoul-ongsimi-station",
       "city": "seoul",
-      "name": "Ongsimi (Seoul Station — Gnocchis coréens d'hiver)",
+      "name": "Ongsimi (Seoul Station : Gnocchis coréens d'hiver)",
       "localName": "감자옹심이 서울역점 · 용산구 만리재로40길 15",
       "type": "Restaurant coréen réconfortant",
       "category": "food",
@@ -5037,8 +5037,8 @@
         126.9688,
         37.5542
       ],
-      "price": "~11 000–16 000 ₩ (~7–11 €)",
-      "practical": "11h00–15h30 & 17h00–21h00 tous les jours · Parfait par grand froid en décembre !",
+      "price": "~11 000-16 000 ₩ (~7-11 €)",
+      "practical": "11h00-15h30 & 17h00-21h00 tous les jours · Parfait par grand froid en décembre !",
       "description": "Spécialité culte du Gangwon-do : bouillon chaud aux boulettes moelleuses de pomme de terre (façon gnocchi), nouilles sarrasin et crêpes coréennes.",
       "tags": [
         "hiver",
@@ -5062,7 +5062,7 @@
         126.9458,
         37.5582
       ],
-      "price": "~12 000–18 000 ₩ (~8–12 €)",
+      "price": "~12 000-18 000 ₩ (~8-12 €)",
       "practical": "Métro Ewha Womans Univ. Sortie 3 → descendre les escaliers en face du Starbucks",
       "description": "Coup de cœur resto coréen repéré dans le quartier étudiant d'Ewha / Yonsei.",
       "tags": [
@@ -5086,7 +5086,7 @@
         126.9905,
         37.5718
       ],
-      "price": "~18 000–28 000 ₩/pers (~12–19 €)",
+      "price": "~18 000-28 000 ₩/pers (~12-19 €)",
       "practical": "Soirée · Ambiance pojangmacha / rue animée élue « quartier le plus cool du monde »",
       "description": "Barbecue coréen authentique validé au cœur de Jongno 3-ga.",
       "tags": [
@@ -5110,7 +5110,7 @@
         126.9924,
         37.5642
       ],
-      "price": "~14 000–20 000 ₩ (~9–13 €)",
+      "price": "~14 000-20 000 ₩ (~9-13 €)",
       "practical": "Midi & soir · Poulet sauté épicé au chou & fromage",
       "description": "Très bonne adresse de Dakgalbi dans le quartier branché d'Euljiro.",
       "tags": [
@@ -5134,7 +5134,7 @@
         127.0548,
         37.5432
       ],
-      "price": "~10 000–16 000 ₩ (~7–11 €)",
+      "price": "~10 000-16 000 ₩ (~7-11 €)",
       "practical": "Très populaire · Soupe de nouilles aux palourdes (sans porc)",
       "description": "Célèbre pour son bouillon réconfortant de nouilles kalguksu aux palourdes et ses crêpes croustillantes.",
       "tags": [
@@ -5158,7 +5158,7 @@
         126.9932,
         37.5322
       ],
-      "price": "~15 000–25 000 ₩ (~10–17 €)",
+      "price": "~15 000-25 000 ₩ (~10-17 €)",
       "practical": "100 % végétal / halal-friendly · Idéal pour goûter des classiques coréens sans porc",
       "description": "Cuisine coréenne revisitée 100 % vegan à Itaewon (et sandwiches tofu à emporter chez byTOFU).",
       "tags": [
@@ -5182,8 +5182,8 @@
         126.9996,
         37.5701
       ],
-      "price": "Entrée gratuite · Plats 3 000–10 000 ₩ (~2–7 €)",
-      "practical": "09h00–22h30 · Prévoir espèces · Bindaetteok, kalguksu (Andongjip), twisted donuts",
+      "price": "Entrée gratuite · Plats 3 000-10 000 ₩ (~2-7 €)",
+      "practical": "09h00-22h30 · Prévoir espèces · Bindaetteok, kalguksu (Andongjip), twisted donuts",
       "description": "Le plus célèbre marché couvert de street food coréenne (vu sur Netflix !).",
       "tags": [
         "street food",
@@ -5206,8 +5206,8 @@
         126.9854,
         37.5634
       ],
-      "price": "Entrée gratuite · Stands ~4 000–10 000 ₩ (espèces !)",
-      "practical": "17h00–23h00 · Plusieurs stands halal certifiés (brochettes agneau/poulet) + bonbon dalgona Squid Game · Prévoir espèces",
+      "price": "Entrée gratuite · Stands ~4 000-10 000 ₩ (espèces !)",
+      "practical": "17h00-23h00 · Plusieurs stands halal certifiés (brochettes agneau/poulet) + bonbon dalgona Squid Game · Prévoir espèces",
       "description": "La rue de street food nocturne la plus animée de Séoul (astuce : donne tes déchets au stand où tu as mangé, il n'y a pas de poubelles).",
       "tags": [
         "night market",
@@ -5231,8 +5231,8 @@
         126.9776,
         37.5592
       ],
-      "price": "Entrée gratuite · Snacks ~2 000–8 000 ₩",
-      "practical": "09h00–17h00 (fermé dimanche) · Hotteok, kalguksu & souvenirs pas chers",
+      "price": "Entrée gratuite · Snacks ~2 000-8 000 ₩",
+      "practical": "09h00-17h00 (fermé dimanche) · Hotteok, kalguksu & souvenirs pas chers",
       "description": "Le plus ancien et grand marché traditionnel de Séoul.",
       "tags": [
         "marché",
@@ -5245,7 +5245,7 @@
     {
       "id": "seoul-terarosa-posco",
       "city": "seoul",
-      "name": "Terarosa Coffee — POSCO Center (10 000 livres !)",
+      "name": "Terarosa Coffee : POSCO Center (10 000 livres !)",
       "localName": "테라로사 포스코센터점 · 강남구 테헤란로 440 1층",
       "type": "Café Bibliothèque monumental",
       "category": "cafe",
@@ -5255,8 +5255,8 @@
         127.0566,
         37.5065
       ],
-      "price": "~6 000–10 000 ₩ (~4–7 €)",
-      "practical": "Lun–Ven 07h30–21h00 · Sam–Dim 08h30–21h00 · Super spot architecture à Gangnam",
+      "price": "~6 000-10 000 ₩ (~4-7 €)",
+      "practical": "Lun-Ven 07h30-21h00 · Sam-Dim 08h30-21h00 · Super spot architecture à Gangnam",
       "description": "Café spectaculaire au style industriel avec hauts plafonds et murs de plus de 10 000 livres à Gangnam.",
       "tags": [
         "café",
@@ -5280,7 +5280,7 @@
         127.0539,
         37.5436
       ],
-      "price": "~4 000–6 500 ₩/donut (~3–4,5 €)",
+      "price": "~4 000-6 500 ₩/donut (~3-4,5 €)",
       "practical": "Y aller tôt (file fréquente) · « Best donuts in Séoul »",
       "description": "Les donuts ultra moelleux les plus viraux de Séoul au cœur de Seongsu.",
       "tags": [
@@ -5305,7 +5305,7 @@
         37.5442
       ],
       "price": "12 000 ₩ le sachet de 4 (~8 €)",
-      "practical": "09h00–22h00 · Halal-friendly (beurre & sel) · Juste à côté d'I'm Donut",
+      "practical": "09h00-22h00 · Halal-friendly (beurre & sel) · Juste à côté d'I'm Donut",
       "description": "Le fameux pain au sel coréen croustillant et fondant tout chaud à Seongsu.",
       "tags": [
         "boulangerie",
@@ -5329,8 +5329,8 @@
         127.0442,
         37.5466
       ],
-      "price": "~5 500–9 000 ₩ (~4–6 €)",
-      "practical": "11h00–21h00 · Tous halal-friendly autour de Seoul Forest",
+      "price": "~5 500-9 000 ₩ (~4-6 €)",
+      "practical": "11h00-21h00 · Tous halal-friendly autour de Seoul Forest",
       "description": "Cluster des meilleurs cafés matcha et pâtisseries de Seongsu.",
       "tags": [
         "matcha",
@@ -5354,7 +5354,7 @@
         127.0435,
         37.5476
       ],
-      "price": "~18 000–24 000 ₩ (~12–16 €)",
+      "price": "~18 000-24 000 ₩ (~12-16 €)",
       "practical": "Un peu cher pour Séoul mais hype 100 % méritée !",
       "description": "Célèbre café de pancakes soufflés ultra aériens près de Seoul Forest.",
       "tags": [
@@ -5378,8 +5378,8 @@
         126.9892,
         37.5739
       ],
-      "price": "~12 000–18 000 ₩ (~8–12 €)",
-      "practical": "08h00–22h00 · Y aller tôt le matin pour éviter la queue",
+      "price": "~12 000-18 000 ₩ (~8-12 €)",
+      "practical": "08h00-22h00 · Y aller tôt le matin pour éviter la queue",
       "description": "L'adresse petit-déjeuner la plus virale d'Ikseon-dong (brioches cuites à la vapeur dans paniers en bambou + french toast).",
       "tags": [
         "brioche",
@@ -5403,7 +5403,7 @@
         126.9315,
         37.5718
       ],
-      "price": "~6 000–12 000 ₩ (~4–8 €)",
+      "price": "~6 000-12 000 ₩ (~4-8 €)",
       "practical": "Ambiance super mignonne & calme dans le quartier Yeonhui-dong",
       "description": "Café très esthétique repéré dans ta collection Corée.",
       "tags": [
@@ -5427,7 +5427,7 @@
         126.9125,
         37.554
       ],
-      "price": "~5 500–8 000 ₩ (~4–5,5 €)",
+      "price": "~5 500-8 000 ₩ (~4-5,5 €)",
       "practical": "L'un des rares cafés sans musique de Séoul pour souffler un coup",
       "description": "Refuge paisible sans musique au milieu de l'agitation de Hongdae.",
       "tags": [
@@ -5451,7 +5451,7 @@
         126.9858,
         37.5418
       ],
-      "price": "~7 000–12 000 ₩ (~5–8 €)",
+      "price": "~7 000-12 000 ₩ (~5-8 €)",
       "practical": "Énormes parts de gâteaux 100 % végétaux & halal-friendly",
       "description": "Pâtisserie vegan ultra réputée dans le quartier tendance de Haebangchon.",
       "tags": [
@@ -5476,7 +5476,7 @@
         126.9722,
         37.5778
       ],
-      "price": "~8 000–18 000 ₩ (~5–12 €)",
+      "price": "~8 000-18 000 ₩ (~5-12 €)",
       "practical": "Idéal pour bruncher avant la visite du palais le matin",
       "description": "Café brunch halal-friendly recommandé juste à côté de Gyeongbokgung.",
       "tags": [
@@ -5500,7 +5500,7 @@
         126.9962,
         37.5338
       ],
-      "price": "~5 000–9 000 ₩ (~3,5–6 €)",
+      "price": "~5 000-9 000 ₩ (~3,5-6 €)",
       "practical": "Gâteaux faits maison & café tenus par des musulmans",
       "description": "Petit café cosy halal à Itaewon.",
       "tags": [
@@ -5524,7 +5524,7 @@
         126.9845,
         37.5646
       ],
-      "price": "~2 000–4 500 ₩ (~1,5–3 € !)",
+      "price": "~2 000-4 500 ₩ (~1,5-3 € !)",
       "practical": "Partout à Séoul · Énormes iced americanos & boissons pour 2 €",
       "description": "La chaîne de café culte pas chère de Corée du Sud.",
       "tags": [
@@ -5548,7 +5548,7 @@
         126.9682,
         37.5762
       ],
-      "price": "Snacks ~2 000–5 000 ₩",
+      "price": "Snacks ~2 000-5 000 ₩",
       "practical": "Ramen / boisson avec vue panoramique culte sur Séoul",
       "description": "Le fameux 7-Eleven viral pour sa vue spectaculaire sur les toits et montagnes de Séoul.",
       "tags": [
@@ -5649,7 +5649,7 @@
         37.5796
       ],
       "price": "3 000 ₩ (~2 €) · GRATUIT en Hanbok !",
-      "practical": "09h00–17h00 (fermé mardi) · Relève de la garde à 10h & 14h · Direct Ligne 3 depuis Sinsa",
+      "practical": "09h00-17h00 (fermé mardi) · Relève de la garde à 10h & 14h · Direct Ligne 3 depuis Sinsa",
       "description": "Le plus grand et majestueux palais royal de Séoul. Entrée gratuite si tu loues un hanbok traditionnel !",
       "tags": [
         "palais",
@@ -5673,7 +5673,7 @@
         37.5794
       ],
       "price": "3 000 ₩ palais · +5 000 ₩ Jardin Secret",
-      "practical": "09h00–17h30 (fermé lundi) · Réserver la visite du Secret Garden",
+      "practical": "09h00-17h30 (fermé lundi) · Réserver la visite du Secret Garden",
       "description": "Palais royal classé UNESCO célèbre pour son magnifique Jardin Secret.",
       "tags": [
         "palais",
@@ -5697,7 +5697,7 @@
         37.5826
       ],
       "price": "Gratuit",
-      "practical": "Ouvert aux visiteurs 10h00–17h00 (quartier habité, respecter le calme)",
+      "practical": "Ouvert aux visiteurs 10h00-17h00 (quartier habité, respecter le calme)",
       "description": "Ruelles pittoresques de maisons traditionnelles hanok entre les deux grands palais royaux.",
       "tags": [
         "hanok",
@@ -5747,7 +5747,7 @@
         37.5512
       ],
       "price": "Parc gratuit · Observatoire ~21 000 ₩ (~14 €) · Téléphérique ~15 000 ₩",
-      "practical": "10h00–22h30 · Magique au coucher de soleil & de nuit",
+      "practical": "10h00-22h30 · Magique au coucher de soleil & de nuit",
       "description": "La tour emblématique de Séoul perchée au sommet du mont Namsan avec vue 360°.",
       "tags": [
         "skyline",
@@ -5761,7 +5761,7 @@
     {
       "id": "seoul-lotte-world-tower",
       "city": "seoul",
-      "name": "Lotte World Tower — Seoul Sky (555 m)",
+      "name": "Lotte World Tower : Seoul Sky (555 m)",
       "localName": "롯데월드타워 서울스카이 · 송파구 올림픽로 300",
       "type": "Gratte-ciel / Observatoire",
       "category": "park",
@@ -5771,8 +5771,8 @@
         127.1025,
         37.5125
       ],
-      "price": "~29 000–31 000 ₩ (~20 €)",
-      "practical": "10h30–22h00 · Plancher de verre vertigineux · Lotte World Mall au pied",
+      "price": "~29 000-31 000 ₩ (~20 €)",
+      "practical": "10h30-22h00 · Plancher de verre vertigineux · Lotte World Mall au pied",
       "description": "La plus haute tour de Corée du Sud (555 m) avec observatoire panoramique Seoul Sky.",
       "tags": [
         "gratte-ciel",
@@ -5846,7 +5846,7 @@
         37.5101
       ],
       "price": "Gratuit",
-      "practical": "10h30–22h00 · Sapin géant en décembre + salle de prière au 3F South · À 15 min de l'Hotel Tirol",
+      "practical": "10h30-22h00 · Sapin géant en décembre + salle de prière au 3F South · À 15 min de l'Hotel Tirol",
       "description": "Bibliothèque monumentale aux étagères de 13 m au cœur du mall COEX à Gangnam.",
       "tags": [
         "gratuit",
@@ -5895,7 +5895,7 @@
         126.9344,
         37.5284
       ],
-      "price": "Gratuit · Location vélo ~3 000–5 000 ₩/h",
+      "price": "Gratuit · Location vélo ~3 000-5 000 ₩/h",
       "practical": "Top au coucher de soleil · Ramen machine en supérette au bord de l'eau !",
       "description": "L'activité préférée des Séoulites : balade à vélo et pique-nique/ramen face aux ponts illuminés.",
       "tags": [
@@ -5970,7 +5970,7 @@
         37.5691
       ],
       "price": "Gratuit (biper quand même sa T-money)",
-      "practical": "Lun–Ven 19h00–23h50 (toutes les ~30 min) · Sans volant ni siège conducteur !",
+      "practical": "Lun-Ven 19h00-23h50 (toutes les ~30 min) · Sans volant ni siège conducteur !",
       "description": "Un bus 100 % autonome sans volant qui roule de nuit le long de Cheonggyecheon.",
       "tags": [
         "insolite",
@@ -5994,8 +5994,8 @@
         126.9822,
         37.5697
       ],
-      "price": "~10 000–20 000 ₩ (~7–13 €)",
-      "practical": "10h30–22h00 · Activité unique & abordable en intérieur",
+      "price": "~10 000-20 000 ₩ (~7-13 €)",
+      "practical": "10h30-22h00 · Activité unique & abordable en intérieur",
       "description": "Crée ton propre carnet relié sur mesure (couverture, papier, gravure) dans la librairie Youngpoong.",
       "tags": [
         "atelier",
@@ -6115,7 +6115,7 @@
         37.5445
       ],
       "price": "Gratuit (balade)",
-      "practical": "11h00–21h00 · Prévoir une demi-journée complète (pop-ups, Dior Seongsu, Tamburins, cafés)",
+      "practical": "11h00-21h00 · Prévoir une demi-journée complète (pop-ups, Dior Seongsu, Tamburins, cafés)",
       "description": "Le quartier le plus branché de Séoul : anciens ateliers industriels remplis de pop-ups K-fashion, K-beauty et cafés incroyables.",
       "tags": [
         "tendance",
@@ -6164,8 +6164,8 @@
         126.9038,
         37.5546
       ],
-      "price": "Souvenirs ~5 000–35 000 ₩",
-      "practical": "12h00–20h00 · Objets illustrés de Séoul, papeterie & souvenirs super originaux",
+      "price": "Souvenirs ~5 000-35 000 ₩",
+      "practical": "12h00-20h00 · Objets illustrés de Séoul, papeterie & souvenirs super originaux",
       "description": "Boutique culte de créateurs locaux pour des souvenirs de Séoul bien plus stylés que les aimants classiques.",
       "tags": [
         "souvenirs",
@@ -6214,7 +6214,7 @@
         37.5742
       ],
       "price": "Gratuit (balade)",
-      "practical": "10h00–21h00 · Ssamziegil Mall, souvenirs artisanaux & thés traditionnels",
+      "practical": "10h00-21h00 · Ssamziegil Mall, souvenirs artisanaux & thés traditionnels",
       "description": "Grande rue piétonne culturelle dédiée à l'artisanat coréen traditionnel.",
       "tags": [
         "artisanat",
@@ -6256,13 +6256,13 @@
       "localName": "수원 화성",
       "type": "Excursion ville (1 jour)",
       "category": "daytrip",
-      "neighborhood": "Gyeonggi-do (~45 min–1h de Séoul)",
+      "neighborhood": "Gyeonggi-do (~45 min-1h de Séoul)",
       "address": "Hwaseong Fortress, Suwon-si, Gyeonggi-do",
       "coords": [
         127.0156,
         37.2871
       ],
-      "price": "Remparts ~1 000–3 000 ₩ (~1–2 €)",
+      "price": "Remparts ~1 000-3 000 ₩ (~1-2 €)",
       "practical": "Très facile depuis Gangnam (bus direct ou Ligne 1) · Rues de cafés Haenggung-dong",
       "description": "Impressionnante forteresse royale UNESCO et ruelles super mignonnes à 1h de Séoul.",
       "tags": [
@@ -6310,7 +6310,7 @@
         35.1796
       ],
       "price": "KTX ~59 800 ₩/trajet (~40 €)",
-      "practical": "Idéal sur 2–3 jours · Village coloré Gamcheon, temple sur la mer, plages & Half Moon Meat halal",
+      "practical": "Idéal sur 2-3 jours · Village coloré Gamcheon, temple sur la mer, plages & Half Moon Meat halal",
       "description": "Deuxième ville de Corée en bord de mer, reliée par KTX depuis Seoul Station.",
       "tags": [
         "ktx",
@@ -6357,7 +6357,7 @@
         127.0445,
         37.5067
       ],
-      "price": "~14 000–18 000 ₩ (~9–12 €) · Massages en extra",
+      "price": "~14 000-18 000 ₩ (~9-12 €) · Massages en extra",
       "practical": "Ouvert 24h/24 ! PARFAIT le matin de ton arrivée à 04h30 (vol KE894) après avoir déposé tes valises à l'Hotel Tirol pour te doucher, faire un sauna et dormir 2-3h avant le check-in !",
       "description": "Jjimjilbang moderne et ultra propre en plein Gangnam (saunas argile/sel/glace, bains chauds, salles de repos, pyjama fourni, bar à snacks coréens).",
       "tags": [
@@ -6409,8 +6409,8 @@
         126.4565,
         37.4375
       ],
-      "price": "~50 000–65 000 ₩ (~34–44 €) pour 6h (réservable sur Klook)",
-      "practical": "Ouvert 10h–21h · Spa aquatique de luxe (piscine à débordement chauffée extérieure en hiver, grottes LED, jjimjilbang chic). Navette gratuite depuis ICN T1/T2.",
+      "price": "~50 000-65 000 ₩ (~34-44 €) pour 6h (réservable sur Klook)",
+      "practical": "Ouvert 10h-21h · Spa aquatique de luxe (piscine à débordement chauffée extérieure en hiver, grottes LED, jjimjilbang chic). Navette gratuite depuis ICN T1/T2.",
       "description": "Le spa le plus spectaculaire de Corée : mix entre thermes européens de luxe, piscines chauffées extérieures sous le froid de décembre et jjimjilbang haut de gamme.",
       "tags": [
         "spa",
@@ -6435,9 +6435,9 @@
         127.5872,
         37.8165
       ],
-      "price": "~60–90 € tout compris sur Klook (navette A/R + forfait + skis + combi)",
+      "price": "~60-90 € tout compris sur Klook (navette A/R + forfait + skis + combi)",
       "practical": "La station la plus proche et facile d'accès depuis Séoul (même en train ITX direct !). Idéale débutants/intermédiaires, combinable avec Nami Island.",
-      "description": "Excursion ski clé-en-main super populaire à 1h15 de Séoul : tu loues tout sur place (skis/snowboard, combinaison, gants, casque) — zéro matériel à transporter.",
+      "description": "Excursion ski clé-en-main super populaire à 1h15 de Séoul : tu loues tout sur place (skis/snowboard, combinaison, gants, casque) : zéro matériel à transporter.",
       "tags": [
         "ski",
         "neige",
@@ -6461,7 +6461,7 @@
         127.6825,
         37.6448
       ],
-      "price": "~70–100 € tout compris sur Klook (navette A/R + forfait + matériel + combi)",
+      "price": "~70-100 € tout compris sur Klook (navette A/R + forfait + matériel + combi)",
       "practical": "Station plus grande et animée (Snowy Land pour la luge + 12 pistes + ski nocturne). Navettes directes depuis Gangnam/Myeongdong via Klook.",
       "description": "La station de ski n°1 des jeunes Séoulites, très bien équipée avec un grand choix de pistes et des packs tout-compris au départ du centre de Séoul.",
       "tags": [
@@ -6488,7 +6488,7 @@
         31.2193
       ],
       "price": "Moins cher qu'en France · Tax Refund possible",
-      "practical": "5 étages géants : atelier UTme! (t-shirts custom Shanghai), Uniqlo Coffee, fleurs, collections exclusives Asie · Ouvert 10h–22h.",
+      "practical": "5 étages géants : atelier UTme! (t-shirts custom Shanghai), Uniqlo Coffee, fleurs, collections exclusives Asie · Ouvert 10h-22h.",
       "description": "Le plus grand magasin Uniqlo au monde ! Juste à côté de MUJI Flagship et IAPM Mall : le combo shopping ultime sur Huaihai Road.",
       "tags": [
         "uniqlo",
@@ -6620,7 +6620,7 @@
       ],
       "price": "Luxe, Apple, Uniqlo, City'super",
       "practical": "Connecté au métro Lujiazui (L2/14), juste au pied de la Tour Perle : Apple Store sous son cylindre de verre géant, grandes marques, supermarché chic City'super.",
-      "description": "Le mall phare de Pudong juste à côté de ton hôtel et des 3 tours géantes — parfait pour shopper au chaud ou manger le soir de ton arrivée.",
+      "description": "Le mall phare de Pudong juste à côté de ton hôtel et des 3 tours géantes : parfait pour shopper au chaud ou manger le soir de ton arrivée.",
       "tags": [
         "mall",
         "ifc",
@@ -6646,7 +6646,7 @@
         31.1536
       ],
       "price": "Nike, Adidas, Zara, Muji, Lululemon, Pop Mart, Tsutaya",
-      "practical": "Métro Oriental Sports Center (L6/8/11) ou 10–12 min en Didi depuis ton Yihotel ! Architecture superbe, librairie Tsutaya Books, piste de running sur le toit.",
+      "practical": "Métro Oriental Sports Center (L6/8/11) ou 10-12 min en Didi depuis ton Yihotel ! Architecture superbe, librairie Tsutaya Books, piste de running sur le toit.",
       "description": "Le centre commercial le plus moderne et agréable de Shanghai côté Pudong : toutes les grandes enseignes (Nike, Zara, Lululemon, Gentle Monster, Muji, Lego, luxe) dans un cadre ouvert super beau.",
       "tags": [
         "mall",
@@ -6839,8 +6839,8 @@
         37.5205
       ],
       "price": "Apple, Zara, Gentle Monster, Tamburins, Nike, Olive Young",
-      "practical": "Literallement à 3–5 min à pied de ton Hotel Tirol ! Apple Store Garosu-gil, Tamburins, Gentle Monster, Zara, Musinsa, Olive Young, Alo Yoga, cafés design.",
-      "description": "L'avenue shopping la plus chic et stylée de Gangnam — parfaite dès ton 1er après-midi ou en rentrant le soir à l'hôtel.",
+      "practical": "Literallement à 3-5 min à pied de ton Hotel Tirol ! Apple Store Garosu-gil, Tamburins, Gentle Monster, Zara, Musinsa, Olive Young, Alo Yoga, cafés design.",
+      "description": "L'avenue shopping la plus chic et stylée de Gangnam : parfaite dès ton 1er après-midi ou en rentrant le soir à l'hôtel.",
       "tags": [
         "garosugil",
         "sinsa",
@@ -6894,8 +6894,8 @@
         126.9841,
         37.5637
       ],
-      "price": "Basiques top qualité dès 15 000–40 000 ₩ · Détaxe immédiate",
-      "practical": "Musinsa Standard est l'équivalent coréen d'Uniqlo (coupes oversize/propres incroyables à prix doux) — juste à côté d'Uniqlo, Nike Seoul (customisation), Zara, H&M et ABC-Mart (sneakers) !",
+      "price": "Basiques top qualité dès 15 000-40 000 ₩ · Détaxe immédiate",
+      "practical": "Musinsa Standard est l'équivalent coréen d'Uniqlo (coupes oversize/propres incroyables à prix doux) : juste à côté d'Uniqlo, Nike Seoul (customisation), Zara, H&M et ABC-Mart (sneakers) !",
       "description": "Le cœur shopping international de Myeongdong : enchaîne Musinsa Standard, Uniqlo, Nike Seoul, Zara, Olive Young et Lotte Dept Store à pied.",
       "tags": [
         "musinsa",
@@ -6923,7 +6923,7 @@
       ],
       "price": "Skincare / K-Beauty 2x moins cher qu'en France · Tax Refund",
       "practical": "Ouvert fin 2024 : 5 étages géants (skincare, parfums, analyse de peau, café, éditions limitées) + Musinsa Store Seongsu, Kith, Dior et Tamburins juste à côté ! Pense au passeport pour la détaxe.",
-      "description": "Le flagship mondial ultra futuriste d'Olive Young à Seongsu — un passage obligé pour la K-Beauty et les cadeaux.",
+      "description": "Le flagship mondial ultra futuriste d'Olive Young à Seongsu : un passage obligé pour la K-Beauty et les cadeaux.",
       "tags": [
         "olive young",
         "k-beauty",

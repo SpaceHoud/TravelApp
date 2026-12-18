@@ -1,13 +1,13 @@
 {
-  "name": "Voyage 3D — Shanghai & Séoul",
-  "short_name": "Shanghai & Séoul",
-  "description": "Carte 3D interactive, programme jour par jour, métro et GPS Autour de moi pour Shanghai & Séoul.",
+  "name": "TravelApp",
+  "short_name": "TravelApp",
+  "description": "Carte 3D interactive, programme par jour, métro et repères autour de vous pour Shanghai et Séoul.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#0b1120",
-  "theme_color": "#0f172a",
+  "background_color": "#f5f5f7",
+  "theme_color": "#f5f5f7",
   "lang": "fr",
   "icons": [
     {

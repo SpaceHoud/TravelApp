@@ -1,66 +1,437 @@
 {
   "stations": {
-    "incheon-t2": { "name": "Incheon Int'l Airport T2", "cn": "인천공항2터미널", "coords": [126.4337, 37.4682] },
-    "incheon-t1": { "name": "Incheon Int'l Airport T1", "cn": "인천공항1터미널", "coords": [126.4522, 37.4475] },
-    "gimpo-airport": { "name": "Gimpo Int'l Airport", "cn": "김포공항", "coords": [126.8013, 37.5624] },
-    "hongik-univ": { "name": "Hongik Univ. (Hongdae)", "cn": "홍대입구", "coords": [126.9235, 37.5566] },
-    "gongdeok": { "name": "Gongdeok", "cn": "공덕", "coords": [126.9516, 37.5432] },
-    "seoul-station": { "name": "Seoul Station", "cn": "서울역", "coords": [126.9726, 37.5554] },
-
-    "city-hall": { "name": "City Hall", "cn": "시청", "coords": [126.9771, 37.5657] },
-    "jonggak": { "name": "Jonggak", "cn": "종각", "coords": [126.9830, 37.5702] },
-    "jongno-3ga": { "name": "Jongno 3-ga (Ikseon-dong)", "cn": "종로3가", "coords": [126.9921, 37.5704] },
-    "jongno-5ga": { "name": "Jongno 5-ga (Gwangjang Market)", "cn": "종로5가", "coords": [127.0018, 37.5709] },
-    "dongdaemun": { "name": "Dongdaemun", "cn": "동대문", "coords": [127.0095, 37.5714] },
-    "ddp": { "name": "Dongdaemun History & Culture Park (DDP)", "cn": "동대문역사문화공원", "coords": [127.0079, 37.5651] },
-
-    "euljiro-1ga": { "name": "Euljiro 1-ga (Myeongdong)", "cn": "을지로입구", "coords": [126.9826, 37.5660] },
-    "euljiro-3ga": { "name": "Euljiro 3-ga", "cn": "을지로3가", "coords": [126.9910, 37.5663] },
-    "euljiro-4ga": { "name": "Euljiro 4-ga", "cn": "을지로4가", "coords": [126.9977, 37.5669] },
-    "wangsimni": { "name": "Wangsimni", "cn": "왕십리", "coords": [127.0377, 37.5615] },
-    "ttukseom": { "name": "Ttukseom (Seoul Forest)", "cn": "뚝섬", "coords": [127.0474, 37.5472] },
-    "seongsu": { "name": "Seongsu", "cn": "성수", "coords": [127.0561, 37.5445] },
-    "konkuk-univ": { "name": "Konkuk Univ.", "cn": "건대입구", "coords": [127.0692, 37.5404] },
-    "jamsil": { "name": "Jamsil (Lotte World)", "cn": "잠실", "coords": [127.1001, 37.5132] },
-    "sports-complex": { "name": "Sports Complex", "cn": "종합운동장", "coords": [127.0737, 37.5110] },
-    "samseong": { "name": "Samseong (COEX / Starfield)", "cn": "삼성", "coords": [127.0632, 37.5089] },
-    "seolleung": { "name": "Seolleung", "cn": "선릉", "coords": [127.0489, 37.5045] },
-    "yeoksam": { "name": "Yeoksam", "cn": "역삼", "coords": [127.0365, 37.5006] },
-    "gangnam": { "name": "Gangnam", "cn": "강남", "coords": [127.0279, 37.4980] },
-    "gyodae": { "name": "Seoul Nat'l Univ. of Education (Gyodae)", "cn": "교대", "coords": [127.0147, 37.4935] },
-    "sadang": { "name": "Sadang", "cn": "사당", "coords": [126.9816, 37.4765] },
-    "hapjeong": { "name": "Hapjeong", "cn": "합정", "coords": [126.9137, 37.5495] },
-    "sinchon": { "name": "Sinchon", "cn": "신촌", "coords": [126.9369, 37.5551] },
-    "ewha": { "name": "Ewha Womans Univ.", "cn": "이대", "coords": [126.9460, 37.5567] },
-
-    "gyeongbokgung": { "name": "Gyeongbokgung Palace", "cn": "경복궁", "coords": [126.9736, 37.5758] },
-    "anguk": { "name": "Anguk (Bukchon / Insadong)", "cn": "안국", "coords": [126.9855, 37.5765] },
-    "chungmuro": { "name": "Chungmuro", "cn": "충무로", "coords": [126.9942, 37.5612] },
-    "yaksu": { "name": "Yaksu", "cn": "약수", "coords": [127.0106, 37.5543] },
-    "oksu": { "name": "Oksu", "cn": "옥수", "coords": [127.0185, 37.5404] },
-    "apgujeong": { "name": "Apgujeong", "cn": "압구정", "coords": [127.0285, 37.5270] },
-    "sinsa": { "name": "Sinsa (Hotel Tirol / Garosu-gil)", "cn": "신사", "coords": [127.0198, 37.5162] },
-    "jamwon": { "name": "Jamwon", "cn": "잠원", "coords": [127.0112, 37.5127] },
-    "express-bus-terminal": { "name": "Express Bus Terminal (Goto Mall)", "cn": "고속터미널", "coords": [127.0049, 37.5049] },
-    "yangjae": { "name": "Yangjae", "cn": "양재", "coords": [127.0346, 37.4846] },
-
-    "myeongdong": { "name": "Myeongdong", "cn": "명동", "coords": [126.9864, 37.5609] },
-    "hoehyeon": { "name": "Hoehyeon (Namdaemun Market)", "cn": "회현", "coords": [126.9782, 37.5585] },
-    "samgakji": { "name": "Samgakji", "cn": "삼각지", "coords": [126.9731, 37.5347] },
-    "ichon": { "name": "Ichon (National Museum)", "cn": "이촌", "coords": [126.9740, 37.5223] },
-
-    "yeouido": { "name": "Yeouido (The Hyundai Seoul)", "cn": "여의도", "coords": [126.9242, 37.5216] },
-    "gwanghwamun": { "name": "Gwanghwamun", "cn": "광화문", "coords": [126.9765, 37.5710] },
-
-    "sangsu": { "name": "Sangsu", "cn": "상수", "coords": [126.9228, 37.5477] },
-    "noksapyeong": { "name": "Noksapyeong (Haebangchon)", "cn": "녹사평", "coords": [126.9865, 37.5346] },
-    "itaewon": { "name": "Itaewon", "cn": "이태원", "coords": [126.9945, 37.5345] },
-    "hangangjin": { "name": "Hangangjin (Hannam-dong)", "cn": "한강진", "coords": [127.0017, 37.5396] },
-
-    "nonhyeon": { "name": "Nonhyeon", "cn": "논현", "coords": [127.0214, 37.5110] },
-    "sinnonhyeon": { "name": "Sinnonhyeon", "cn": "신논현", "coords": [127.0251, 37.5048] },
-    "seonjeongneung": { "name": "Seonjeongneung", "cn": "선정릉", "coords": [127.0439, 37.5103] },
-    "bongeunsa": { "name": "Bongeunsa (COEX)", "cn": "봉은사", "coords": [127.0602, 37.5142] }
+    "incheon-t2": {
+      "name": "Incheon Int'l Airport T2",
+      "cn": "인천공항2터미널",
+      "coords": [
+        126.4337,
+        37.4682
+      ]
+    },
+    "incheon-t1": {
+      "name": "Incheon Int'l Airport T1",
+      "cn": "인천공항1터미널",
+      "coords": [
+        126.4522,
+        37.4475
+      ]
+    },
+    "gimpo-airport": {
+      "name": "Gimpo Int'l Airport",
+      "cn": "김포공항",
+      "coords": [
+        126.8013,
+        37.5624
+      ]
+    },
+    "hongik-univ": {
+      "name": "Hongik Univ. (Hongdae)",
+      "cn": "홍대입구",
+      "coords": [
+        126.9235,
+        37.5566
+      ]
+    },
+    "gongdeok": {
+      "name": "Gongdeok",
+      "cn": "공덕",
+      "coords": [
+        126.9516,
+        37.5432
+      ]
+    },
+    "seoul-station": {
+      "name": "Seoul Station",
+      "cn": "서울역",
+      "coords": [
+        126.9726,
+        37.5554
+      ]
+    },
+    "city-hall": {
+      "name": "City Hall",
+      "cn": "시청",
+      "coords": [
+        126.9771,
+        37.5657
+      ]
+    },
+    "jonggak": {
+      "name": "Jonggak",
+      "cn": "종각",
+      "coords": [
+        126.983,
+        37.5702
+      ]
+    },
+    "jongno-3ga": {
+      "name": "Jongno 3-ga (Ikseon-dong)",
+      "cn": "종로3가",
+      "coords": [
+        126.9921,
+        37.5704
+      ]
+    },
+    "jongno-5ga": {
+      "name": "Jongno 5-ga (Gwangjang Market)",
+      "cn": "종로5가",
+      "coords": [
+        127.0018,
+        37.5709
+      ]
+    },
+    "dongdaemun": {
+      "name": "Dongdaemun",
+      "cn": "동대문",
+      "coords": [
+        127.0095,
+        37.5714
+      ]
+    },
+    "ddp": {
+      "name": "Dongdaemun History & Culture Park (DDP)",
+      "cn": "동대문역사문화공원",
+      "coords": [
+        127.0079,
+        37.5651
+      ]
+    },
+    "euljiro-1ga": {
+      "name": "Euljiro 1-ga (Myeongdong)",
+      "cn": "을지로입구",
+      "coords": [
+        126.9826,
+        37.566
+      ]
+    },
+    "euljiro-3ga": {
+      "name": "Euljiro 3-ga",
+      "cn": "을지로3가",
+      "coords": [
+        126.991,
+        37.5663
+      ]
+    },
+    "euljiro-4ga": {
+      "name": "Euljiro 4-ga",
+      "cn": "을지로4가",
+      "coords": [
+        126.9977,
+        37.5669
+      ]
+    },
+    "wangsimni": {
+      "name": "Wangsimni",
+      "cn": "왕십리",
+      "coords": [
+        127.0377,
+        37.5615
+      ]
+    },
+    "ttukseom": {
+      "name": "Ttukseom (Seoul Forest)",
+      "cn": "뚝섬",
+      "coords": [
+        127.0474,
+        37.5472
+      ]
+    },
+    "seongsu": {
+      "name": "Seongsu",
+      "cn": "성수",
+      "coords": [
+        127.0561,
+        37.5445
+      ]
+    },
+    "konkuk-univ": {
+      "name": "Konkuk Univ.",
+      "cn": "건대입구",
+      "coords": [
+        127.0692,
+        37.5404
+      ]
+    },
+    "jamsil": {
+      "name": "Jamsil (Lotte World)",
+      "cn": "잠실",
+      "coords": [
+        127.1001,
+        37.5132
+      ]
+    },
+    "sports-complex": {
+      "name": "Sports Complex",
+      "cn": "종합운동장",
+      "coords": [
+        127.0737,
+        37.511
+      ]
+    },
+    "samseong": {
+      "name": "Samseong (COEX / Starfield)",
+      "cn": "삼성",
+      "coords": [
+        127.0632,
+        37.5089
+      ]
+    },
+    "seolleung": {
+      "name": "Seolleung",
+      "cn": "선릉",
+      "coords": [
+        127.0489,
+        37.5045
+      ]
+    },
+    "yeoksam": {
+      "name": "Yeoksam",
+      "cn": "역삼",
+      "coords": [
+        127.0365,
+        37.5006
+      ]
+    },
+    "gangnam": {
+      "name": "Gangnam",
+      "cn": "강남",
+      "coords": [
+        127.0279,
+        37.498
+      ]
+    },
+    "gyodae": {
+      "name": "Seoul Nat'l Univ. of Education (Gyodae)",
+      "cn": "교대",
+      "coords": [
+        127.0147,
+        37.4935
+      ]
+    },
+    "sadang": {
+      "name": "Sadang",
+      "cn": "사당",
+      "coords": [
+        126.9816,
+        37.4765
+      ]
+    },
+    "hapjeong": {
+      "name": "Hapjeong",
+      "cn": "합정",
+      "coords": [
+        126.9137,
+        37.5495
+      ]
+    },
+    "sinchon": {
+      "name": "Sinchon",
+      "cn": "신촌",
+      "coords": [
+        126.9369,
+        37.5551
+      ]
+    },
+    "ewha": {
+      "name": "Ewha Womans Univ.",
+      "cn": "이대",
+      "coords": [
+        126.946,
+        37.5567
+      ]
+    },
+    "gyeongbokgung": {
+      "name": "Gyeongbokgung Palace",
+      "cn": "경복궁",
+      "coords": [
+        126.9736,
+        37.5758
+      ]
+    },
+    "anguk": {
+      "name": "Anguk (Bukchon / Insadong)",
+      "cn": "안국",
+      "coords": [
+        126.9855,
+        37.5765
+      ]
+    },
+    "chungmuro": {
+      "name": "Chungmuro",
+      "cn": "충무로",
+      "coords": [
+        126.9942,
+        37.5612
+      ]
+    },
+    "yaksu": {
+      "name": "Yaksu",
+      "cn": "약수",
+      "coords": [
+        127.0106,
+        37.5543
+      ]
+    },
+    "oksu": {
+      "name": "Oksu",
+      "cn": "옥수",
+      "coords": [
+        127.0185,
+        37.5404
+      ]
+    },
+    "apgujeong": {
+      "name": "Apgujeong",
+      "cn": "압구정",
+      "coords": [
+        127.0285,
+        37.527
+      ]
+    },
+    "sinsa": {
+      "name": "Sinsa (Hotel Tirol / Garosu-gil)",
+      "cn": "신사",
+      "coords": [
+        127.0198,
+        37.5162
+      ]
+    },
+    "jamwon": {
+      "name": "Jamwon",
+      "cn": "잠원",
+      "coords": [
+        127.0112,
+        37.5127
+      ]
+    },
+    "express-bus-terminal": {
+      "name": "Express Bus Terminal (Goto Mall)",
+      "cn": "고속터미널",
+      "coords": [
+        127.0049,
+        37.5049
+      ]
+    },
+    "yangjae": {
+      "name": "Yangjae",
+      "cn": "양재",
+      "coords": [
+        127.0346,
+        37.4846
+      ]
+    },
+    "myeongdong": {
+      "name": "Myeongdong",
+      "cn": "명동",
+      "coords": [
+        126.9864,
+        37.5609
+      ]
+    },
+    "hoehyeon": {
+      "name": "Hoehyeon (Namdaemun Market)",
+      "cn": "회현",
+      "coords": [
+        126.9782,
+        37.5585
+      ]
+    },
+    "samgakji": {
+      "name": "Samgakji",
+      "cn": "삼각지",
+      "coords": [
+        126.9731,
+        37.5347
+      ]
+    },
+    "ichon": {
+      "name": "Ichon (National Museum)",
+      "cn": "이촌",
+      "coords": [
+        126.974,
+        37.5223
+      ]
+    },
+    "yeouido": {
+      "name": "Yeouido (The Hyundai Seoul)",
+      "cn": "여의도",
+      "coords": [
+        126.9242,
+        37.5216
+      ]
+    },
+    "gwanghwamun": {
+      "name": "Gwanghwamun",
+      "cn": "광화문",
+      "coords": [
+        126.9765,
+        37.571
+      ]
+    },
+    "sangsu": {
+      "name": "Sangsu",
+      "cn": "상수",
+      "coords": [
+        126.9228,
+        37.5477
+      ]
+    },
+    "noksapyeong": {
+      "name": "Noksapyeong (Haebangchon)",
+      "cn": "녹사평",
+      "coords": [
+        126.9865,
+        37.5346
+      ]
+    },
+    "itaewon": {
+      "name": "Itaewon",
+      "cn": "이태원",
+      "coords": [
+        126.9945,
+        37.5345
+      ]
+    },
+    "hangangjin": {
+      "name": "Hangangjin (Hannam-dong)",
+      "cn": "한강진",
+      "coords": [
+        127.0017,
+        37.5396
+      ]
+    },
+    "nonhyeon": {
+      "name": "Nonhyeon",
+      "cn": "논현",
+      "coords": [
+        127.0214,
+        37.511
+      ]
+    },
+    "sinnonhyeon": {
+      "name": "Sinnonhyeon",
+      "cn": "신논현",
+      "coords": [
+        127.0251,
+        37.5048
+      ]
+    },
+    "seonjeongneung": {
+      "name": "Seonjeongneung",
+      "cn": "선정릉",
+      "coords": [
+        127.0439,
+        37.5103
+      ]
+    },
+    "bongeunsa": {
+      "name": "Bongeunsa (COEX)",
+      "cn": "봉은사",
+      "coords": [
+        127.0602,
+        37.5142
+      ]
+    }
   },
   "lines": [
     {
@@ -68,7 +439,14 @@
       "name": "Ligne 1 (Séoul)",
       "color": "#0052A4",
       "avgMinPerStop": 2.2,
-      "stations": ["seoul-station", "city-hall", "jonggak", "jongno-3ga", "jongno-5ga", "dongdaemun"]
+      "stations": [
+        "seoul-station",
+        "city-hall",
+        "jonggak",
+        "jongno-3ga",
+        "jongno-5ga",
+        "dongdaemun"
+      ]
     },
     {
       "id": "L2",
@@ -76,56 +454,142 @@
       "color": "#00A84D",
       "avgMinPerStop": 2.3,
       "loop": true,
-      "stations": ["city-hall", "euljiro-1ga", "euljiro-3ga", "euljiro-4ga", "ddp", "wangsimni", "ttukseom", "seongsu", "konkuk-univ", "jamsil", "sports-complex", "samseong", "seolleung", "yeoksam", "gangnam", "gyodae", "sadang", "hapjeong", "hongik-univ", "sinchon", "ewha", "city-hall"]
+      "stations": [
+        "city-hall",
+        "euljiro-1ga",
+        "euljiro-3ga",
+        "euljiro-4ga",
+        "ddp",
+        "wangsimni",
+        "ttukseom",
+        "seongsu",
+        "konkuk-univ",
+        "jamsil",
+        "sports-complex",
+        "samseong",
+        "seolleung",
+        "yeoksam",
+        "gangnam",
+        "gyodae",
+        "sadang",
+        "hapjeong",
+        "hongik-univ",
+        "sinchon",
+        "ewha",
+        "city-hall"
+      ]
     },
     {
       "id": "L3",
       "name": "Ligne 3 (Sinsa / Palais)",
       "color": "#EF7C1C",
       "avgMinPerStop": 2.3,
-      "stations": ["gyeongbokgung", "anguk", "jongno-3ga", "euljiro-3ga", "chungmuro", "yaksu", "oksu", "apgujeong", "sinsa", "jamwon", "express-bus-terminal", "gyodae", "yangjae"]
+      "stations": [
+        "gyeongbokgung",
+        "anguk",
+        "jongno-3ga",
+        "euljiro-3ga",
+        "chungmuro",
+        "yaksu",
+        "oksu",
+        "apgujeong",
+        "sinsa",
+        "jamwon",
+        "express-bus-terminal",
+        "gyodae",
+        "yangjae"
+      ]
     },
     {
       "id": "L4",
       "name": "Ligne 4 (Myeongdong)",
       "color": "#00A5DE",
       "avgMinPerStop": 2.2,
-      "stations": ["dongdaemun", "ddp", "chungmuro", "myeongdong", "hoehyeon", "seoul-station", "samgakji", "ichon", "sadang"]
+      "stations": [
+        "dongdaemun",
+        "ddp",
+        "chungmuro",
+        "myeongdong",
+        "hoehyeon",
+        "seoul-station",
+        "samgakji",
+        "ichon",
+        "sadang"
+      ]
     },
     {
       "id": "L5",
       "name": "Ligne 5 (Yeouido / Gimpo)",
       "color": "#996CAC",
       "avgMinPerStop": 2.5,
-      "stations": ["gimpo-airport", "yeouido", "gongdeok", "gwanghwamun", "jongno-3ga", "euljiro-4ga", "ddp", "wangsimni"]
+      "stations": [
+        "gimpo-airport",
+        "yeouido",
+        "gongdeok",
+        "gwanghwamun",
+        "jongno-3ga",
+        "euljiro-4ga",
+        "ddp",
+        "wangsimni"
+      ]
     },
     {
       "id": "L6",
       "name": "Ligne 6 (Itaewon / Hannam)",
       "color": "#CD7C2F",
       "avgMinPerStop": 2.3,
-      "stations": ["hapjeong", "sangsu", "gongdeok", "samgakji", "noksapyeong", "itaewon", "hangangjin", "yaksu"]
+      "stations": [
+        "hapjeong",
+        "sangsu",
+        "gongdeok",
+        "samgakji",
+        "noksapyeong",
+        "itaewon",
+        "hangangjin",
+        "yaksu"
+      ]
     },
     {
       "id": "L9",
       "name": "Ligne 9 (Express Gangnam)",
       "color": "#BDB092",
       "avgMinPerStop": 2.5,
-      "stations": ["gimpo-airport", "yeouido", "express-bus-terminal", "sinnonhyeon", "seonjeongneung", "bongeunsa", "sports-complex"]
+      "stations": [
+        "gimpo-airport",
+        "yeouido",
+        "express-bus-terminal",
+        "sinnonhyeon",
+        "seonjeongneung",
+        "bongeunsa",
+        "sports-complex"
+      ]
     },
     {
       "id": "DX",
       "name": "Shinbundang Line (Sinsa ↔ Gangnam)",
       "color": "#D4003B",
       "avgMinPerStop": 2.0,
-      "stations": ["sinsa", "nonhyeon", "sinnonhyeon", "gangnam", "yangjae"]
+      "stations": [
+        "sinsa",
+        "nonhyeon",
+        "sinnonhyeon",
+        "gangnam",
+        "yangjae"
+      ]
     },
     {
       "id": "AREX",
       "name": "AREX (Aéroport Incheon / Gimpo)",
       "color": "#0090D2",
       "avgMinPerStop": 11.0,
-      "stations": ["incheon-t2", "incheon-t1", "gimpo-airport", "hongik-univ", "gongdeok", "seoul-station"]
+      "stations": [
+        "incheon-t2",
+        "incheon-t1",
+        "gimpo-airport",
+        "hongik-univ",
+        "gongdeok",
+        "seoul-station"
+      ]
     }
   ]
 }
