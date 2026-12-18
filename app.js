@@ -1,63 +1,7 @@
 /* ==========================================================================
-   Shanghai 3D Interactive Travel Map
-   Mapbox GL JS v3 (Standard 3D) + Shanghai Metro Network + Mapbox Directions
+   Shanghai & Seoul 3D Interactive Travel Map (Zero-Token PWA)
+   MapLibre GL JS 4 + OpenFreeMap Liberty 3D + Metro Network + OSRM Routing
    ========================================================================== */
-
-const TOKEN_STORAGE_KEY = 'voyage3d_mapbox_token';
-
-function sanitizeToken(raw) {
-  const str = String(raw || '').trim();
-  const extracted = str.match(/pk\.[A-Za-z0-9._-]+/);
-  if (extracted) return extracted[0];
-  return str.replace(/[\s"'<>]/g, '').trim();
-}
-
-function resolveMapboxToken() {
-  try {
-    const hash = window.location.hash || '';
-    const match = hash.match(/token=([^&]+)/);
-    if (match && match[1]) {
-      const fromHash = sanitizeToken(decodeURIComponent(match[1]));
-      if (fromHash) {
-        localStorage.setItem(TOKEN_STORAGE_KEY, fromHash);
-        history.replaceState(null, '', window.location.pathname + window.location.search);
-        return fromHash;
-      }
-    }
-    return sanitizeToken(localStorage.getItem(TOKEN_STORAGE_KEY));
-  } catch {
-    return '';
-  }
-}
-
-function openTokenModal(errorMessage) {
-  const modal = document.getElementById('token-modal');
-  const msg = document.getElementById('token-modal-msg');
-  const form = document.getElementById('token-form');
-  const input = document.getElementById('token-input');
-  if (msg && errorMessage) {
-    msg.innerHTML = `<strong style="color:#dc2626;">${errorMessage}</strong><br/>Recolle ton token public Mapbox (<code>pk....</code>) ci-dessous :`;
-  }
-  if (input && MAPBOX_TOKEN) {
-    input.value = MAPBOX_TOKEN;
-  }
-  if (modal) modal.classList.remove('hidden');
-  if (form && input && !form.dataset.bound) {
-    form.dataset.bound = '1';
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const val = sanitizeToken(input.value);
-      if (!val) return;
-      localStorage.setItem(TOKEN_STORAGE_KEY, val);
-      window.location.reload();
-    });
-  }
-}
-
-const MAPBOX_TOKEN = resolveMapboxToken();
-if (MAPBOX_TOKEN) {
-  mapboxgl.accessToken = MAPBOX_TOKEN;
-}
 
 const CITY_CONFIG = {
   shanghai: {
@@ -88,7 +32,7 @@ const CITY_CONFIG = {
   }
 };
 
-const MAP_STYLE_URL = 'mapbox://styles/mapbox/standard';
+const MAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/liberty';
 
 const CATEGORIES = {
   all: { label: 'Tous', emoji: '✨', color: '#38bdf8' },
@@ -196,59 +140,18 @@ const elDetailClose = document.getElementById('detail-close');
 const elToast = document.getElementById('toast');
 const elRouteModeBtns = Array.from(document.querySelectorAll('.route-mode-btn'));
 
-// Show one-time token setup modal if no Mapbox token saved yet
-if (!MAPBOX_TOKEN) {
-  openTokenModal('');
-  throw new Error('Waiting for one-time Mapbox token setup in localStorage');
-}
-
 const isMobileViewport = window.innerWidth <= 820;
 
-// Initialize Mapbox GL JS v3 (Mapbox Standard 3D with real 3D landmarks & shadows)
-const map = new mapboxgl.Map({
+// Initialize MapLibre GL JS (OpenFreeMap Liberty 3D — 100% free, zero token, iOS-safe!)
+const map = new maplibregl.Map({
   container: 'map',
   style: MAP_STYLE_URL,
   center: CITY_CONFIG.shanghai.view.center,
   zoom: CITY_CONFIG.shanghai.view.zoom,
   pitch: CITY_CONFIG.shanghai.view.pitch,
   bearing: CITY_CONFIG.shanghai.view.bearing,
-  maxPitch: 80,
-  antialias: !isMobileViewport,
-  config: {
-    basemap: {
-      lightPreset: 'day',
-      showPointOfInterestLabels: true,
-      showTransitLabels: true,
-      showPlaceLabels: true,
-      showRoadLabels: true,
-      show3dObjects: true
-    }
-  }
-});
-
-let styleFallbackTriggered = false;
-map.on('error', (e) => {
-  const err = e && e.error ? e.error : e;
-  const status = err && (err.status || err.statusCode);
-  const msg = (err && err.message) || '';
-  console.error('Mapbox error:', status, msg, e);
-
-  if (status === 401 || status === 403 || /unauthorized|forbidden|access token/i.test(msg)) {
-    const preview = MAPBOX_TOKEN
-      ? `${MAPBOX_TOKEN.slice(0, 8)}…${MAPBOX_TOKEN.slice(-6)} (${MAPBOX_TOKEN.length} car.)`
-      : 'vide';
-    const failUrl = err && err.url ? String(err.url).split('?')[0] : '';
-    openTokenModal(
-      `Token Mapbox refusé (erreur ${status || 'auth'}). Token lu : ${preview}${failUrl ? ` · URL : ${failUrl}` : ''}`
-    );
-    return;
-  }
-
-  if (!styleFallbackTriggered && !map.isStyleLoaded()) {
-    styleFallbackTriggered = true;
-    showToast('Mode 3D léger activé pour ce téléphone...', 3500);
-    map.setStyle('mapbox://styles/mapbox/streets-v12');
-  }
+  maxPitch: 75,
+  antialias: !isMobileViewport
 });
 
 map.on('load', () => {
@@ -256,15 +159,8 @@ map.on('load', () => {
   setTimeout(() => map.resize(), 400);
 });
 
-const elResetToken = document.getElementById('reset-token-btn');
-if (elResetToken) {
-  elResetToken.addEventListener('click', () => {
-    openTokenModal('Modifier ou vérifier le token Mapbox enregistré sur cet appareil :');
-  });
-}
-
-map.addControl(new mapboxgl.NavigationControl({ visualizePitch: true }), 'bottom-right');
-map.addControl(new mapboxgl.ScaleControl({ maxWidth: 120, unit: 'metric' }), 'bottom-left');
+map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'bottom-right');
+map.addControl(new maplibregl.ScaleControl({ maxWidth: 120, unit: 'metric' }), 'bottom-left');
 
 function syncZoomLabels() {
   elMap.classList.toggle('zoom-labels', map.getZoom() >= 14.3);
@@ -272,7 +168,16 @@ function syncZoomLabels() {
 
 map.on('zoom', syncZoomLabels);
 
+function enhance3DBuildings() {
+  try {
+    if (map.getLayer('building-3d')) {
+      map.setLayerZoomRange('building-3d', 12, 24);
+    }
+  } catch {}
+}
+
 map.on('style.load', () => {
+  enhance3DBuildings();
   ensureMetroLayers();
   ensureRouteLayers();
   syncMetroVisibility();
@@ -402,7 +307,7 @@ function ensureMetroLayers() {
       id: 'metro-lines-casing',
       type: 'line',
       source: 'metro-lines-src',
-      slot: 'middle',
+      // layer ordering handled by MapLibre
       layout: { 'line-join': 'round', 'line-cap': 'round' },
       paint: {
         'line-color': 'rgba(15, 23, 42, 0.72)',
@@ -417,7 +322,7 @@ function ensureMetroLayers() {
       id: 'metro-lines-layer',
       type: 'line',
       source: 'metro-lines-src',
-      slot: 'middle',
+      // layer ordering handled by MapLibre
       layout: { 'line-join': 'round', 'line-cap': 'round' },
       paint: {
         'line-color': ['get', 'color'],
@@ -432,7 +337,7 @@ function ensureMetroLayers() {
       id: 'metro-stations-layer',
       type: 'circle',
       source: 'metro-stations-src',
-      slot: 'top',
+      // layer ordering handled by MapLibre
       minzoom: 11,
       paint: {
         'circle-radius': [
@@ -468,7 +373,7 @@ function ensureMetroLayers() {
         .join(' ');
 
       if (state.stationPopup) state.stationPopup.remove();
-      state.stationPopup = new mapboxgl.Popup({ offset: 10 })
+      state.stationPopup = new maplibregl.Popup({ offset: 10 })
         .setLngLat(coords)
         .setHTML(
           `<div style="font-weight:700;font-size:13px;">🚇 ${escapeHtml(props.name)}</div>
@@ -484,7 +389,7 @@ function ensureMetroLayers() {
       id: 'metro-stations-labels',
       type: 'symbol',
       source: 'metro-stations-src',
-      slot: 'top',
+      // layer ordering handled by MapLibre
       minzoom: 12.6,
       layout: {
         'text-field': ['get', 'name'],
@@ -647,7 +552,7 @@ function ensureRouteLayers() {
       id: 'active-route-casing',
       type: 'line',
       source: 'active-route-src',
-      slot: 'middle',
+      // layer ordering handled by MapLibre
       layout: { 'line-join': 'round', 'line-cap': 'round' },
       paint: {
         'line-color': '#ffffff',
@@ -662,7 +567,7 @@ function ensureRouteLayers() {
       id: 'active-route-line',
       type: 'line',
       source: 'active-route-src',
-      slot: 'middle',
+      // layer ordering handled by MapLibre
       layout: { 'line-join': 'round', 'line-cap': 'round' },
       paint: {
         'line-color': ['coalesce', ['get', 'color'], '#3b82f6'],
@@ -677,7 +582,7 @@ function ensureRouteLayers() {
       id: 'active-walk-line',
       type: 'line',
       source: 'active-walk-src',
-      slot: 'middle',
+      // layer ordering handled by MapLibre
       layout: { 'line-join': 'round', 'line-cap': 'round' },
       paint: {
         'line-color': ['coalesce', ['get', 'color'], '#38bdf8'],
@@ -701,34 +606,34 @@ function clearActiveRoute() {
   syncRouteLayerData();
 }
 
-// Fetch real street/walking route via Mapbox Directions API (fast & reliable) with fallback
+// Fetch real street/walking route via free OSRM API with instant haversine fallback
 async function fetchOSRMRoute(profile, placeA, placeB) {
   const cacheKey = `${profile}:${placeA.id}:${placeB.id}`;
   if (state.routeCache.has(cacheKey)) {
     return state.routeCache.get(cacheKey);
   }
 
-  const mbProfile = profile === 'walking' ? 'walking' : 'driving';
+  const osrmProfile = profile === 'walking' ? 'foot' : 'driving';
   const [lng1, lat1] = placeA.coords;
   const [lng2, lat2] = placeB.coords;
-  const url = `https://api.mapbox.com/directions/v5/mapbox/${mbProfile}/${lng1},${lat1};${lng2},${lat2}?geometries=geojson&overview=full&access_token=${MAPBOX_TOKEN}`;
+  const url = `https://router.project-osrm.org/route/v1/${osrmProfile}/${lng1},${lat1};${lng2},${lat2}?overview=full&geometries=geojson`;
 
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 7000);
   try {
     const res = await fetch(url, { signal: controller.signal });
     clearTimeout(timeout);
-    if (!res.ok) throw new Error(`Mapbox Directions HTTP ${res.status}`);
+    if (!res.ok) throw new Error(`OSRM HTTP ${res.status}`);
     const data = await res.json();
     if (!data.routes || !data.routes.length) throw new Error('No route found');
     const route = data.routes[0];
     const km = route.distance / 1000;
     const minutes = profile === 'walking'
       ? Math.max(1, Math.round(route.duration / 60))
-      : Math.max(4, Math.round((route.duration / 60) * 1.12 + 3));
+      : Math.max(4, Math.round((route.duration / 60) * 1.15 + 3));
     const result = {
       live: true,
-      provider: 'Mapbox Directions',
+      provider: 'OSRM',
       km,
       minutes,
       geometry: route.geometry
@@ -1014,7 +919,7 @@ function renderMarkers() {
       handlePlaceClick(place);
     });
 
-    const marker = new mapboxgl.Marker({ element: el, anchor: 'bottom' })
+    const marker = new maplibregl.Marker({ element: el, anchor: 'bottom' })
       .setLngLat(place.coords)
       .addTo(map);
 
@@ -1473,7 +1378,7 @@ async function renderRoute() {
       </div>
     </div>
     <div class="measure-note">
-      ${route.live ? 'Tracé réel rue par rue (Mapbox Directions).' : 'Estimation rapide (serveur de routage temporairement indisponible).'}
+      ${route.live ? 'Tracé réel rue par rue (OpenStreetMap / OSRM).' : 'Estimation rapide (serveur de routage temporairement indisponible).'}
     </div>
     <div class="route-external-row">
       <a class="action-btn" href="${gmapsDirUrl}" target="_blank" rel="noopener">Ouvrir dans Google Maps ↗</a>
@@ -1483,7 +1388,7 @@ async function renderRoute() {
 
 function fitRouteCoords(coords) {
   if (!coords || !coords.length) return;
-  const bounds = new mapboxgl.LngLatBounds();
+  const bounds = new maplibregl.LngLatBounds();
   coords.forEach((c) => bounds.extend(c));
   map.fitBounds(bounds, {
     padding: { top: 110, bottom: 110, left: window.innerWidth > 820 ? 410 : 45, right: window.innerWidth > 820 ? 410 : 45 },
@@ -1513,7 +1418,7 @@ function formatDuration(minutes) {
 function fitAllVisible() {
   const visible = getFilteredPlaces();
   if (!visible.length) return;
-  const bounds = new mapboxgl.LngLatBounds();
+  const bounds = new maplibregl.LngLatBounds();
   visible.forEach((p) => bounds.extend(p.coords));
   map.fitBounds(bounds, {
     padding: { top: 80, bottom: 80, left: window.innerWidth > 820 ? 400 : 40, right: 50 },
@@ -1674,7 +1579,7 @@ function updateUserLocationMarker() {
     const el = document.createElement('div');
     el.className = 'user-location-marker';
     el.innerHTML = '<div class="user-location-pulse"></div><div class="user-location-dot"></div>';
-    state.userMarker = new mapboxgl.Marker({ element: el, anchor: 'center' })
+    state.userMarker = new maplibregl.Marker({ element: el, anchor: 'center' })
       .setLngLat(state.userLocation)
       .addTo(map);
   } else {
