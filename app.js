@@ -123,11 +123,6 @@ const elNearbyModeBtns = Array.from(document.querySelectorAll('.nearby-mode-btn'
 const elNearbyTaxiLabel = document.getElementById('nearby-taxi-label');
 const elRadiusBtns = Array.from(document.querySelectorAll('.radius-btn'));
 const elLocateMe = document.getElementById('locate-me');
-const elDietBtn = document.getElementById('diet-card-btn');
-const elDietModal = document.getElementById('diet-modal');
-const elDietModalBody = document.getElementById('diet-modal-body');
-const elDietModalClose = document.getElementById('diet-modal-close');
-const elDietLangBtns = Array.from(document.querySelectorAll('.diet-lang-btn'));
 const elCatFilters = document.getElementById('category-filters');
 const elPlacesList = document.getElementById('places-list');
 const elResultsCount = document.getElementById('results-count');
@@ -1510,39 +1505,8 @@ map.on('click', () => {
 });
 
 // ==========================================================================
-// Live GPS ("Autour de moi") & Waiter Diet Flashcard + PWA Service Worker
+// Live GPS ("Autour de moi") + PWA Service Worker
 // ==========================================================================
-
-const DIET_CARDS = {
-  zh: {
-    big: '我不吃猪肉，也不要猪油。\n请推荐海鲜、鱼或素菜，谢谢！',
-    badge: '不要猪肉 · 不要猪油 (No Pork, No Lard)',
-    fr: '« Je ne mange pas de porc et pas de saindoux (graisse de porc). Pouvez-vous me recommander des plats aux fruits de mer, au poisson ou végétariens ? Merci. »'
-  },
-  ko: {
-    big: '돼지고기와 돼지기름은 못 먹어요.\n해산물, 생선, 또는 채식 메뉴 추천해 주세요!',
-    badge: '돼지고기 X · 돼지기름 X (No Pork, No Lard)',
-    fr: '« Je ne mange pas de porc ni de graisse de porc. Pouvez-vous me recommander des plats aux fruits de mer, au poisson ou végétariens ? Merci. »'
-  }
-};
-
-function renderDietModal(lang) {
-  const card = DIET_CARDS[lang] || DIET_CARDS.zh;
-  elDietLangBtns.forEach((b) => b.classList.toggle('active', b.dataset.lang === lang));
-  if (elDietModalBody) {
-    elDietModalBody.innerHTML = `
-      <div class="diet-big-text">${escapeHtml(card.big).replace(/\n/g, '<br/>')}</div>
-      <div class="diet-sub-box">${escapeHtml(card.badge)}</div>
-      <p class="diet-fr-translation">${escapeHtml(card.fr)}</p>
-    `;
-  }
-}
-
-function openDietModal() {
-  const defaultLang = state.activeCity === 'seoul' ? 'ko' : 'zh';
-  renderDietModal(defaultLang);
-  if (elDietModal) elDietModal.classList.remove('hidden');
-}
 
 function updateUserLocationMarker() {
   if (!state.userLocation) {
@@ -1728,20 +1692,7 @@ elRadiusBtns.forEach((btn) => {
   });
 });
 
-if (elDietBtn) elDietBtn.addEventListener('click', openDietModal);
-if (elDietModalClose) {
-  elDietModalClose.addEventListener('click', () => elDietModal.classList.add('hidden'));
-}
-if (elDietModal) {
-  elDietModal.addEventListener('click', (e) => {
-    if (e.target === elDietModal) elDietModal.classList.add('hidden');
-  });
-}
-elDietLangBtns.forEach((btn) => {
-  btn.addEventListener('click', () => renderDietModal(btn.dataset.lang));
-});
-
-// Register PWA Service Worker for offline metro + 288 places access
+// Register PWA Service Worker for offline metro + places access
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
