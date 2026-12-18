@@ -50,26 +50,6 @@ const CATEGORIES = {
 
 const ALWAYS_SHOW_LABEL_CATEGORIES = new Set(['hotel', 'airport', 'daytrip']);
 
-const DAY_PLANS = {
-  shanghai: [
-    { id: '0', short: 'Arr. 21', title: 'Lun 21 déc · Arrivée SHA T2 (16h55)', summary: 'Vol CA934 via Pékin T3, CA1521, check-in Yihotel et première skyline à Pudong' },
-    { id: '1', short: 'J1 · 22', title: 'Mar 22 déc · Disneyland Shanghai', summary: 'Journée Disney en semaine (Early Entry : Zootopia, TRON, Pirates) et Disneytown' },
-    { id: '2', short: 'J2 · 23', title: 'Mer 23 déc · No. 3 Warehouse & Bund', summary: 'No. 3 Warehouse à 10h15, Nanjing Rd, LV The Louis, The Bund et North Bund' },
-    { id: '3', short: 'J3 · 24', title: 'Jeu 24 déc · Réveillon & Banquet Impérial', summary: 'Yu Garden, marché de Noël Rockbund, The Roof et Banquet Impérial en Hanfu' },
-    { id: '4', short: 'J4 · 25', title: 'Ven 25 déc · Concession Française', summary: 'Wukang Rd, Anfu Rd, Uniqlo Flagship, Haus Nowhere, 13DE MARZO, Apoli et Jing\'an' },
-    { id: '5', short: 'J5 · 26', title: 'Sam 26 déc · Zhujiajiao & Xintiandi', summary: 'Canaux et barques à Zhujiajiao, puis Tianzifang, Xintiandi, Zhangyuan et Haidilao' },
-    { id: '6', short: 'J6 · 27', title: 'Dim 27 déc · Pudong & Tour Perle', summary: 'Greenhouse Garden, teamLab, Taikoo Li Qiantan, Tour de la Perle (16h) et 1000 Trees' },
-    { id: '7', short: 'J7 · 28', title: 'Lun 28 déc · Spa YANG puis vol 01h30', summary: 'Fake Market et lunettes, YANG Space Spa (16h30-21h30), puis Didi vers PVG T1 (KE894)' }
-  ],
-  seoul: [
-    { id: '1', short: 'J1 · 29', title: 'Mar 29 déc · Arrivée 04h30 & Gangnam', summary: 'Bus 6009 vers Hotel Tirol, Club K Spa 24h, Garosu-gil, Shinsegae/Goto Mall et COEX' },
-    { id: '2', short: 'J2 · 30', title: 'Mer 30 déc · Palais, Hanok & Lanternes', summary: 'Gyeongbokgung, Bukchon, Seosulla-gil, Ikseon-dong, Gwanghwamun et Cheonggyecheon' },
-    { id: '3', short: 'J3 · 31', title: 'Jeu 31 déc · Myeongdong & Réveillon', summary: 'Myeongdong (Olive Young, Musinsa, Uniqlo, Shinsegae), N Seoul Tower et Nouvel An' },
-    { id: '4', short: 'J4 · 1er', title: 'Ven 1er janv · Seongsu & Itaewon', summary: 'Seongsu (Seoul Forest, Olive Young N, cafés), Mosquée Centrale et restos halal Itaewon' },
-    { id: '5', short: 'J5 · 2', title: 'Sam 2 janv · Ski ou Hongdae + The Hyundai', summary: 'Option Ski (Elysian/Vivaldi) ou Hongdae, The Hyundai Seoul et Aquafield. Vol 3 janv 08h40 ICN T1' }
-  ]
-};
-
 const state = {
   places: [],
   activeCity: 'shanghai', // 'shanghai' | 'seoul'
@@ -77,7 +57,6 @@ const state = {
   metro: null, // active city metro graph
   showMetro: true,
   activeCategory: 'all',
-  activeDay: 'all', // 'all' | day id
   nearbyMode: false,
   userLocation: null, // [lng, lat]
   userLocationSimulated: false,
@@ -104,11 +83,11 @@ const elCountShanghai = document.getElementById('count-shanghai');
 const elCountSeoul = document.getElementById('count-seoul');
 const elSidebar = document.getElementById('sidebar');
 const elMobileToggle = document.getElementById('mobile-toggle');
+const elMobileNearby = document.getElementById('mobile-nearby');
+const elSidebarLocateBtn = document.getElementById('sidebar-locate-btn');
 const elCloseSidebar = document.getElementById('close-sidebar');
 const elMobileCount = document.getElementById('mobile-count');
 const elSearch = document.getElementById('search-input');
-const elDayFilters = document.getElementById('day-filters');
-const elDayBanner = document.getElementById('day-banner');
 const elNearbyBanner = document.getElementById('nearby-banner');
 const elNearbyStatus = document.getElementById('nearby-status');
 const elNearbyClose = document.getElementById('nearby-close');
@@ -688,7 +667,6 @@ async function loadAllData() {
     }
 
     updateCityCounts();
-    renderDayFilters();
     renderCategoryFilters();
     renderMarkers();
     renderList();
@@ -716,7 +694,6 @@ function switchCity(cityId) {
   if (!CITY_CONFIG[cityId] || state.activeCity === cityId) return;
   state.activeCity = cityId;
   state.activeCategory = 'all';
-  state.activeDay = 'all';
   state.searchQuery = '';
   state.selectedPlaceId = null;
   state.metro = state.metros[cityId];
@@ -742,7 +719,6 @@ function switchCity(cityId) {
     syncMetroVisibility();
   }
 
-  renderDayFilters();
   renderCategoryFilters();
   syncVisibleMarkers();
   renderList();
@@ -763,11 +739,6 @@ function getHotelPlace() {
 function getFilteredPlaces() {
   const q = state.searchQuery.trim().toLowerCase();
   const list = getCityPlaces().filter((p) => {
-    if (state.activeDay !== 'all') {
-      const matchDay = String(p.day || '') === String(state.activeDay);
-      const isHotel = p.category === 'hotel';
-      if (!matchDay && !isHotel) return false;
-    }
     if (state.activeCategory !== 'all' && p.category !== state.activeCategory) {
       return false;
     }
@@ -808,67 +779,6 @@ function formatDistanceFromUser(coords) {
   return `${km.toFixed(1)} km${km <= 2.5 ? ` · ${walkMin} min` : ''}`;
 }
 
-function getDayMeta(cityId, dayId) {
-  const plans = DAY_PLANS[cityId] || [];
-  return plans.find((d) => d.id === String(dayId)) || null;
-}
-
-function renderDayFilters() {
-  if (!elDayFilters) return;
-  const plans = DAY_PLANS[state.activeCity] || [];
-  elDayFilters.innerHTML = '';
-
-  const allBtn = document.createElement('button');
-  allBtn.className = `day-pill ${state.activeDay === 'all' ? 'active' : ''}`;
-  allBtn.textContent = 'Tous les jours';
-  allBtn.addEventListener('click', () => {
-    state.activeDay = 'all';
-    renderDayFilters();
-    syncVisibleMarkers();
-    renderList();
-  });
-  elDayFilters.appendChild(allBtn);
-
-  plans.forEach((d) => {
-    const btn = document.createElement('button');
-    btn.className = `day-pill ${state.activeDay === d.id ? 'active' : ''}`;
-    btn.textContent = d.short;
-    btn.title = `${d.title} : ${d.summary}`;
-    btn.addEventListener('click', () => {
-      state.activeDay = state.activeDay === d.id ? 'all' : d.id;
-      if (state.activeDay !== 'all') {
-        state.activeCategory = 'all';
-        renderCategoryFilters();
-      }
-      renderDayFilters();
-      syncVisibleMarkers();
-      renderList();
-      if (state.activeDay !== 'all') {
-        fitAllVisible();
-      }
-    });
-    elDayFilters.appendChild(btn);
-  });
-
-  updateDayBanner();
-}
-
-function updateDayBanner() {
-  if (!elDayBanner) return;
-  if (state.activeDay === 'all') {
-    elDayBanner.classList.add('hidden');
-    elDayBanner.innerHTML = '';
-    return;
-  }
-  const meta = getDayMeta(state.activeCity, state.activeDay);
-  if (!meta) {
-    elDayBanner.classList.add('hidden');
-    return;
-  }
-  elDayBanner.classList.remove('hidden');
-  elDayBanner.innerHTML = `<strong>${escapeHtml(meta.title)}</strong><br/>${escapeHtml(meta.summary)}`;
-}
-
 function renderCategoryFilters() {
   const cityPlaces = getCityPlaces();
   const counts = {};
@@ -905,10 +815,10 @@ function renderMarkers() {
     el.className = `custom-marker${alwaysLabel ? ' always-label' : ''}`;
     el.dataset.id = place.id;
     el.title = `${place.name} (${place.type || cat.label})`;
+    const isAnchor = place.category === 'hotel' || place.category === 'airport';
+    const anchorGlyph = place.category === 'hotel' ? 'H' : place.category === 'airport' ? 'A' : '';
     el.innerHTML = `
-      <div class="marker-pin" style="background:${cat.color}">
-        <span>${cat.emoji}</span>
-      </div>
+      <div class="marker-pin${isAnchor ? ' pin-anchor' : ''}" style="background:${cat.color}">${anchorGlyph}</div>
       <div class="marker-label">${escapeHtml(place.name)}</div>
     `;
 
@@ -953,21 +863,17 @@ function renderList() {
     btn.className = `place-item ${place.id === state.selectedPlaceId ? 'selected' : ''}`;
     btn.style.setProperty('--item-color', cat.color);
     const shortPrice = place.price ? place.price.split('(')[0].split('·')[0].trim() : '';
-    const isFree = shortPrice.toLowerCase().includes('gratuit');
     btn.innerHTML = `
-      <div class="place-emoji">${cat.emoji}</div>
+      <span class="place-swatch"></span>
       <div class="place-info">
         <div class="place-title-row">
           <span class="place-name">${escapeHtml(place.name)}</span>
-          ${shortPrice ? `<span class="price-pill${isFree ? ' free' : ''}">${escapeHtml(shortPrice)}</span>` : ''}
-          ${place.isSample ? '<span class="sample-badge">à définir</span>' : ''}
+          ${state.nearbyMode && state.userLocation ? `<span class="place-distance-inline">${escapeHtml(formatDistanceFromUser(place.coords))}</span>` : shortPrice ? `<span class="place-price-inline">${escapeHtml(shortPrice)}</span>` : ''}
         </div>
         ${place.localName ? `<div class="place-local">${escapeHtml(place.localName)}</div>` : ''}
         <div class="place-sub">
-          <span class="type-pill">${escapeHtml(typeLabel)}</span>
-          ${state.nearbyMode && state.userLocation ? `<span class="distance-pill">${escapeHtml(formatDistanceFromUser(place.coords))}</span>` : ''}
-          ${place.day !== null && place.day !== undefined && place.day !== '' ? `<span class="day-badge">${escapeHtml((getDayMeta(place.city || 'shanghai', place.day) || {}).short || 'J' + place.day)}</span>` : ''}
-          ${place.neighborhood ? `<span>${escapeHtml(place.neighborhood)}</span>` : ''}
+          <span class="place-meta-type">${escapeHtml(typeLabel)}</span>
+          ${place.neighborhood ? `<span class="place-meta-sep">/</span><span>${escapeHtml(place.neighborhood)}</span>` : ''}
         </div>
       </div>
     `;
@@ -1045,16 +951,12 @@ function showDetailCard(place) {
   }
 
   const copyText = place.localName || place.address || place.name;
-  const dayMeta =
-    place.day !== null && place.day !== undefined && place.day !== ''
-      ? getDayMeta(place.city || 'shanghai', place.day)
-      : null;
 
   elDetailBody.innerHTML = `
-    <div class="detail-badge" style="background:${cat.color}">
-      <span>${escapeHtml(typeLabel)}${place.neighborhood ? ` · ${escapeHtml(place.neighborhood)}` : ''}</span>
+    <div class="detail-kicker">
+      <span class="detail-kicker-dot" style="background:${cat.color}"></span>
+      <span>${escapeHtml(typeLabel)}${place.neighborhood ? ` / ${escapeHtml(place.neighborhood)}` : ''}</span>
     </div>
-    ${dayMeta ? `<div style="margin-bottom:6px;"><span class="day-badge">${escapeHtml(dayMeta.title)}</span></div>` : ''}
     <h2 class="detail-title">${escapeHtml(place.name)}</h2>
     ${place.localName ? `<div class="detail-local">${escapeHtml(place.localName)}</div>` : ''}
     ${place.address ? `<div class="detail-address">${escapeHtml(place.address)}</div>` : ''}
@@ -1068,15 +970,10 @@ function showDetailCard(place) {
     }
     ${nearestHtml}
     ${place.description ? `<p class="detail-desc">${escapeHtml(place.description)}</p>` : ''}
-    ${
-      place.tags && place.tags.length
-        ? `<div class="detail-tags">${place.tags.map((t) => `<span class="detail-tag">${escapeHtml(t)}</span>`).join('')}</div>`
-        : ''
-    }
     <div class="detail-actions">
-      ${state.userLocation ? `<button id="detail-from-me-btn" class="action-btn primary">Depuis ma position</button>` : ''}
-      ${!isHotel && hotel ? `<button id="detail-from-hotel-btn" class="action-btn${state.userLocation ? '' : ' primary'}">Depuis l'hôtel</button>` : ''}
-      <button id="detail-measure-btn" class="action-btn">Itinéraire</button>
+      ${state.userLocation ? `<button id="detail-from-me-btn" class="action-btn primary">Itinéraire depuis ma position</button>` : !isHotel && hotel ? `<button id="detail-from-hotel-btn" class="action-btn primary">Itinéraire depuis l'hôtel</button>` : ''}
+      ${state.userLocation && !isHotel && hotel ? `<button id="detail-from-hotel-btn" class="action-btn">Depuis l'hôtel</button>` : ''}
+      <button id="detail-measure-btn" class="action-btn">Itinéraire libre</button>
       <button id="detail-copy-cn" class="action-btn">Copier l'adresse</button>
       ${
         naverUrl
@@ -1586,17 +1483,17 @@ function updateUserLocationMarker() {
 
 function updateNearbyBanner() {
   if (!elNearbyBanner) return;
-  if (!state.nearbyMode) {
-    elNearbyBanner.classList.add('hidden');
-    if (elLocateMe) elLocateMe.classList.remove('active');
-    return;
-  }
-  elNearbyBanner.classList.remove('hidden');
-  if (elLocateMe) elLocateMe.classList.add('active');
+  const active = state.nearbyMode;
+  elNearbyBanner.classList.toggle('hidden', !active);
+  if (elLocateMe) elLocateMe.classList.toggle('active', active);
+  if (elSidebarLocateBtn) elSidebarLocateBtn.classList.toggle('active', active);
+  if (elMobileNearby) elMobileNearby.classList.toggle('active', active);
+  if (!active) return;
+
   if (elNearbyStatus) {
     elNearbyStatus.textContent = state.userLocationSimulated
       ? 'Aperçu autour de votre hôtel (hors Chine/Corée)'
-      : 'GPS en direct · Trié par distance';
+      : 'GPS actif : trié du plus proche au plus loin';
   }
   elNearbyChips.forEach((btn) =>
     btn.classList.toggle('active', btn.dataset.cat === state.activeCategory)
@@ -1607,8 +1504,6 @@ function applyNearbyLocation(coords, isSimulated, fly = true) {
   state.nearbyMode = true;
   state.userLocation = coords;
   state.userLocationSimulated = isSimulated;
-  state.activeDay = 'all';
-  renderDayFilters();
   updateUserLocationMarker();
   updateNearbyBanner();
   syncVisibleMarkers();
@@ -1691,13 +1586,15 @@ function activateNearbyMode() {
       }
     },
     () => {
-      fallbackToHotel('📍 GPS non autorisé : simulation autour de ton hôtel pour tester !');
+      fallbackToHotel('GPS non autorisé : aperçu autour de votre hôtel.');
     },
     { enableHighAccuracy: true, timeout: 8000, maximumAge: 15000 }
   );
 }
 
 if (elLocateMe) elLocateMe.addEventListener('click', activateNearbyMode);
+if (elSidebarLocateBtn) elSidebarLocateBtn.addEventListener('click', activateNearbyMode);
+if (elMobileNearby) elMobileNearby.addEventListener('click', activateNearbyMode);
 if (elNearbyClose) elNearbyClose.addEventListener('click', stopNearbyMode);
 elNearbyChips.forEach((btn) => {
   btn.addEventListener('click', () => {
@@ -1730,7 +1627,6 @@ if ('serviceWorker' in navigator) {
 }
 
 // Boot
-renderDayFilters();
 loadAllData().then(() => {
   const params = new URLSearchParams(window.location.search);
   if (params.get('nearby') === '1') {
