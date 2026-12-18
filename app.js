@@ -6,7 +6,10 @@
 const TOKEN_STORAGE_KEY = 'voyage3d_mapbox_token';
 
 function sanitizeToken(raw) {
-  return String(raw || '').replace(/[\s"'<>]/g, '').trim();
+  const str = String(raw || '').trim();
+  const extracted = str.match(/pk\.[A-Za-z0-9._-]+/);
+  if (extracted) return extracted[0];
+  return str.replace(/[\s"'<>]/g, '').trim();
 }
 
 function resolveMapboxToken() {
@@ -231,7 +234,13 @@ map.on('error', (e) => {
   console.error('Mapbox error:', status, msg, e);
 
   if (status === 401 || status === 403 || /unauthorized|forbidden|access token/i.test(msg)) {
-    openTokenModal(`Token Mapbox refusé (erreur ${status || 'auth'}). Vérifie qu'il n'y a pas d'erreur de copier-coller ou de restriction d'URL sur Mapbox.`);
+    const preview = MAPBOX_TOKEN
+      ? `${MAPBOX_TOKEN.slice(0, 8)}…${MAPBOX_TOKEN.slice(-6)} (${MAPBOX_TOKEN.length} car.)`
+      : 'vide';
+    const failUrl = err && err.url ? String(err.url).split('?')[0] : '';
+    openTokenModal(
+      `Token Mapbox refusé (erreur ${status || 'auth'}). Token lu : ${preview}${failUrl ? ` · URL : ${failUrl}` : ''}`
+    );
     return;
   }
 
