@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=20261218h" />
+  <link rel="stylesheet" href="./style.css?v=20261218i" />
 </head>
 <body>
   <div id="app">
@@ -78,12 +78,37 @@
           <span id="nearby-status">Trié par distance autour de vous</span>
           <button id="nearby-close" class="nearby-close-btn" aria-label="Désactiver Autour de moi">Quitter</button>
         </div>
+
+        <!-- Category quick filters (including Activités) -->
+        <div class="nearby-row-label">Type</div>
         <div class="nearby-quick-chips">
           <button class="nearby-chip active" data-cat="all">Tout</button>
+          <button class="nearby-chip" data-cat="activities">Activités</button>
           <button class="nearby-chip" data-cat="cafe">Cafés</button>
           <button class="nearby-chip" data-cat="halal">Halal</button>
           <button class="nearby-chip" data-cat="food">Restos</button>
           <button class="nearby-chip" data-cat="shopping">Shopping</button>
+          <button class="nearby-chip" data-cat="spa">Spas</button>
+          <button class="nearby-chip" data-cat="mosque">Mosquées</button>
+        </div>
+
+        <!-- Travel Time Mode Strip (À pied / Métro / Didi-Taxi) -->
+        <div class="nearby-row-label">Temps estimé en</div>
+        <div class="nearby-segment" role="tablist" aria-label="Mode de temps estimé">
+          <button class="nearby-mode-btn active" data-travel="walking">À pied</button>
+          <button class="nearby-mode-btn" data-travel="metro">Métro</button>
+          <button id="nearby-taxi-label" class="nearby-mode-btn" data-travel="driving">Didi</button>
+        </div>
+
+        <!-- Distance Radius Filter (km) -->
+        <div class="nearby-row-label">Distance max</div>
+        <div class="nearby-radius-strip" role="group" aria-label="Filtrer par distance">
+          <button class="radius-btn active" data-km="0">Tout</button>
+          <button class="radius-btn" data-km="0.5">500 m</button>
+          <button class="radius-btn" data-km="1">1 km</button>
+          <button class="radius-btn" data-km="3">3 km</button>
+          <button class="radius-btn" data-km="5">5 km</button>
+          <button class="radius-btn" data-km="10">10 km</button>
         </div>
       </div>
 
@@ -223,6 +248,6 @@
   </div>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="./app.js?v=20261218h"></script>
+  <script src="./app.js?v=20261218i"></script>
 </body>
 </html>

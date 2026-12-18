@@ -32,21 +32,45 @@ const CITY_CONFIG = {
 
 const MAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/liberty';
 
-const CATEGORIES = {
-  all: { label: 'Tous', emoji: '•', color: '#007aff' },
-  hotel: { label: 'Hôtel', emoji: '🏨', color: '#5856d6' },
-  airport: { label: 'Aéroport', emoji: '✈️', color: '#007aff' },
-  halal: { label: 'Restos Halal', emoji: '🍽️', color: '#28a745' },
-  food: { label: 'Restos & Bars', emoji: '🥢', color: '#ff9500' },
-  cafe: { label: 'Cafés & Thé', emoji: '☕', color: '#a27246' },
-  christmas: { label: 'Noël', emoji: '🎄', color: '#ff3b30' },
-  sight: { label: 'Visites', emoji: '🏮', color: '#00a878' },
-  mosque: { label: 'Mosquées', emoji: '🕌', color: '#1b8a5a' },
-  park: { label: 'Parcs & Musées', emoji: '🎢', color: '#ff2d55' },
-  shopping: { label: 'Shopping', emoji: '🛍️', color: '#e63973' },
-  spa: { label: 'Spas', emoji: '♨️', color: '#af52de' },
-  daytrip: { label: 'Excursions', emoji: '🚄', color: '#00897b' }
+const CAT_ICONS = {
+  all: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg>',
+  activities: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+  hotel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8"/><path d="M3 14h18"/><path d="M7 10V7h4v3"/></svg>',
+  airport: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>',
+  halal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg>',
+  food: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a1 1 0 0 1 1 1v.5c0 4-3.5 7.5-9 7.5s-9-3.5-9-7.5V12a1 1 0 0 1 1-1z"/><path d="M8 7l2-3"/><path d="M14 7l2-3"/></svg>',
+  cafe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>',
+  christmas: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/></svg>',
+  sight: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>',
+  mosque: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>',
+  park: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>',
+  shopping: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
+  spa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>',
+  daytrip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="14" rx="2"/><line x1="4" y1="11" x2="20" y2="11"/><circle cx="8.5" cy="14.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="14.5" r="1" fill="currentColor" stroke="none"/><path d="M8 21l2-4"/><path d="M16 21l-2-4"/></svg>'
 };
+
+const ACTIVITY_CATEGORIES = new Set(['sight', 'park', 'christmas', 'spa', 'daytrip']);
+
+const CATEGORIES = {
+  all: { label: 'Tous', color: '#0071e3' },
+  activities: { label: 'Activités', color: '#5856d6' },
+  hotel: { label: 'Hôtel', color: '#1d1d1f' },
+  airport: { label: 'Aéroport', color: '#0071e3' },
+  halal: { label: 'Restos Halal', color: '#248a3d' },
+  food: { label: 'Restos & Bars', color: '#d97706' },
+  cafe: { label: 'Cafés & Thé', color: '#8d5b34' },
+  shopping: { label: 'Shopping', color: '#d6336c' },
+  sight: { label: 'Visites', color: '#0f766e' },
+  park: { label: 'Parcs & Musées', color: '#be185d' },
+  christmas: { label: 'Noël & Hiver', color: '#dc2626' },
+  spa: { label: 'Spas', color: '#7c3aed' },
+  mosque: { label: 'Mosquées', color: '#15803d' },
+  daytrip: { label: 'Excursions', color: '#0e7490' }
+};
+
+function getCatIconSvg(catKey) {
+  return CAT_ICONS[catKey] || CAT_ICONS.sight;
+}
 
 const ALWAYS_SHOW_LABEL_CATEGORIES = new Set(['hotel', 'airport', 'daytrip']);
 
@@ -58,6 +82,9 @@ const state = {
   showMetro: true,
   activeCategory: 'all',
   nearbyMode: false,
+  nearbyTravelMode: 'walking', // 'walking' | 'metro' | 'driving'
+  maxDistanceKm: 0, // 0 = no limit
+  nearbyMetroCache: new Map(), // placeId -> minutes
   userLocation: null, // [lng, lat]
   userLocationSimulated: false,
   userMarker: null,
@@ -92,6 +119,9 @@ const elNearbyBanner = document.getElementById('nearby-banner');
 const elNearbyStatus = document.getElementById('nearby-status');
 const elNearbyClose = document.getElementById('nearby-close');
 const elNearbyChips = Array.from(document.querySelectorAll('.nearby-chip'));
+const elNearbyModeBtns = Array.from(document.querySelectorAll('.nearby-mode-btn'));
+const elNearbyTaxiLabel = document.getElementById('nearby-taxi-label');
+const elRadiusBtns = Array.from(document.querySelectorAll('.radius-btn'));
 const elLocateMe = document.getElementById('locate-me');
 const elDietBtn = document.getElementById('diet-card-btn');
 const elDietModal = document.getElementById('diet-modal');
@@ -702,6 +732,7 @@ function switchCity(cityId) {
     const newHotel = getCityPlaces().find((p) => p.category === 'hotel');
     if (newHotel) {
       state.userLocation = newHotel.coords;
+      state.nearbyMetroCache.clear();
       updateUserLocationMarker();
       updateNearbyBanner();
     }
@@ -736,11 +767,47 @@ function getHotelPlace() {
   return getCityPlaces().find((p) => p.category === 'hotel') || null;
 }
 
+function matchesCategoryFilter(place, catKey) {
+  if (catKey === 'all') return true;
+  if (catKey === 'activities') return ACTIVITY_CATEGORIES.has(place.category);
+  return place.category === catKey;
+}
+
+function getNearbyMetroMinutes(place) {
+  if (!state.userLocation) return 999;
+  if (state.nearbyMetroCache.has(place.id)) {
+    return state.nearbyMetroCache.get(place.id);
+  }
+  const km = haversineKm(state.userLocation, place.coords);
+  if (km < 0.75) {
+    const walkMin = Math.max(1, Math.round((km * 1.25 / 4.5) * 60));
+    state.nearbyMetroCache.set(place.id, walkMin);
+    return walkMin;
+  }
+  const res = computeMetroRoute({ id: 'user-gps', coords: state.userLocation }, place);
+  const mins = res && res.totalMin ? res.totalMin : Math.max(8, Math.round((km * 1.28 / 22) * 60 + 8));
+  state.nearbyMetroCache.set(place.id, mins);
+  return mins;
+}
+
+function getNearbySortScore(place) {
+  if (!state.userLocation) return 0;
+  const km = haversineKm(state.userLocation, place.coords);
+  if (state.nearbyTravelMode === 'metro') {
+    return getNearbyMetroMinutes(place);
+  }
+  return km;
+}
+
 function getFilteredPlaces() {
   const q = state.searchQuery.trim().toLowerCase();
   const list = getCityPlaces().filter((p) => {
-    if (state.activeCategory !== 'all' && p.category !== state.activeCategory) {
+    if (!matchesCategoryFilter(p, state.activeCategory)) {
       return false;
+    }
+    if (state.nearbyMode && state.userLocation && state.maxDistanceKm > 0) {
+      const km = haversineKm(state.userLocation, p.coords);
+      if (km > state.maxDistanceKm) return false;
     }
     if (!q) return true;
     const haystack = [
@@ -761,30 +828,46 @@ function getFilteredPlaces() {
   });
 
   if (state.nearbyMode && state.userLocation) {
-    list.sort(
-      (a, b) =>
-        haversineKm(state.userLocation, a.coords) - haversineKm(state.userLocation, b.coords)
-    );
+    list.sort((a, b) => getNearbySortScore(a) - getNearbySortScore(b));
   }
   return list;
 }
 
-function formatDistanceFromUser(coords) {
+function formatDistanceFromUser(place) {
   if (!state.userLocation) return '';
-  const km = haversineKm(state.userLocation, coords);
-  const walkMin = Math.max(1, Math.round((km * 1.25 / 4.5) * 60));
-  if (km < 1) {
-    return `${Math.round(km * 1000)} m · ${walkMin} min`;
+  const km = haversineKm(state.userLocation, place.coords);
+  const distStr = km < 1 ? `${Math.round(km * 1000)} m` : `${km.toFixed(1)} km`;
+
+  if (state.nearbyTravelMode === 'metro') {
+    const mins = getNearbyMetroMinutes(place);
+    if (km < 0.75) return `${distStr} · ${mins} min à pied`;
+    return `~${mins} min métro · ${distStr}`;
   }
-  return `${km.toFixed(1)} km${km <= 2.5 ? ` · ${walkMin} min` : ''}`;
+
+  if (state.nearbyTravelMode === 'driving') {
+    const roadKm = km * 1.28;
+    const mins = Math.max(4, Math.round((roadKm / 26) * 60 + 3));
+    const isSeoul = state.activeCity === 'seoul';
+    const label = isSeoul ? 'Taxi' : 'Didi';
+    const estPrice = isSeoul
+      ? `~${Math.max(4800, Math.round((4800 + Math.max(0, roadKm - 1.6) * 1050) / 500) * 500).toLocaleString('fr-FR')} ₩`
+      : `~${Math.max(16, Math.round(14 + Math.max(0, roadKm - 3) * 2.5))} ¥`;
+    return `~${mins} min ${label} · ${estPrice}`;
+  }
+
+  const walkMin = Math.max(1, Math.round((km * 1.25 / 4.5) * 60));
+  return `${distStr} · ${walkMin} min`;
 }
 
 function renderCategoryFilters() {
   const cityPlaces = getCityPlaces();
   const counts = {};
+  let activityCount = 0;
   for (const p of cityPlaces) {
     counts[p.category] = (counts[p.category] || 0) + 1;
+    if (ACTIVITY_CATEGORIES.has(p.category)) activityCount++;
   }
+  counts.activities = activityCount;
 
   elCatFilters.innerHTML = '';
   Object.entries(CATEGORIES).forEach(([key, cfg]) => {
@@ -797,6 +880,7 @@ function renderCategoryFilters() {
     btn.addEventListener('click', () => {
       state.activeCategory = key;
       renderCategoryFilters();
+      updateNearbyBanner();
       syncVisibleMarkers();
       renderList();
     });
@@ -816,9 +900,8 @@ function renderMarkers() {
     el.dataset.id = place.id;
     el.title = `${place.name} (${place.type || cat.label})`;
     const isAnchor = place.category === 'hotel' || place.category === 'airport';
-    const anchorGlyph = place.category === 'hotel' ? 'H' : place.category === 'airport' ? 'A' : '';
     el.innerHTML = `
-      <div class="marker-pin${isAnchor ? ' pin-anchor' : ''}" style="background:${cat.color}">${anchorGlyph}</div>
+      <div class="marker-pin${isAnchor ? ' pin-anchor' : ''}" style="background:${cat.color}">${getCatIconSvg(place.category)}</div>
       <div class="marker-label">${escapeHtml(place.name)}</div>
     `;
 
@@ -864,11 +947,11 @@ function renderList() {
     btn.style.setProperty('--item-color', cat.color);
     const shortPrice = place.price ? place.price.split('(')[0].split('·')[0].trim() : '';
     btn.innerHTML = `
-      <span class="place-swatch"></span>
+      <span class="place-icon-box">${getCatIconSvg(place.category)}</span>
       <div class="place-info">
         <div class="place-title-row">
           <span class="place-name">${escapeHtml(place.name)}</span>
-          ${state.nearbyMode && state.userLocation ? `<span class="place-distance-inline">${escapeHtml(formatDistanceFromUser(place.coords))}</span>` : shortPrice ? `<span class="place-price-inline">${escapeHtml(shortPrice)}</span>` : ''}
+          ${state.nearbyMode && state.userLocation ? `<span class="place-distance-inline">${escapeHtml(formatDistanceFromUser(place))}</span>` : shortPrice ? `<span class="place-price-inline">${escapeHtml(shortPrice)}</span>` : ''}
         </div>
         ${place.localName ? `<div class="place-local">${escapeHtml(place.localName)}</div>` : ''}
         <div class="place-sub">
@@ -1495,8 +1578,17 @@ function updateNearbyBanner() {
       ? 'Aperçu autour de votre hôtel (hors Chine/Corée)'
       : 'GPS actif : trié du plus proche au plus loin';
   }
+  if (elNearbyTaxiLabel) {
+    elNearbyTaxiLabel.textContent = state.activeCity === 'seoul' ? 'Taxi' : 'Didi';
+  }
   elNearbyChips.forEach((btn) =>
     btn.classList.toggle('active', btn.dataset.cat === state.activeCategory)
+  );
+  elNearbyModeBtns.forEach((btn) =>
+    btn.classList.toggle('active', btn.dataset.travel === state.nearbyTravelMode)
+  );
+  elRadiusBtns.forEach((btn) =>
+    btn.classList.toggle('active', Number(btn.dataset.km) === state.maxDistanceKm)
   );
 }
 
@@ -1504,6 +1596,7 @@ function applyNearbyLocation(coords, isSimulated, fly = true) {
   state.nearbyMode = true;
   state.userLocation = coords;
   state.userLocationSimulated = isSimulated;
+  state.nearbyMetroCache.clear();
   updateUserLocationMarker();
   updateNearbyBanner();
   syncVisibleMarkers();
@@ -1525,6 +1618,7 @@ function applyNearbyLocation(coords, isSimulated, fly = true) {
 
 function stopNearbyMode() {
   state.nearbyMode = false;
+  state.maxDistanceKm = 0;
   if (state.geoWatchId !== null && navigator.geolocation) {
     navigator.geolocation.clearWatch(state.geoWatchId);
     state.geoWatchId = null;
@@ -1577,7 +1671,9 @@ function activateNearbyMode() {
           (p) => {
             if (!state.nearbyMode || state.userLocationSimulated) return;
             state.userLocation = [p.coords.longitude, p.coords.latitude];
+            state.nearbyMetroCache.clear();
             updateUserLocationMarker();
+            syncVisibleMarkers();
             renderList();
           },
           () => {},
@@ -1603,6 +1699,32 @@ elNearbyChips.forEach((btn) => {
     updateNearbyBanner();
     syncVisibleMarkers();
     renderList();
+  });
+});
+
+elNearbyModeBtns.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    state.nearbyTravelMode = btn.dataset.travel;
+    updateNearbyBanner();
+    renderList();
+  });
+});
+
+elRadiusBtns.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    state.maxDistanceKm = Number(btn.dataset.km) || 0;
+    updateNearbyBanner();
+    syncVisibleMarkers();
+    renderList();
+    if (state.maxDistanceKm > 0 && state.userLocation) {
+      const zoomByKm = { 0.5: 15.8, 1: 14.9, 3: 13.5, 5: 12.7, 10: 11.7 };
+      map.flyTo({
+        center: state.userLocation,
+        zoom: zoomByKm[state.maxDistanceKm] || 13.5,
+        pitch: state.is3D ? 52 : 0,
+        speed: 1.4
+      });
+    }
   });
 });
 
