@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Voyage 3D — Shanghai &amp; Séoul</title>
+  <meta name="description" content="Carte interactive 3D de Shanghai et Séoul pour préparer notre voyage de décembre (Paris → Shanghai → Séoul → Paris)." />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Shanghai &amp; Séoul" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://api.mapbox.com/mapbox-gl-js/v3.9.4/mapbox-gl.css" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css?v=20261218c" />
+</head>
+<body>
+  <div id="app">
+    <!-- Map Container -->
+    <div id="map" aria-label="Carte interactive 3D de Shanghai"></div>
+
+    <!-- Mobile Toggle Button -->
+    <button id="mobile-toggle" class="glass-btn mobile-toggle" aria-label="Ouvrir la liste des lieux">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
+      </svg>
+      <span>Lieux (<span id="mobile-count">0</span>)</span>
+    </button>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-badge">DEC</div>
+          <div>
+            <h1 id="city-title">Shanghai 3D</h1>
+            <p class="subtitle">Paris → Shanghai → Séoul → Paris</p>
+          </div>
+        </div>
+        <button id="close-sidebar" class="icon-btn mobile-only" aria-label="Fermer le panneau">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- City Switcher -->
+      <div class="city-switcher" role="tablist" aria-label="Choisir la ville">
+        <button class="city-tab active" data-city="shanghai">🇨🇳 Shanghai <span id="count-shanghai" class="city-tab-count">0</span></button>
+        <button class="city-tab" data-city="seoul">🇰🇷 Séoul <span id="count-seoul" class="city-tab-count">0</span></button>
+      </div>
+
+      <!-- Day-by-Day Program Filter -->
+      <div id="day-filters" class="day-filters" role="group" aria-label="Filtrer par jour du programme"></div>
+      <div id="day-banner" class="day-banner hidden"></div>
+
+      <!-- Nearby GPS Active Banner -->
+      <div id="nearby-banner" class="nearby-banner hidden">
+        <div class="nearby-banner-top">
+          <span id="nearby-status">📍 Trié par distance autour de toi</span>
+          <button id="nearby-close" class="nearby-close-btn" title="Quitter le mode Autour de moi">✕</button>
+        </div>
+        <div class="nearby-quick-chips">
+          <button class="nearby-chip active" data-cat="all">✨ Tout</button>
+          <button class="nearby-chip" data-cat="cafe">☕ Cafés</button>
+          <button class="nearby-chip" data-cat="halal">🍽️ Halal</button>
+          <button class="nearby-chip" data-cat="food">🥢 Restos</button>
+          <button class="nearby-chip" data-cat="shopping">🛍️ Shop</button>
+        </div>
+      </div>
+
+      <!-- Search -->
+      <div class="search-box">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="search-input" type="search" placeholder="Rechercher un lieu, quartier, tag..." autocomplete="off" />
+      </div>
+
+      <!-- Category Filters -->
+      <div id="category-filters" class="category-filters" role="group" aria-label="Filtrer par catégorie"></div>
+
+      <!-- List Stats -->
+      <div class="list-meta">
+        <span id="results-count">0 lieux</span>
+        <button id="fit-all-btn" class="text-btn">Tout afficher</button>
+      </div>
+
+      <!-- Places List -->
+      <div id="places-list" class="places-list"></div>
+
+      <!-- Footer -->
+      <div class="sidebar-footer">
+        <span class="hint">Glisser pour bouger · Clic droit / 2 doigts pour incliner en 3D</span>
+      </div>
+    </aside>
+
+    <!-- Map Floating Controls (Top Right) -->
+    <div class="map-controls">
+      <button id="locate-me" class="glass-btn locate-btn" title="Me géolocaliser et afficher les lieux autour de moi">
+        <span>📍</span>
+        <span class="btn-label hide-sm">Autour de moi</span>
+      </button>
+      <button id="diet-card-btn" class="glass-btn" title="Carte Resto : Sans porc ni saindoux (Chinois / Coréen)">
+        <span>🃏</span>
+        <span class="btn-label hide-sm">Sans porc</span>
+      </button>
+      <button id="toggle-metro" class="glass-btn active" title="Afficher / masquer le réseau Métro">
+        <span>🚇</span>
+        <span class="btn-label hide-sm">Métro</span>
+      </button>
+      <button id="toggle-3d" class="glass-btn active" title="Inclinaison 3D / Vue du dessus">
+        <span class="btn-label">3D</span>
+      </button>
+      <button id="reset-view" class="glass-btn" title="Recentrer sur la skyline 3D de Shanghai">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
+        </svg>
+      </button>
+      <button id="measure-toggle" class="glass-btn" title="Calculer un itinéraire (Métro, Voiture/Didi, À pied)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+        </svg>
+        <span class="btn-label hide-sm">Itinéraire</span>
+      </button>
+    </div>
+
+    <!-- Route Planner Panel (Google Maps style) -->
+    <div id="measure-panel" class="measure-panel hidden">
+      <div class="measure-header">
+        <div class="measure-title">
+          <span class="pulse-dot"></span>
+          <strong>Itinéraire Shanghai</strong>
+        </div>
+        <div class="measure-header-actions">
+          <button id="measure-from-hotel" class="mini-pill-btn" title="Mettre mon hôtel comme départ">🏨 Mon hôtel</button>
+          <button id="measure-swap" class="icon-btn" title="Inverser départ et arrivée" aria-label="Inverser">⇅</button>
+          <button id="measure-close" class="icon-btn" aria-label="Fermer l'itinéraire">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="route-modes" role="tablist" aria-label="Mode de transport">
+        <button class="route-mode-btn active" data-mode="metro">🚇 Métro</button>
+        <button class="route-mode-btn" data-mode="driving">🚕 Voiture</button>
+        <button class="route-mode-btn" data-mode="walking">🚶 À pied</button>
+      </div>
+      <div id="measure-content" class="measure-content">
+        Clique sur un premier lieu sur la carte ou dans la liste.
+      </div>
+    </div>
+
+    <!-- Place Detail Card -->
+    <div id="detail-card" class="detail-card hidden" aria-live="polite">
+      <button id="detail-close" class="icon-btn detail-close" aria-label="Fermer la fiche">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div id="detail-body"></div>
+    </div>
+
+    <!-- Waiter Diet Flashcard Modal (No Pork / No Lard) -->
+    <div id="diet-modal" class="diet-modal hidden" role="dialog" aria-modal="true" aria-label="Carte restaurant sans porc">
+      <div class="diet-modal-card">
+        <div class="diet-modal-header">
+          <div class="diet-lang-tabs">
+            <button class="diet-lang-btn active" data-lang="zh">🇨🇳 Chinois</button>
+            <button class="diet-lang-btn" data-lang="ko">🇰🇷 Coréen</button>
+          </div>
+          <button id="diet-modal-close" class="icon-btn" aria-label="Fermer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div id="diet-modal-body" class="diet-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- One-time Mapbox Token Setup Modal (zero secret committed to Git) -->
+    <div id="token-modal" class="diet-modal hidden" role="dialog" aria-modal="true" aria-label="Configuration clé Mapbox">
+      <div class="diet-modal-card token-modal-card">
+        <h2 style="font-size:18px;margin-bottom:6px;color:#0f172a;">🗺️ Activer la carte 3D Mapbox</h2>
+        <p style="font-size:13px;color:#475569;line-height:1.45;margin-bottom:14px;">
+          Pour garder le dépôt GitHub 100 % propre (sans clé dans le code), colle ton token public Mapbox (<code>pk....</code>) une seule fois : il sera mémorisé dans ton appareil.
+        </p>
+        <form id="token-form" style="display:flex;flex-direction:column;gap:10px;">
+          <input id="token-input" type="text" placeholder="Colle ton token public Mapbox ici..." autocomplete="off" spellcheck="false" required class="token-input" />
+          <button type="submit" class="token-submit-btn">✨ Enregistrer et ouvrir la carte 3D</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast / Error Banner -->
+    <div id="toast" class="toast hidden" role="status"></div>
+  </div>
+
+  <script src="https://api.mapbox.com/mapbox-gl-js/v3.9.4/mapbox-gl.js"></script>
+  <script src="./app.js?v=20261218c"></script>
+</body>
+</html>
