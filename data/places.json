@@ -7013,6 +7013,33 @@
       ],
       "day": null,
       "tiktokUrl": ""
+    },
+    {
+      "id": "seoul-plaza-ice-rink",
+      "city": "seoul",
+      "name": "Patinoire de Seoul Plaza (City Hall)",
+      "localName": "서울광장 스케이트장 · 서울특별시 중구 을지로 12",
+      "type": "Patinoire d'hiver (1 000 ₩)",
+      "category": "christmas",
+      "neighborhood": "City Hall / Myeongdong (Métro City Hall L1/2, Sortie 5 ou 6)",
+      "address": "12 Eulji-ro, Jung-gu, Seoul (Seoul Plaza, devant City Hall)",
+      "coords": [
+        126.9779,
+        37.5657
+      ],
+      "price": "1 000 ₩ / heure (~0,65 €, patins et casque inclus)",
+      "practical": "Mi-décembre à février. Dim-Jeu 10h-21h30, Ven-Sam et 31 déc jusqu'à 00h30. Gants obligatoires (prenez les vôtres ou ~1 000 ₩ sur place). À 5 min à pied de Myeongdong et Cheonggyecheon.",
+      "description": "La célèbre patinoire en plein air au pied de l'hôtel de ville de Séoul, juste à côté du grand sapin de Noël, de Myeongdong et du festival des lanternes de Cheonggyecheon. 1 000 ₩ tout compris pour 1h de patin.",
+      "tags": [
+        "patinoire",
+        "hiver",
+        "noël",
+        "city hall",
+        "1000 won",
+        "pas cher"
+      ],
+      "day": null,
+      "tiktokUrl": ""
     }
   ]
 }
