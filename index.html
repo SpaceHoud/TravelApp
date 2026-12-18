@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link href="https://api.mapbox.com/mapbox-gl-js/v3.9.4/mapbox-gl.css" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=20261218c" />
+  <link rel="stylesheet" href="./style.css?v=20261218d" />
 </head>
 <body>
   <div id="app">
@@ -99,7 +99,8 @@
 
       <!-- Footer -->
       <div class="sidebar-footer">
-        <span class="hint">Glisser pour bouger · Clic droit / 2 doigts pour incliner en 3D</span>
+        <span class="hint">Glisser pour bouger · 2 doigts pour incliner en 3D</span>
+        <button id="reset-token-btn" class="text-btn" style="margin-left:8px;white-space:nowrap;" title="Modifier le token Mapbox">🔑 Token</button>
       </div>
     </aside>
 
@@ -196,7 +197,7 @@
     <div id="token-modal" class="diet-modal hidden" role="dialog" aria-modal="true" aria-label="Configuration clé Mapbox">
       <div class="diet-modal-card token-modal-card">
         <h2 style="font-size:18px;margin-bottom:6px;color:#0f172a;">🗺️ Activer la carte 3D Mapbox</h2>
-        <p style="font-size:13px;color:#475569;line-height:1.45;margin-bottom:14px;">
+        <p id="token-modal-msg" style="font-size:13px;color:#475569;line-height:1.45;margin-bottom:14px;">
           Pour garder le dépôt GitHub 100 % propre (sans clé dans le code), colle ton token public Mapbox (<code>pk....</code>) une seule fois : il sera mémorisé dans ton appareil.
         </p>
         <form id="token-form" style="display:flex;flex-direction:column;gap:10px;">
@@ -211,6 +212,6 @@
   </div>
 
   <script src="https://api.mapbox.com/mapbox-gl-js/v3.9.4/mapbox-gl.js"></script>
-  <script src="./app.js?v=20261218c"></script>
+  <script src="./app.js?v=20261218d"></script>
 </body>
 </html>

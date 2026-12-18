@@ -1,9 +1,9 @@
-const CACHE_NAME = 'voyage-3d-v20261218c';
+const CACHE_NAME = 'voyage-3d-v20261218d';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './style.css?v=20261218c',
-  './app.js?v=20261218c',
+  './style.css?v=20261218d',
+  './app.js?v=20261218d',
   './manifest.json',
   './icons/icon-180.png',
   './icons/icon-192.png',

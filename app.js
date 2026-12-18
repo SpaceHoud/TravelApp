@@ -5,21 +5,49 @@
 
 const TOKEN_STORAGE_KEY = 'voyage3d_mapbox_token';
 
+function sanitizeToken(raw) {
+  return String(raw || '').replace(/[\s"'<>]/g, '').trim();
+}
+
 function resolveMapboxToken() {
   try {
     const hash = window.location.hash || '';
     const match = hash.match(/token=([^&]+)/);
     if (match && match[1]) {
-      const fromHash = decodeURIComponent(match[1]).trim();
+      const fromHash = sanitizeToken(decodeURIComponent(match[1]));
       if (fromHash) {
         localStorage.setItem(TOKEN_STORAGE_KEY, fromHash);
         history.replaceState(null, '', window.location.pathname + window.location.search);
         return fromHash;
       }
     }
-    return (localStorage.getItem(TOKEN_STORAGE_KEY) || '').trim();
+    return sanitizeToken(localStorage.getItem(TOKEN_STORAGE_KEY));
   } catch {
     return '';
+  }
+}
+
+function openTokenModal(errorMessage) {
+  const modal = document.getElementById('token-modal');
+  const msg = document.getElementById('token-modal-msg');
+  const form = document.getElementById('token-form');
+  const input = document.getElementById('token-input');
+  if (msg && errorMessage) {
+    msg.innerHTML = `<strong style="color:#dc2626;">${errorMessage}</strong><br/>Recolle ton token public Mapbox (<code>pk....</code>) ci-dessous :`;
+  }
+  if (input && MAPBOX_TOKEN) {
+    input.value = MAPBOX_TOKEN;
+  }
+  if (modal) modal.classList.remove('hidden');
+  if (form && input && !form.dataset.bound) {
+    form.dataset.bound = '1';
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = sanitizeToken(input.value);
+      if (!val) return;
+      localStorage.setItem(TOKEN_STORAGE_KEY, val);
+      window.location.reload();
+    });
   }
 }
 
@@ -167,21 +195,11 @@ const elRouteModeBtns = Array.from(document.querySelectorAll('.route-mode-btn'))
 
 // Show one-time token setup modal if no Mapbox token saved yet
 if (!MAPBOX_TOKEN) {
-  const modal = document.getElementById('token-modal');
-  const form = document.getElementById('token-form');
-  const input = document.getElementById('token-input');
-  if (modal) modal.classList.remove('hidden');
-  if (form && input) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const val = input.value.trim();
-      if (!val) return;
-      localStorage.setItem(TOKEN_STORAGE_KEY, val);
-      window.location.reload();
-    });
-  }
+  openTokenModal('');
   throw new Error('Waiting for one-time Mapbox token setup in localStorage');
 }
+
+const isMobileViewport = window.innerWidth <= 820;
 
 // Initialize Mapbox GL JS v3 (Mapbox Standard 3D with real 3D landmarks & shadows)
 const map = new mapboxgl.Map({
@@ -192,7 +210,7 @@ const map = new mapboxgl.Map({
   pitch: CITY_CONFIG.shanghai.view.pitch,
   bearing: CITY_CONFIG.shanghai.view.bearing,
   maxPitch: 80,
-  antialias: true,
+  antialias: !isMobileViewport,
   config: {
     basemap: {
       lightPreset: 'day',
@@ -204,6 +222,37 @@ const map = new mapboxgl.Map({
     }
   }
 });
+
+let styleFallbackTriggered = false;
+map.on('error', (e) => {
+  const err = e && e.error ? e.error : e;
+  const status = err && (err.status || err.statusCode);
+  const msg = (err && err.message) || '';
+  console.error('Mapbox error:', status, msg, e);
+
+  if (status === 401 || status === 403 || /unauthorized|forbidden|access token/i.test(msg)) {
+    openTokenModal(`Token Mapbox refusé (erreur ${status || 'auth'}). Vérifie qu'il n'y a pas d'erreur de copier-coller ou de restriction d'URL sur Mapbox.`);
+    return;
+  }
+
+  if (!styleFallbackTriggered && !map.isStyleLoaded()) {
+    styleFallbackTriggered = true;
+    showToast('Mode 3D léger activé pour ce téléphone...', 3500);
+    map.setStyle('mapbox://styles/mapbox/streets-v12');
+  }
+});
+
+map.on('load', () => {
+  map.resize();
+  setTimeout(() => map.resize(), 400);
+});
+
+const elResetToken = document.getElementById('reset-token-btn');
+if (elResetToken) {
+  elResetToken.addEventListener('click', () => {
+    openTokenModal('Modifier ou vérifier le token Mapbox enregistré sur cet appareil :');
+  });
+}
 
 map.addControl(new mapboxgl.NavigationControl({ visualizePitch: true }), 'bottom-right');
 map.addControl(new mapboxgl.ScaleControl({ maxWidth: 120, unit: 'metric' }), 'bottom-left');
