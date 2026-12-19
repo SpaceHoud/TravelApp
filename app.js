@@ -3,17 +3,150 @@
    MapLibre GL JS 4 + OpenFreeMap Liberty 3D + Metro Network + OSRM Routing
    ========================================================================== */
 
+// ==========================================================================
+// Live Daily Exchange Rates (EUR -> CNY & KRW, cached 12h in localStorage)
+// ==========================================================================
+
+const FX_STORAGE_KEY = 'travelapp_fx_eur_v1';
+const fxRates = {
+  CNY: 7.17,
+  KRW: 1439,
+  updatedAt: 0,
+  live: false
+};
+
+function loadCachedFxRates() {
+  try {
+    const raw = localStorage.getItem(FX_STORAGE_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (parsed && parsed.CNY > 1 && parsed.KRW > 100) {
+      fxRates.CNY = Number(parsed.CNY);
+      fxRates.KRW = Number(parsed.KRW);
+      fxRates.updatedAt = Number(parsed.updatedAt || 0);
+      fxRates.live = true;
+    }
+  } catch {}
+}
+
+function updateFxFooterLabel() {
+  const el = document.getElementById('fx-rate-footer');
+  if (!el) return;
+  const cny = fxRates.CNY.toFixed(2).replace('.', ',');
+  const krw = Math.round(fxRates.KRW).toLocaleString('fr-FR');
+  el.textContent = `1 € = ${cny} ¥ · ${krw} ₩${fxRates.live ? ' (taux du jour)' : ''}`;
+}
+
+async function refreshLiveFxRates() {
+  loadCachedFxRates();
+  updateFxFooterLabel();
+  const twelveHours = 12 * 3600 * 1000;
+  if (fxRates.updatedAt && Date.now() - fxRates.updatedAt < twelveHours) {
+    return;
+  }
+  try {
+    const res = await fetch('https://open.er-api.com/v6/latest/EUR');
+    if (!res.ok) return;
+    const data = await res.json();
+    if (data && data.rates && data.rates.CNY && data.rates.KRW) {
+      fxRates.CNY = Number(data.rates.CNY);
+      fxRates.KRW = Number(data.rates.KRW);
+      fxRates.updatedAt = Date.now();
+      fxRates.live = true;
+      try {
+        localStorage.setItem(FX_STORAGE_KEY, JSON.stringify(fxRates));
+      } catch {}
+      updateFxFooterLabel();
+      if (state.places && state.places.length) {
+        renderList();
+        if (state.selectedPlaceId) {
+          const sel = state.places.find((p) => p.id === state.selectedPlaceId);
+          if (sel && !elDetailCard.classList.contains('hidden')) showDetailCard(sel);
+        }
+      }
+    }
+  } catch {}
+}
+
+function formatEurVal(eur) {
+  if (!Number.isFinite(eur) || eur <= 0) return '0 €';
+  if (eur < 1) return `${(Math.round(eur * 20) / 20).toFixed(2).replace('.', ',')} €`;
+  if (eur < 10) return `${(Math.round(eur * 10) / 10).toFixed(1).replace('.', ',')} €`;
+  return `${Math.round(eur)} €`;
+}
+
+function formatEurRange(minLocal, maxLocal, currency) {
+  const rate = currency === 'KRW' ? fxRates.KRW : fxRates.CNY;
+  const eMin = minLocal / rate;
+  if (maxLocal !== null && maxLocal !== undefined && maxLocal !== minLocal) {
+    const eMax = maxLocal / rate;
+    return `~${formatEurVal(eMin).replace(' €', '')}-${formatEurVal(eMax)}`;
+  }
+  return `~${formatEurVal(eMin)}`;
+}
+
+function enrichPriceWithLiveEur(rawPrice) {
+  if (!rawPrice) return '';
+  // Remove previously hardcoded static (~X €) or (~X-Y €) parentheses while keeping other notes like (patins inclus)
+  let clean = String(rawPrice)
+    .replace(/\s*\(\s*~?\d[\d\s,.]*(?:\s*(?:-|à)\s*\d[\d\s,.]*)?\s*€[^)]*\)/gi, (match) => {
+      // Preserve non-price text after a comma inside the same parenthesis (e.g. "(~0,65 €, patins inclus)" -> " (patins inclus)")
+      const commaIdx = match.indexOf(',');
+      if (commaIdx !== -1) {
+        const rest = match.slice(commaIdx + 1).replace(/\)\s*$/, '').trim();
+        if (rest && !/^\d/.test(rest)) return ` (${rest})`;
+      }
+      return '';
+    })
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+
+  // Replace every Yuan or Won amount/range with the amount + live EUR equivalent
+  clean = clean.replace(
+    /(~?\s*)(\d[\d\s]*)(?:\s*(?:-|à)\s*(\d[\d\s]*))?\s*(¥|₩)(\/pers|\/heure|\/séance|\/session)?/g,
+    (full, tilde, n1, n2, sym, unit) => {
+      const v1 = Number(n1.replace(/\s+/g, ''));
+      const v2 = n2 ? Number(n2.replace(/\s+/g, '')) : null;
+      if (!v1) return full;
+      const cur = sym === '₩' ? 'KRW' : 'CNY';
+      const eurTxt = formatEurRange(v1, v2, cur);
+      return `${tilde}${n1.trim()}${n2 ? `-${n2.trim()}` : ''} ${sym}${unit || ''} (${eurTxt})`;
+    }
+  );
+  return clean;
+}
+
+function getShortEurPrice(rawPrice) {
+  if (!rawPrice) return '';
+  if (/gratuit/i.test(rawPrice)) return 'Gratuit';
+  if (/réservé/i.test(rawPrice)) return 'Réservé';
+  const m = String(rawPrice).match(/(\d[\d\s]*)(?:\s*(?:-|à)\s*(\d[\d\s]*))?\s*(¥|₩)/);
+  if (m) {
+    const v1 = Number(m[1].replace(/\s+/g, ''));
+    const v2 = m[2] ? Number(m[2].replace(/\s+/g, '')) : null;
+    if (v1 > 0) {
+      return formatEurRange(v1, v2, m[3] === '₩' ? 'KRW' : 'CNY');
+    }
+  }
+  const mEur = String(rawPrice).match(/(~?\d+(?:[,.]\d+)?(?:\s*-\s*\d+(?:[,.]\d+)?)?\s*€)/);
+  if (mEur) return mEur[1];
+  return rawPrice.split('(')[0].split('·')[0].trim();
+}
+
 const CITY_CONFIG = {
   shanghai: {
     id: 'shanghai',
     title: 'TravelApp',
     country: 'Shanghai',
     view: { center: [121.494, 31.228], zoom: 13.4, pitch: 62, bearing: -24 },
-    metroFare: '~3 à 7 ¥',
+    get metroFare() {
+      return `~3-7 ¥ (${formatEurRange(3, 7, 'CNY')})`;
+    },
     taxiLabel: 'Didi',
     taxiEstimate: (km) => {
       const min = Math.max(16, Math.round(14 + Math.max(0, km - 3) * 2.5));
-      return `Didi estimé ~${min} à ${Math.round(min * 1.3)} ¥`;
+      const max = Math.round(min * 1.3);
+      return `Didi ~${min}-${max} ¥ (${formatEurRange(min, max, 'CNY')})`;
     }
   },
   seoul: {
@@ -21,11 +154,14 @@ const CITY_CONFIG = {
     title: 'TravelApp',
     country: 'Seoul',
     view: { center: [127.008, 37.535], zoom: 12.6, pitch: 58, bearing: -14 },
-    metroFare: '~1 400 à 2 000 ₩',
+    get metroFare() {
+      return `~1 400-2 000 ₩ (${formatEurRange(1400, 2000, 'KRW')})`;
+    },
     taxiLabel: 'Uber / Kakao T',
     taxiEstimate: (km) => {
       const min = Math.max(4800, Math.round((4800 + Math.max(0, km - 1.6) * 1050) / 500) * 500);
-      return `Taxi estimé ~${min.toLocaleString('fr-FR')} à ${Math.round(min * 1.25 / 500) * 500} ₩`;
+      const max = Math.round((min * 1.25) / 500) * 500;
+      return `Taxi ~${min.toLocaleString('fr-FR')}-${max.toLocaleString('fr-FR')} ₩ (${formatEurRange(min, max, 'KRW')})`;
     }
   }
 };
@@ -1241,10 +1377,11 @@ function formatDistanceFromUser(place) {
     const mins = Math.max(4, Math.round((roadKm / 26) * 60 + 3));
     const isSeoul = state.activeCity === 'seoul';
     const label = isSeoul ? 'Taxi' : 'Didi';
-    const estPrice = isSeoul
-      ? `~${Math.max(4800, Math.round((4800 + Math.max(0, roadKm - 1.6) * 1050) / 500) * 500).toLocaleString('fr-FR')} ₩`
-      : `~${Math.max(16, Math.round(14 + Math.max(0, roadKm - 3) * 2.5))} ¥`;
-    return `~${mins} min ${label} · ${estPrice}`;
+    const rawVal = isSeoul
+      ? Math.max(4800, Math.round((4800 + Math.max(0, roadKm - 1.6) * 1050) / 500) * 500)
+      : Math.max(16, Math.round(14 + Math.max(0, roadKm - 3) * 2.5));
+    const eurTxt = formatEurRange(rawVal, null, isSeoul ? 'KRW' : 'CNY');
+    return `~${mins} min ${label} · ${eurTxt}`;
   }
 
   const walkMin = Math.max(1, Math.round((km * 1.25 / 4.5) * 60));
@@ -1350,7 +1487,7 @@ function renderList() {
     const btn = document.createElement('button');
     btn.className = `place-item ${place.id === state.selectedPlaceId ? 'selected' : ''}`;
     btn.style.setProperty('--item-color', cat.color);
-    const shortPrice = place.price ? place.price.split('(')[0].split('·')[0].trim() : '';
+    const shortPrice = getShortEurPrice(place.price);
     const openStatus = getPlaceOpenStatus(place);
     btn.innerHTML = `
       <span class="place-icon-box">${getCatIconSvg(place.category)}</span>
@@ -1453,7 +1590,7 @@ function showDetailCard(place) {
       place.hours || place.price || place.practical
         ? `<div class="detail-info-grid">
             ${place.hours ? `<div><strong>Horaires :</strong> ${escapeHtml(place.hours)}${openStatus ? ` <span class="status-pill ${openStatus.open ? 'open' : 'closed'}" style="margin-left:6px;"><span class="status-dot"></span>${openStatus.label}</span>` : ''}</div>` : ''}
-            ${place.price ? `<div><strong>Prix :</strong> ${escapeHtml(place.price)}</div>` : ''}
+            ${place.price ? `<div><strong>Prix :</strong> ${escapeHtml(enrichPriceWithLiveEur(place.price))}</div>` : ''}
             ${place.practical ? `<div><strong>Infos :</strong> ${escapeHtml(place.practical)}</div>` : ''}
           </div>`
         : ''
@@ -2648,7 +2785,7 @@ function buildCityPlacesContext(userQuery) {
 
   const systemPrompt = [
     `Tu es l'assistant intégré à TravelApp pour un voyageur français actuellement à ${cityName}.`,
-    `Heure locale actuelle : ${localTime}.`,
+    `Heure locale actuelle : ${localTime}. Taux de change du jour : 1 € = ${fxRates.CNY.toFixed(2)} ¥ = ${Math.round(fxRates.KRW)} ₩ (donne toujours une estimation en euros quand tu parles de prix).`,
     `Position actuelle : ${ref.label} [${ref.coords[1].toFixed(4)}, ${ref.coords[0].toFixed(4)}]. ${metroNote}`,
     'RÈGLES STRICTES :',
     '1. Propose UNIQUEMENT des lieux issus de la liste TravelApp ci-dessous (ne mentionne aucun lieu hors de cette liste et aucun lieu de l\'autre ville).',
@@ -3266,6 +3403,7 @@ if ('serviceWorker' in navigator) {
 // Boot
 resolveGeminiKeyFromHash();
 syncAiBadge();
+refreshLiveFxRates();
 loadAllData().then(() => {
   const params = new URLSearchParams(window.location.search);
   if (params.get('nearby') === '1') {
