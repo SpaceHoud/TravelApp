@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=20261219m" />
+  <link rel="stylesheet" href="./style.css?v=20261219n" />
 </head>
 <body>
   <div id="app">
@@ -305,6 +305,12 @@
           <input id="ai-key-input" type="password" placeholder="Mettez votre clé IA..." autocomplete="off" spellcheck="false" />
           <button id="ai-key-save" class="ai-save-btn">Enregistrer</button>
         </div>
+        <div class="ai-model-row">
+          <label for="ai-model-select" class="ai-model-label">Modèle</label>
+          <select id="ai-model-select" class="ai-model-select">
+            <option value="auto">Auto (détection automatique)</option>
+          </select>
+        </div>
         <div class="ai-settings-links">
           <button id="ai-share-link-btn" class="text-btn">Copier le lien privé pour un ami</button>
           <button id="ai-key-delete" class="text-btn" style="color:#b91c1c;">Supprimer la clé</button>
@@ -342,6 +348,6 @@
   </div>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="./app.js?v=20261219m"></script>
+  <script src="./app.js?v=20261219n"></script>
 </body>
 </html>

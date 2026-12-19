@@ -2524,13 +2524,191 @@ const elAiForm = document.getElementById('ai-form');
 const elAiInput = document.getElementById('ai-input');
 const elAiMicBtn = document.getElementById('ai-mic-btn');
 const elAiSendBtn = document.getElementById('ai-send-btn');
+const elAiModelSelect = document.getElementById('ai-model-select');
 const elAiSuggestBtns = Array.from(document.querySelectorAll('.ai-suggest-btn'));
+const AI_MODEL_STORAGE = 'travelapp_ai_model';
 
 const aiState = {
   open: false,
   busy: false,
-  history: [] // [{ role: 'user'|'model', text: string }]
+  history: [], // [{ role: 'user'|'model', text: string }]
+  availableModels: [], // [{ id, label }]
+  modelsLoadedForKey: ''
 };
+
+function getSelectedAiModel() {
+  try {
+    return localStorage.getItem(AI_MODEL_STORAGE) || 'auto';
+  } catch {
+    return 'auto';
+  }
+}
+
+function setSelectedAiModel(modelId) {
+  try {
+    localStorage.setItem(AI_MODEL_STORAGE, modelId || 'auto');
+  } catch {}
+  if (elAiModelSelect) {
+    elAiModelSelect.value = modelId || 'auto';
+  }
+}
+
+function renderAiModelDropdown() {
+  if (!elAiModelSelect) return;
+  const saved = getSelectedAiModel();
+  elAiModelSelect.innerHTML = '';
+  const autoOpt = document.createElement('option');
+  autoOpt.value = 'auto';
+  autoOpt.textContent = aiState.availableModels.length
+    ? `Auto (${aiState.availableModels[0].id})`
+    : 'Auto (détection automatique)';
+  elAiModelSelect.appendChild(autoOpt);
+
+  aiState.availableModels.forEach((m) => {
+    const opt = document.createElement('option');
+    opt.value = m.id;
+    opt.textContent = m.label || m.id;
+    elAiModelSelect.appendChild(opt);
+  });
+
+  const hasSaved = saved === 'auto' || aiState.availableModels.some((m) => m.id === saved);
+  if (!hasSaved && saved) {
+    const customOpt = document.createElement('option');
+    customOpt.value = saved;
+    customOpt.textContent = saved;
+    elAiModelSelect.appendChild(customOpt);
+  }
+  elAiModelSelect.value = saved || 'auto';
+}
+
+function scoreGeminiModelId(id) {
+  const s = id.toLowerCase();
+  if (s === 'gemini-3.5-flash-lite') return 1000;
+  if (s === 'gemini-flash-lite-latest') return 950;
+  if (s === 'gemini-3.5-flash') return 900;
+  if (s === 'gemini-flash-latest') return 880;
+  if (s === 'gemini-pro-latest') return 840;
+  const verMatch = s.match(/gemini-(\d+)(?:\.(\d+))?/);
+  const verScore = verMatch ? Number(verMatch[1]) * 100 + Number(verMatch[2] || 0) * 10 : 0;
+  const fastBonus = s.includes('flash-lite') ? 45 : s.includes('flash') ? 35 : s.includes('pro') ? 25 : 0;
+  const previewPenalty = s.includes('preview') || s.includes('exp') ? -12 : 0;
+  return verScore + fastBonus + previewPenalty;
+}
+
+async function fetchAvailableModelsForKey(key, force = false) {
+  const provider = detectAiProvider(key);
+  if (!key || !provider) {
+    aiState.availableModels = [];
+    aiState.modelsLoadedForKey = '';
+    renderAiModelDropdown();
+    return [];
+  }
+  if (!force && aiState.modelsLoadedForKey === key && aiState.availableModels.length) {
+    return aiState.availableModels;
+  }
+
+  let models = [];
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    if (provider.id === 'gemini-vertex' || provider.id === 'gemini-studio') {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`, {
+        signal: controller.signal
+      });
+      if (res.ok) {
+        const data = await res.json();
+        const skipRe = /tts|image|imagen|nano-banana|transcribe|embedding|veo|aqa|customtools|omni|gemma|robotics|computer-use|learnlm/i;
+        models = (data.models || [])
+          .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+          .map((m) => ({
+            id: String(m.name || '').replace(/^models\//, ''),
+            label: m.displayName || String(m.name || '').replace(/^models\//, '')
+          }))
+          .filter((m) => m.id && /^gemini-/i.test(m.id) && !skipRe.test(m.id))
+          .sort((a, b) => scoreGeminiModelId(b.id) - scoreGeminiModelId(a.id));
+      }
+    } else if (provider.id === 'anthropic') {
+      const res = await fetch('https://api.anthropic.com/v1/models', {
+        headers: {
+          'x-api-key': key,
+          'anthropic-version': '2023-06-01',
+          'anthropic-dangerous-direct-browser-access': 'true'
+        },
+        signal: controller.signal
+      });
+      if (res.ok) {
+        const data = await res.json();
+        models = (data.data || [])
+          .map((m) => ({ id: m.id, label: m.display_name ? `${m.display_name} (${m.id})` : m.id }))
+          .filter((m) => m.id);
+      }
+    } else if (provider.id === 'openai') {
+      const res = await fetch('https://api.openai.com/v1/models', {
+        headers: { Authorization: `Bearer ${key}` },
+        signal: controller.signal
+      });
+      if (res.ok) {
+        const data = await res.json();
+        const keepRe = /^(gpt-|o1|o3|o4|chatgpt-)/i;
+        const skipRe = /audio|realtime|transcribe|tts|image|dall-e|whisper|embedding|moderation|search|instruct|codex/i;
+        const scoreOai = (id) => {
+          const s = id.toLowerCase();
+          if (s === 'gpt-4o-mini') return 900;
+          if (s === 'gpt-4.1-mini') return 940;
+          if (s === 'gpt-5-mini') return 980;
+          if (s === 'gpt-5') return 960;
+          if (s === 'gpt-4.1') return 920;
+          if (s === 'gpt-4o') return 880;
+          if (s.startsWith('o4')) return 860;
+          if (s.startsWith('o3')) return 840;
+          return 100;
+        };
+        models = (data.data || [])
+          .map((m) => ({ id: m.id, label: m.id }))
+          .filter((m) => keepRe.test(m.id) && !skipRe.test(m.id))
+          .sort((a, b) => scoreOai(b.id) - scoreOai(a.id))
+          .slice(0, 35);
+      }
+    } else if (provider.id === 'groq') {
+      const res = await fetch('https://api.groq.com/openai/v1/models', {
+        headers: { Authorization: `Bearer ${key}` },
+        signal: controller.signal
+      });
+      if (res.ok) {
+        const data = await res.json();
+        const skipRe = /whisper|tts|guard|playai|distil/i;
+        models = (data.data || [])
+          .map((m) => ({ id: m.id, label: m.id }))
+          .filter((m) => m.id && !skipRe.test(m.id))
+          .sort((a, b) => {
+            const rank = (x) => (x.includes('70b') ? 3 : x.includes('qwen') || x.includes('deepseek') ? 2 : 1);
+            return rank(b.id) - rank(a.id);
+          });
+      }
+    } else if (provider.id === 'openrouter') {
+      const res = await fetch('https://openrouter.ai/api/v1/models', {
+        signal: controller.signal
+      });
+      if (res.ok) {
+        const data = await res.json();
+        const topPrefixes = ['anthropic/claude', 'openai/gpt', 'openai/o3', 'openai/o4', 'google/gemini', 'deepseek/', 'meta-llama/'];
+        models = (data.data || [])
+          .filter((m) => m.id && topPrefixes.some((p) => m.id.startsWith(p)))
+          .map((m) => ({ id: m.id, label: m.name ? `${m.name}` : m.id }))
+          .slice(0, 50);
+      }
+    }
+  } catch {
+    // Fallback list handled during request if /models is unreachable
+  } finally {
+    clearTimeout(timer);
+  }
+
+  aiState.availableModels = models;
+  aiState.modelsLoadedForKey = key;
+  renderAiModelDropdown();
+  return models;
+}
 
 function sanitizeAiKey(raw) {
   const s = String(raw || '').trim();
@@ -2743,7 +2921,14 @@ async function callGeminiWithHarness(userQuery, audioPayload = null) {
 
   const { systemPrompt, anchorPlace } = buildCityPlacesContext(userQuery || '');
   const recentHistory = getCleanRecentHistory();
+  const chosenModel = getSelectedAiModel();
   let lastError = '';
+
+  // Auto-detect live models from provider API when in Auto mode
+  let detectedModels = [];
+  if (chosenModel === 'auto') {
+    detectedModels = await fetchAvailableModelsForKey(key);
+  }
 
   // 1. Google Gemini (AI Studio & Vertex Express: both AIza* and AQ.* keys)
   if (provider.id === 'gemini-vertex' || provider.id === 'gemini-studio') {
@@ -2751,11 +2936,15 @@ async function callGeminiWithHarness(userQuery, audioPayload = null) {
     const hosts = isAQ
       ? ['generativelanguage', 'aiplatform']
       : ['generativelanguage'];
+    const fallbackModels = ['gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-flash-latest', 'gemini-3.5-flash', 'gemini-2.5-flash'];
+    const candidateModels = chosenModel !== 'auto'
+      ? [chosenModel]
+      : Array.from(new Set([...detectedModels.map((m) => m.id).slice(0, 5), ...fallbackModels]));
     const attempts = [];
     for (const host of hosts) {
-      attempts.push({ host, model: 'gemini-3.5-flash-lite' });
-      attempts.push({ host, model: 'gemini-3.5-flash' });
-      attempts.push({ host, model: 'gemini-2.5-flash' });
+      for (const model of candidateModels) {
+        attempts.push({ host, model });
+      }
     }
     const recentTurns = recentHistory.map((m) => ({
       role: m.role,
@@ -2869,7 +3058,11 @@ async function callGeminiWithHarness(userQuery, audioPayload = null) {
       content: m.text
     }));
     msgs.push({ role: 'user', content: effectiveQuery });
-    for (const model of ['claude-haiku-4-5-20251001', 'claude-3-5-haiku-latest']) {
+    const fallbackClaude = ['claude-sonnet-4-6', 'claude-haiku-4-5-20251001', 'claude-opus-4-6', 'claude-3-5-haiku-latest'];
+    const claudeModels = chosenModel !== 'auto'
+      ? [chosenModel]
+      : Array.from(new Set([...detectedModels.map((m) => m.id).slice(0, 4), ...fallbackClaude]));
+    for (const model of claudeModels) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 25000);
       try {
@@ -2883,7 +3076,7 @@ async function callGeminiWithHarness(userQuery, audioPayload = null) {
           },
           body: JSON.stringify({
             model,
-            max_tokens: 1000,
+            max_tokens: 1200,
             system: activeSystemPrompt,
             messages: msgs
           }),
@@ -2891,7 +3084,14 @@ async function callGeminiWithHarness(userQuery, audioPayload = null) {
         });
         clearTimeout(timer);
         if (!res.ok) {
-          lastError = `HTTP ${res.status}`;
+          let errMsg = `HTTP ${res.status}`;
+          try {
+            const errJson = await res.json();
+            if (errJson && errJson.error && errJson.error.message) {
+              errMsg = `HTTP ${res.status} (${errJson.error.message.slice(0, 220)})`;
+            }
+          } catch {}
+          lastError = errMsg;
           continue;
         }
         const data = await res.json();
@@ -2906,11 +3106,15 @@ async function callGeminiWithHarness(userQuery, audioPayload = null) {
   }
 
   // 3. OpenAI / OpenRouter / Groq (OpenAI-compatible Chat Completions)
-  const compatCfg = {
-    openai: { url: 'https://api.openai.com/v1/chat/completions', model: 'gpt-4o-mini' },
-    openrouter: { url: 'https://openrouter.ai/api/v1/chat/completions', model: 'google/gemini-2.5-flash' },
-    groq: { url: 'https://api.groq.com/openai/v1/chat/completions', model: 'llama-3.3-70b-versatile' }
-  }[provider.id] || { url: 'https://api.openai.com/v1/chat/completions', model: 'gpt-4o-mini' };
+  const compatDefaults = {
+    openai: { url: 'https://api.openai.com/v1/chat/completions', fallbacks: ['gpt-4.1-mini', 'gpt-4o-mini', 'gpt-4o'] },
+    openrouter: { url: 'https://openrouter.ai/api/v1/chat/completions', fallbacks: ['google/gemini-2.5-flash', 'anthropic/claude-sonnet-4', 'openai/gpt-4o-mini'] },
+    groq: { url: 'https://api.groq.com/openai/v1/chat/completions', fallbacks: ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'] }
+  }[provider.id] || { url: 'https://api.openai.com/v1/chat/completions', fallbacks: ['gpt-4.1-mini', 'gpt-4o-mini'] };
+
+  const compatModels = chosenModel !== 'auto'
+    ? [chosenModel]
+    : Array.from(new Set([...detectedModels.map((m) => m.id).slice(0, 3), ...compatDefaults.fallbacks]));
 
   const messages = [
     { role: 'system', content: activeSystemPrompt },
@@ -2921,45 +3125,47 @@ async function callGeminiWithHarness(userQuery, audioPayload = null) {
     { role: 'user', content: effectiveQuery }
   ];
 
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 25000);
-  try {
-    const res = await fetch(compatCfg.url, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${key}`
-      },
-      body: JSON.stringify({
-        model: compatCfg.model,
-        temperature: 0.4,
-        max_tokens: 1000,
-        messages
-      }),
-      signal: controller.signal
-    });
-    clearTimeout(timer);
-    if (res.ok) {
-      const data = await res.json();
-      const text =
-        data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content
-          ? data.choices[0].message.content.trim()
-          : '';
-      if (text) return { text, engine: 'IA', anchorPlace: activeAnchor, transcript: effectiveQuery !== userQuery ? effectiveQuery : null };
-      lastError = 'Réponse vide du modèle.';
-    } else {
-      let errMsg = `HTTP ${res.status}`;
-      try {
-        const errJson = await res.json();
-        if (errJson && errJson.error && errJson.error.message) {
-          errMsg = `HTTP ${res.status} (${errJson.error.message.slice(0, 120)})`;
-        }
-      } catch {}
-      lastError = errMsg;
+  for (const model of compatModels) {
+    const isReasoningOai = provider.id === 'openai' && /^(o1|o3|o4|gpt-5)/i.test(model);
+    const payload = isReasoningOai
+      ? { model, max_completion_tokens: 1200, messages }
+      : { model, temperature: 0.4, max_tokens: 1200, messages };
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 25000);
+    try {
+      const res = await fetch(compatDefaults.url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${key}`
+        },
+        body: JSON.stringify(payload),
+        signal: controller.signal
+      });
+      clearTimeout(timer);
+      if (res.ok) {
+        const data = await res.json();
+        const text =
+          data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content
+            ? data.choices[0].message.content.trim()
+            : '';
+        if (text) return { text, engine: 'IA', anchorPlace: activeAnchor, transcript: effectiveQuery !== userQuery ? effectiveQuery : null };
+        lastError = 'Réponse vide du modèle.';
+      } else {
+        let errMsg = `HTTP ${res.status}`;
+        try {
+          const errJson = await res.json();
+          if (errJson && errJson.error && errJson.error.message) {
+            errMsg = `HTTP ${res.status} (${errJson.error.message.slice(0, 220)})`;
+          }
+        } catch {}
+        lastError = errMsg;
+      }
+    } catch (err) {
+      clearTimeout(timer);
+      lastError = err && err.name === 'AbortError' ? 'Délai dépassé (25s).' : 'Erreur réseau API.';
     }
-  } catch (err) {
-    clearTimeout(timer);
-    lastError = err && err.name === 'AbortError' ? 'Délai dépassé (25s).' : 'Erreur réseau API.';
   }
   return { error: `Impossible de joindre l'IA : ${lastError || 'vérifiez votre clé IA et votre connexion.'}` };
 }
@@ -3157,31 +3363,62 @@ if (elAiClear) {
 
 if (elAiSettingsBtn && elAiSettingsBox) {
   elAiSettingsBtn.addEventListener('click', () => {
+    const opening = elAiSettingsBox.classList.contains('hidden');
     elAiSettingsBox.classList.toggle('hidden');
     syncAiBadge();
+    if (opening) {
+      const k = getGeminiKey();
+      if (k) fetchAvailableModelsForKey(k);
+      else renderAiModelDropdown();
+    }
+  });
+}
+
+if (elAiModelSelect) {
+  elAiModelSelect.addEventListener('change', () => {
+    setSelectedAiModel(elAiModelSelect.value);
+    showToast(
+      elAiModelSelect.value === 'auto'
+        ? 'Modèle en détection automatique.'
+        : `Modèle sélectionné : ${elAiModelSelect.value}`,
+      2400
+    );
   });
 }
 
 if (elAiKeySave && elAiKeyInput) {
-  elAiKeySave.addEventListener('click', () => {
+  elAiKeySave.addEventListener('click', async () => {
     const val = sanitizeAiKey(elAiKeyInput.value);
     if (!val) {
       showToast('Collez une clé IA valide.', 2600);
       return;
     }
+    const prev = getGeminiKey();
     localStorage.setItem(GEMINI_KEY_STORAGE, val);
+    if (prev !== val) {
+      setSelectedAiModel('auto');
+    }
     syncAiBadge();
-    if (elAiSettingsBox) elAiSettingsBox.classList.add('hidden');
-    showToast('Clé IA enregistrée sur cet appareil.', 2800);
+    const list = await fetchAvailableModelsForKey(val, true);
+    showToast(
+      list.length
+        ? `Clé IA enregistrée (${list.length} modèles détectés).`
+        : 'Clé IA enregistrée sur cet appareil.',
+      3000
+    );
   });
 }
 
 if (elAiKeyDelete) {
   elAiKeyDelete.addEventListener('click', () => {
     localStorage.removeItem(GEMINI_KEY_STORAGE);
+    setSelectedAiModel('auto');
+    aiState.availableModels = [];
+    aiState.modelsLoadedForKey = '';
+    renderAiModelDropdown();
     if (elAiKeyInput) elAiKeyInput.value = '';
     syncAiBadge();
-    showToast('Clé supprimée. Retour en mode local.', 2600);
+    showToast('Clé IA supprimée.', 2600);
   });
 }
 
