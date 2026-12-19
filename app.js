@@ -2576,7 +2576,7 @@ function syncAiBadge() {
   const key = getGeminiKey();
   const provider = detectAiProvider(key);
   if (elAiEngineBadge) {
-    elAiEngineBadge.textContent = provider ? provider.label : 'Local';
+    elAiEngineBadge.textContent = provider ? provider.label : 'Clé requise';
     elAiEngineBadge.classList.toggle('gemini', Boolean(provider));
   }
   if (elAiKeyInput && document.activeElement !== elAiKeyInput) {
@@ -2620,100 +2620,139 @@ function getEffectiveUserCoords() {
   };
 }
 
-function buildCityPlacesContext(userQuery) {
-  const cityPlaces = getCityPlaces();
-  const ref = getEffectiveUserCoords();
-  const tokens = String(userQuery || '')
+function findMentionedAnchorPlace(userQuery, cityPlaces) {
+  const q = String(userQuery || '')
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
-    .split(/[^a-z0-9]+/)
-    .filter((t) => t.length >= 3);
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!q || q.length < 4) return null;
 
-  const scored = cityPlaces.map((p) => {
-    const km = haversineKm(ref.coords, p.coords);
-    const hay = [p.name, p.localName, p.type, p.neighborhood, p.category, ...(p.tags || []), ...(p.shopStyles || [])]
-      .filter(Boolean)
-      .join(' ')
+  const stopWords = new Set([
+    'museum', 'musee', 'hotel', 'restaurant', 'halal', 'cafe', 'coffee', 'shop', 'shopping',
+    'mall', 'market', 'marche', 'park', 'parc', 'temple', 'mosque', 'mosquee', 'station',
+    'metro', 'street', 'road', 'center', 'centre', 'shanghai', 'seoul', 'china', 'chine',
+    'korea', 'coree', 'plaza', 'tower', 'tour', 'garden', 'jardin', 'house', 'store', 'branch'
+  ]);
+
+  let best = null;
+  let bestScore = 0;
+  for (const p of cityPlaces) {
+    const cleanName = String(p.name || '')
       .toLowerCase()
       .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '');
-    let hits = 0;
-    for (const tok of tokens) {
-      if (hay.includes(tok)) hits++;
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    const core = cleanName.split('(')[0].trim();
+    if (core.length >= 5 && q.includes(core)) {
+      const score = 100 + core.length;
+      if (score > bestScore) {
+        bestScore = score;
+        best = p;
+      }
+      continue;
     }
-    return { p, km, hits };
-  });
+    const words = core.split(' ').filter((w) => w.length >= 3);
+    const distinctive = words.filter((w) => !stopWords.has(w) && w.length >= 4);
+    const matchedAll = words.filter((w) => q.includes(w));
+    const matchedDistinct = distinctive.filter((w) => q.includes(w));
+    if (matchedAll.length >= 2 && matchedDistinct.length >= 1) {
+      const score = matchedAll.length * 20 + matchedDistinct.length * 15;
+      if (score > bestScore) {
+        bestScore = score;
+        best = p;
+      }
+    }
+  }
+  return best;
+}
 
-  const pickedMap = new Map();
-  // 1. Direct query matches first (so named spots anywhere in the active city are always included)
-  scored
-    .filter((x) => x.hits > 0)
-    .sort((a, b) => b.hits - a.hits || a.km - b.km)
-    .slice(0, 18)
-    .forEach((x) => pickedMap.set(x.p.id, x));
+function buildCityPlacesContext(userQuery) {
+  const cityPlaces = getCityPlaces();
+  const ref = getEffectiveUserCoords();
+  const anchorPlace = findMentionedAnchorPlace(userQuery, cityPlaces);
+  const originCoords = anchorPlace ? anchorPlace.coords : ref.coords;
 
-  // 2. Active city's must-do activities
-  scored
-    .filter((x) => x.p.mustDo)
-    .sort((a, b) => a.km - b.km)
-    .forEach((x) => {
-      if (!pickedMap.has(x.p.id)) pickedMap.set(x.p.id, x);
-    });
+  // Send ALL places of the active city (strictly active city only, never the other city)
+  const list = cityPlaces
+    .map((p) => ({ p, km: haversineKm(originCoords, p.coords) }))
+    .sort((a, b) => a.km - b.km);
 
-  // 3. Closest spots around the user right now
-  scored
-    .sort((a, b) => a.km - b.km)
-    .slice(0, 32)
-    .forEach((x) => {
-      if (!pickedMap.has(x.p.id) && pickedMap.size < 52) pickedMap.set(x.p.id, x);
-    });
-
-  const list = Array.from(pickedMap.values()).sort((a, b) => a.km - b.km);
   const lines = list.map(({ p, km }) => {
     const st = getPlaceOpenStatus(p);
     const openTxt = st ? st.label : 'Horaires variables';
     const distTxt = km < 1 ? `${Math.round(km * 1000)}m` : `${km.toFixed(1)}km`;
-    const walkMin = Math.max(1, Math.round((km * 1.25 / 4.5) * 60));
-    const styles = Array.isArray(p.shopStyles) && p.shopStyles.length ? ` | style:${p.shopStyles.join(',')}` : '';
+    const styles = Array.isArray(p.shopStyles) && p.shopStyles.length ? ` | ${p.shopStyles.join(',')}` : '';
     const must = p.mustDo ? ' | A_FAIRE' : '';
-    return `- [[${p.id}]] ${p.name} | cat:${p.category} | ${p.type} | quartier:${p.neighborhood || ''} | dist:${distTxt} (~${walkMin}min pied) | ${openTxt} (${p.hours || ''}) | prix:${enrichPriceWithLiveEur(p.price || '')}${styles}${must}`;
+    const priceShort = getShortEurPrice(p.price || '');
+    return `- [[${p.id}]] ${p.name} | ${p.category} (${p.type}) | ${p.neighborhood || ''} | ${distTxt} | ${openTxt} (${p.hours || ''})${priceShort ? ` | ${priceShort}` : ''}${styles}${must}`;
   });
 
   const cityName = state.activeCity === 'seoul' ? 'Séoul (Corée du Sud)' : 'Shanghai (Chine)';
   const localTime = getCityLocalTimeStr(state.activeCity);
-  const nearestSt = findNearestStations(ref.coords, 1)[0];
+  const nearestSt = findNearestStations(originCoords, 1)[0];
   const metroNote = nearestSt ? `Station métro la plus proche : ${nearestSt.name} (${nearestSt.lines.join('/')}, ~${nearestSt.walkMin} min à pied).` : '';
+  const originDesc = anchorPlace
+    ? `Point de référence détecté dans la question : ${anchorPlace.name} (${anchorPlace.neighborhood || ''}) [${anchorPlace.coords[1].toFixed(4)}, ${anchorPlace.coords[0].toFixed(4)}]. Toutes les distances ci-dessous sont calculées depuis CET endroit.`
+    : `Position actuelle : ${ref.label} [${ref.coords[1].toFixed(4)}, ${ref.coords[0].toFixed(4)}]. Toutes les distances ci-dessous sont calculées depuis cette position.`;
 
   const systemPrompt = [
-    `Tu es l'assistant intégré à TravelApp pour un voyageur français actuellement à ${cityName}.`,
+    `Tu es l'assistant IA intégré à TravelApp pour un voyageur français actuellement à ${cityName}.`,
     `Heure locale actuelle : ${localTime}. Taux de change du jour : 1 € = ${fxRates.CNY.toFixed(2)} ¥ = ${Math.round(fxRates.KRW)} ₩ (quand tu parles de prix, donne toujours le montant en monnaie locale ¥ ou ₩ suivi de sa correspondance en euros).`,
-    `Position actuelle : ${ref.label} [${ref.coords[1].toFixed(4)}, ${ref.coords[0].toFixed(4)}]. ${metroNote}`,
+    `${originDesc} ${metroNote}`,
     'RÈGLES STRICTES :',
     '1. Propose UNIQUEMENT des lieux issus de la liste TravelApp ci-dessous (ne mentionne aucun lieu hors de cette liste et aucun lieu de l\'autre ville).',
-    '2. Cite chaque lieu recommandé avec son identifiant exact entre doubles crochets sous la forme [[id]] (ex: [[no3-warehouse]]). L\'appli remplacera [[id]] par son nom et affichera une carte cliquable.',
-    '3. Privilégie les lieux actuellement OUVERTS sauf si l\'utilisateur demande un plan pour plus tard. S\'il demande plusieurs lieux, propose le meilleur ordre géographique.',
-    '4. Réponds en français naturel, clair et concis (4 à 7 lignes max). N\'utilise JAMAIS de tirets longs.',
+    '2. Cite chaque lieu recommandé avec son identifiant exact entre doubles crochets sous la forme [[id]] (ex: [[amir-muslim]]). L\'appli remplacera [[id]] par son nom et affichera une carte cliquable.',
+    '3. Respecte strictement la demande (ex: si l\'utilisateur demande un resto halal, propose UNIQUEMENT des restaurants halal, jamais un musée ou autre chose !).',
+    '4. Si l\'utilisateur indique un lieu précis ("je suis au Museum of Art Pudong"), base tes recommandations sur les lieux les plus proches de CET endroit (les distances sont déjà triées du plus proche au plus loin). S\'il n\'y a rien à moins de 500 m, dis-le honnêtement et propose les plus proches (en précisant le temps de métro/Didi).',
+    '5. Privilégie les lieux actuellement OUVERTS sauf si l\'utilisateur demande un plan pour plus tard. Réponds en français naturel, précis et concis (4 à 8 lignes). N\'utilise JAMAIS de tirets longs.',
     '',
-    `LISTE TRAVELAPP (${cityName}) :`,
+    `LISTE COMPLÈTE TRAVELAPP (${cityName}, ${list.length} lieux triés par proximité) :`,
     ...lines
   ].join('\n');
 
-  return { systemPrompt, ref };
+  return { systemPrompt, ref, anchorPlace };
+}
+
+function getCleanRecentHistory() {
+  const raw = aiState.history.slice(-12);
+  const cleaned = [];
+  for (const m of raw) {
+    if (!m || !m.text || !String(m.text).trim()) continue;
+    const role = m.role === 'model' ? 'model' : 'user';
+    if (cleaned.length === 0 && role !== 'user') continue;
+    if (cleaned.length > 0 && cleaned[cleaned.length - 1].role === role) {
+      cleaned[cleaned.length - 1].text += `\n${String(m.text).trim()}`;
+    } else {
+      cleaned.push({ role, text: String(m.text).trim() });
+    }
+  }
+  return cleaned;
 }
 
 async function callGeminiWithHarness(userQuery, audioPayload = null) {
   const key = getGeminiKey();
   const provider = detectAiProvider(key);
-  if (!key || !provider) return null;
+  if (!key || !provider) {
+    return { error: 'Aucune clé IA enregistrée. Cliquez sur « Clé IA » en haut pour coller votre clé API.' };
+  }
 
-  const { systemPrompt } = buildCityPlacesContext(userQuery || '');
-  const recentHistory = aiState.history.slice(-12);
+  const { systemPrompt, anchorPlace } = buildCityPlacesContext(userQuery || '');
+  const recentHistory = getCleanRecentHistory();
+  let lastError = '';
 
   // 1. Google Gemini (Vertex Express AQ.* or AI Studio AIza*)
   if (provider.id === 'gemini-vertex' || provider.id === 'gemini-studio') {
     const isVertexExpress = provider.id === 'gemini-vertex';
-    const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+    const attempts = [
+      { model: 'gemini-2.5-flash', disableThinking: true },
+      { model: 'gemini-2.5-flash', disableThinking: false },
+      { model: 'gemini-2.0-flash', disableThinking: false }
+    ];
     const recentTurns = recentHistory.map((m) => ({
       role: m.role,
       parts: [{ text: m.text }]
@@ -2735,18 +2774,22 @@ async function callGeminiWithHarness(userQuery, audioPayload = null) {
     }
     recentTurns.push({ role: 'user', parts: userParts });
 
-    const body = {
-      systemInstruction: { parts: [{ text: systemPrompt }] },
-      contents: recentTurns,
-      generationConfig: { temperature: 0.45, maxOutputTokens: 520 }
-    };
-
-    for (const model of models) {
+    for (const att of attempts) {
       const endpoint = isVertexExpress
-        ? `https://aiplatform.googleapis.com/v1/publishers/google/models/${model}:generateContent?key=${encodeURIComponent(key)}`
-        : `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`;
+        ? `https://aiplatform.googleapis.com/v1/publishers/google/models/${att.model}:generateContent?key=${encodeURIComponent(key)}`
+        : `https://generativelanguage.googleapis.com/v1beta/models/${att.model}:generateContent?key=${encodeURIComponent(key)}`;
+      const genCfg = { temperature: 0.4, maxOutputTokens: 1200 };
+      if (att.disableThinking) {
+        genCfg.thinkingConfig = { thinkingBudget: 0 };
+      }
+      const body = {
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        contents: recentTurns,
+        generationConfig: genCfg
+      };
+
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 14000);
+      const timer = setTimeout(() => controller.abort(), 25000);
       try {
         const res = await fetch(endpoint, {
           method: 'POST',
@@ -2755,18 +2798,34 @@ async function callGeminiWithHarness(userQuery, audioPayload = null) {
           signal: controller.signal
         });
         clearTimeout(timer);
-        if (!res.ok) continue;
+        if (!res.ok) {
+          let errMsg = `HTTP ${res.status}`;
+          try {
+            const errJson = await res.json();
+            if (errJson && errJson.error && errJson.error.message) {
+              errMsg = `HTTP ${res.status} (${errJson.error.message.slice(0, 120)})`;
+            }
+          } catch {}
+          lastError = errMsg;
+          continue;
+        }
         const data = await res.json();
         const text =
           data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts
-            ? data.candidates[0].content.parts.map((p) => p.text || '').join('').trim()
+            ? data.candidates[0].content.parts
+                .filter((p) => !p.thought && p.text)
+                .map((p) => p.text)
+                .join('')
+                .trim()
             : '';
-        if (text) return { text, engine: 'IA' };
-      } catch {
+        if (text) return { text, engine: 'IA', anchorPlace };
+        lastError = 'Réponse vide du modèle.';
+      } catch (err) {
         clearTimeout(timer);
+        lastError = err && err.name === 'AbortError' ? 'Délai dépassé (25s).' : 'Erreur réseau lors de l\'appel API.';
       }
     }
-    return null;
+    return { error: `Impossible de joindre l'IA : ${lastError || 'vérifiez votre clé IA et votre connexion.'}` };
   }
 
   // If audio was recorded for non-Gemini provider, transcribe via OpenAI/Groq Whisper first
@@ -2789,11 +2848,19 @@ async function callGeminiWithHarness(userQuery, audioPayload = null) {
       if (txRes.ok) {
         const txData = await txRes.json();
         if (txData && txData.text) effectiveQuery = txData.text.trim();
+      } else {
+        lastError = `Transcription audio HTTP ${txRes.status}`;
       }
-    } catch {}
+    } catch {
+      lastError = 'Erreur lors de la transcription audio.';
+    }
   }
-  if (!effectiveQuery) return null;
-  const activeSystemPrompt = effectiveQuery !== userQuery ? buildCityPlacesContext(effectiveQuery).systemPrompt : systemPrompt;
+  if (!effectiveQuery) {
+    return { error: lastError || 'Ce fournisseur ne prend pas en charge l\'audio direct : utilisez le micro du clavier.' };
+  }
+  const rebuilt = effectiveQuery !== userQuery ? buildCityPlacesContext(effectiveQuery) : null;
+  const activeSystemPrompt = rebuilt ? rebuilt.systemPrompt : systemPrompt;
+  const activeAnchor = rebuilt ? rebuilt.anchorPlace : anchorPlace;
 
   // 2. Anthropic Claude (sk-ant-*)
   if (provider.id === 'anthropic') {
@@ -2804,7 +2871,7 @@ async function callGeminiWithHarness(userQuery, audioPayload = null) {
     msgs.push({ role: 'user', content: effectiveQuery });
     for (const model of ['claude-haiku-4-5-20251001', 'claude-3-5-haiku-latest']) {
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 14000);
+      const timer = setTimeout(() => controller.abort(), 25000);
       try {
         const res = await fetch('https://api.anthropic.com/v1/messages', {
           method: 'POST',
@@ -2816,22 +2883,26 @@ async function callGeminiWithHarness(userQuery, audioPayload = null) {
           },
           body: JSON.stringify({
             model,
-            max_tokens: 520,
+            max_tokens: 1000,
             system: activeSystemPrompt,
             messages: msgs
           }),
           signal: controller.signal
         });
         clearTimeout(timer);
-        if (!res.ok) continue;
+        if (!res.ok) {
+          lastError = `HTTP ${res.status}`;
+          continue;
+        }
         const data = await res.json();
         const text = Array.isArray(data.content) ? data.content.map((c) => c.text || '').join('').trim() : '';
-        if (text) return { text, engine: 'IA', transcript: effectiveQuery !== userQuery ? effectiveQuery : null };
-      } catch {
+        if (text) return { text, engine: 'IA', anchorPlace: activeAnchor, transcript: effectiveQuery !== userQuery ? effectiveQuery : null };
+      } catch (err) {
         clearTimeout(timer);
+        lastError = err && err.name === 'AbortError' ? 'Délai dépassé (25s).' : 'Erreur réseau API.';
       }
     }
-    return null;
+    return { error: `Impossible de joindre l'IA : ${lastError || 'vérifiez votre clé IA.'}` };
   }
 
   // 3. OpenAI / OpenRouter / Groq (OpenAI-compatible Chat Completions)
@@ -2851,7 +2922,7 @@ async function callGeminiWithHarness(userQuery, audioPayload = null) {
   ];
 
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 14000);
+  const timer = setTimeout(() => controller.abort(), 25000);
   try {
     const res = await fetch(compatCfg.url, {
       method: 'POST',
@@ -2861,8 +2932,8 @@ async function callGeminiWithHarness(userQuery, audioPayload = null) {
       },
       body: JSON.stringify({
         model: compatCfg.model,
-        temperature: 0.45,
-        max_tokens: 520,
+        temperature: 0.4,
+        max_tokens: 1000,
         messages
       }),
       signal: controller.signal
@@ -2874,148 +2945,31 @@ async function callGeminiWithHarness(userQuery, audioPayload = null) {
         data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content
           ? data.choices[0].message.content.trim()
           : '';
-      if (text) return { text, engine: 'IA', transcript: effectiveQuery !== userQuery ? effectiveQuery : null };
+      if (text) return { text, engine: 'IA', anchorPlace: activeAnchor, transcript: effectiveQuery !== userQuery ? effectiveQuery : null };
+      lastError = 'Réponse vide du modèle.';
+    } else {
+      let errMsg = `HTTP ${res.status}`;
+      try {
+        const errJson = await res.json();
+        if (errJson && errJson.error && errJson.error.message) {
+          errMsg = `HTTP ${res.status} (${errJson.error.message.slice(0, 120)})`;
+        }
+      } catch {}
+      lastError = errMsg;
     }
-  } catch {
+  } catch (err) {
     clearTimeout(timer);
+    lastError = err && err.name === 'AbortError' ? 'Délai dépassé (25s).' : 'Erreur réseau API.';
   }
-  return null;
+  return { error: `Impossible de joindre l'IA : ${lastError || 'vérifiez votre clé IA et votre connexion.'}` };
 }
 
-function runLocalConcierge(userQuery) {
-  const cityPlaces = getCityPlaces();
-  const ref = getEffectiveUserCoords();
-  const q = String(userQuery || '')
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '');
-
-  const withDist = cityPlaces.map((p) => ({
-    p,
-    km: haversineKm(ref.coords, p.coords),
-    st: getPlaceOpenStatus(p)
-  }));
-
-  const isOpen = (x) => !x.st || x.st.open;
-
-  // 1. Check if user explicitly named specific places (e.g. "No. 3 Warehouse, Bottega et le Bund")
-  const named = withDist.filter(({ p }) => {
-    const cleanName = p.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-    const core = cleanName.split('(')[0].trim();
-    if (core.length >= 4 && q.includes(core)) return true;
-    const words = core.split(/\s+/).filter((w) => w.length >= 5);
-    return words.some((w) => q.includes(w));
-  });
-
-  if (named.length >= 2) {
-    // Greedy nearest-neighbor ordering starting from current position
-    const remaining = [...named];
-    const ordered = [];
-    let cur = ref.coords;
-    while (remaining.length && ordered.length < 5) {
-      remaining.sort((a, b) => haversineKm(cur, a.p.coords) - haversineKm(cur, b.p.coords));
-      const next = remaining.shift();
-      ordered.push(next);
-      cur = next.p.coords;
-    }
-    const steps = ordered.map((x, i) => `${i + 1}. [[${x.p.id}]] (${x.p.neighborhood || x.p.type})`).join('\n');
-    return {
-      text: `Voici le meilleur ordre depuis votre position actuelle :\n${steps}\nCliquez sur une étape pour l'afficher sur la carte ou lancer l'itinéraire.`,
-      engine: 'Local'
-    };
-  }
-
-  // 2. Must-dos request
-  if (/incontournable|a faire|oblig/.test(q)) {
-    const musts = withDist.filter((x) => x.p.mustDo).sort((a, b) => a.km - b.km).slice(0, 6);
-    const listTxt = musts.map((x) => `• [[${x.p.id}]] (${x.p.neighborhood || x.p.type})`).join('\n');
-    return {
-      text: `Voici vos incontournables prioritaires ici, du plus proche au plus loin :\n${listTxt}`,
-      engine: 'Local'
-    };
-  }
-
-  // 3. Intent-based filtering
-  let filtered = withDist;
-  let intro = 'Voici les meilleures options proches autour de vous :';
-
-  if (/halal/.test(q)) {
-    filtered = withDist.filter((x) => x.p.category === 'halal');
-    intro = 'Meilleurs restaurants halal autour de votre position :';
-  } else if (/italien|pizza|pates|bottega|vaso/.test(q)) {
-    filtered = withDist.filter((x) => /italien|pizza|bottega|vaso/i.test(x.p.name + ' ' + x.p.type + ' ' + (x.p.tags || []).join(' ')));
-    intro = 'Vos adresses italiennes repérées :';
-  } else if (/cafe|coffee|the|matcha|boulangerie/.test(q) && /shop|uniqlo|mall|vetement|habit|createur/.test(q)) {
-    const cafe = withDist.filter((x) => x.p.category === 'cafe' && isOpen(x)).sort((a, b) => a.km - b.km)[0];
-    const shop = withDist
-      .filter((x) => x.p.category === 'shopping' && isOpen(x))
-      .sort((a, b) => (cafe ? haversineKm(cafe.p.coords, a.p.coords) - haversineKm(cafe.p.coords, b.p.coords) : a.km - b.km))
-      .slice(0, 2);
-    const combo = [cafe, ...shop].filter(Boolean);
-    if (combo.length) {
-      return {
-        text: `Bon combo café + shopping juste à côté :\n${combo.map((x, i) => `${i + 1}. [[${x.p.id}]]`).join('\n')}`,
-        engine: 'Local'
-      };
-    }
-  } else if (/cafe|coffee|the|matcha|boulangerie/.test(q)) {
-    filtered = withDist.filter((x) => x.p.category === 'cafe');
-    intro = 'Meilleurs cafés et salons de thé proches :';
-  } else if (/manger|resto|diner|dejeuner|faim|poisson|vege/.test(q)) {
-    filtered = withDist.filter((x) => x.p.category === 'halal' || x.p.category === 'food');
-    intro = 'Bonnes adresses pour manger autour de vous :';
-  } else if (/uniqlo|muji|basique|musinsa/.test(q)) {
-    filtered = withDist.filter((x) => Array.isArray(x.p.shopStyles) && x.p.shopStyles.includes('basics'));
-    intro = 'Meilleurs spots basiques / Uniqlo :';
-  } else if (/createur|rue|boutique|vintage/.test(q)) {
-    filtered = withDist.filter((x) => Array.isArray(x.p.shopStyles) && x.p.shopStyles.includes('creators'));
-    intro = 'Meilleurs spots créateurs et rues tendance :';
-  } else if (/shop|mall|centre commercial|marque|nike|outlet/.test(q)) {
-    filtered = withDist.filter((x) => x.p.category === 'shopping');
-    intro = 'Meilleurs spots shopping autour de vous :';
-  } else if (/spa|massage|detente/.test(q)) {
-    filtered = withDist.filter((x) => x.p.category === 'spa' || /spa|jjimjil/i.test(x.p.name + ' ' + x.p.type));
-    intro = 'Vos spas et massages repérés :';
-  } else if (/patin|ski|neige|noel/.test(q)) {
-    filtered = withDist.filter((x) => x.p.category === 'christmas' || /patin|ski/i.test(x.p.name + ' ' + x.p.type));
-    intro = 'Activités d\'hiver et patinoires :';
-  } else if (/quoi faire|maintenant|programme|idee|propose/.test(q)) {
-    // Smart 3-step live combo: 1 open activity + 1 open cafe + 1 open restaurant nearby
-    const openOnly = withDist.filter(isOpen).sort((a, b) => a.km - b.km);
-    const act = openOnly.find((x) => ACTIVITY_CATEGORIES.has(x.p.category) || x.p.category === 'shopping');
-    const caf = openOnly.find((x) => x.p.category === 'cafe' && (!act || x.p.id !== act.p.id));
-    const eat = openOnly.find((x) => (x.p.category === 'halal' || x.p.category === 'food') && (!act || x.p.id !== act.p.id));
-    const picks = [act, caf, eat].filter(Boolean);
-    if (picks.length) {
-      return {
-        text: `Idée d'enchaînement ouvert en ce moment autour de vous :\n${picks.map((x, i) => `${i + 1}. [[${x.p.id}]] (${x.p.type})`).join('\n')}`,
-        engine: 'Local'
-      };
-    }
-  }
-
-  const openFirst = filtered
-    .sort((a, b) => Number(isOpen(b)) - Number(isOpen(a)) || a.km - b.km)
-    .slice(0, 4);
-
-  if (!openFirst.length) {
-    return {
-      text: 'Je n\'ai pas trouvé de lieu exact pour cette demande dans cette ville. Essayez un autre mot (café, halal, italien, Uniqlo, spa, patinoire).',
-      engine: 'Local'
-    };
-  }
-
-  return {
-    text: `${intro}\n${openFirst.map((x) => `• [[${x.p.id}]]`).join('\n')}`,
-    engine: 'Local'
-  };
-}
-
-function appendAiMessage(role, rawText, engineLabel) {
+function appendAiMessage(role, rawText, engineLabel, anchorPlace = null) {
   if (!elAiMessages) return;
   const cityPlaces = getCityPlaces();
   const byId = new Map(cityPlaces.map((p) => [p.id, p]));
   const ref = getEffectiveUserCoords();
+  const distOrigin = anchorPlace ? anchorPlace.coords : ref.coords;
 
   // Extract [[place-id]] references and replace them cleanly in displayed text
   const citedPlaces = [];
@@ -3047,7 +3001,7 @@ function appendAiMessage(role, rawText, engineLabel) {
     const cardsBox = document.createElement('div');
     cardsBox.className = 'ai-place-cards';
     citedPlaces.forEach((place) => {
-      const km = haversineKm(ref.coords, place.coords);
+      const km = haversineKm(distOrigin, place.coords);
       const dist = km < 1 ? `${Math.round(km * 1000)} m` : `${km.toFixed(1)} km`;
       const st = getPlaceOpenStatus(place);
       const card = document.createElement('button');
@@ -3130,7 +3084,7 @@ function initAiWelcome() {
   const hasKey = Boolean(getGeminiKey());
   appendAiMessage(
     'assistant',
-    `Bonjour ! Je suis calé sur ${cityLabel} avec vos lieux, leurs horaires et votre position. Demandez-moi quoi faire maintenant, un resto ouvert, du shopping ou un enchaînement de plusieurs endroits.${hasKey ? '' : ' (Mode local actif : ajoutez votre clé dans Clé IA pour activer votre IA.)'}`
+    `Bonjour ! Je suis calé sur ${cityLabel} avec tous vos lieux, leurs horaires, les prix en monnaie locale + euros et votre position. Demandez-moi quoi faire maintenant, un resto ouvert, du shopping ou un enchaînement de plusieurs endroits.${hasKey ? '' : ' Cliquez sur « Clé IA » en haut pour coller votre clé API et activer l\'Assistant.'}`
   );
 }
 
@@ -3155,29 +3109,34 @@ async function handleAiSubmit(queryText) {
   const q = String(queryText || '').trim();
   if (!q || aiState.busy) return;
 
+  if (!getGeminiKey()) {
+    if (elAiSettingsBox) elAiSettingsBox.classList.remove('hidden');
+    appendAiMessage('user', q);
+    appendAiMessage('assistant', 'Aucune clé IA n\'est enregistrée sur cet appareil. Collez votre clé dans « Clé IA » juste au-dessus puis réessayez.');
+    return;
+  }
+
   aiState.busy = true;
   if (elAiSendBtn) elAiSendBtn.disabled = true;
   appendAiMessage('user', q);
 
   const thinking = document.createElement('div');
   thinking.className = 'ai-msg assistant';
-  thinking.innerHTML = '<div class="ai-bubble" style="color:#86868b;">Réflexion en cours...</div>';
+  thinking.innerHTML = '<div class="ai-bubble" style="color:#86868b;">Réflexion de l\'IA en cours...</div>';
   elAiMessages.appendChild(thinking);
   elAiMessages.scrollTop = elAiMessages.scrollHeight;
 
-  let result = null;
-  if (getGeminiKey()) {
-    result = await callGeminiWithHarness(q);
-  }
-  if (!result) {
-    result = runLocalConcierge(q);
-  }
-
+  const result = await callGeminiWithHarness(q);
   thinking.remove();
-  aiState.history.push({ role: 'user', text: q });
-  aiState.history.push({ role: 'model', text: result.text });
-  saveAiHistory();
-  appendAiMessage('assistant', result.text, result.engine);
+
+  if (result && result.text) {
+    aiState.history.push({ role: 'user', text: q });
+    aiState.history.push({ role: 'model', text: result.text });
+    saveAiHistory();
+    appendAiMessage('assistant', result.text, result.engine, result.anchorPlace || null);
+  } else {
+    appendAiMessage('assistant', (result && result.error) || 'Erreur lors de la réponse de l\'IA. Vérifiez votre clé IA et votre connexion.');
+  }
 
   aiState.busy = false;
   if (elAiSendBtn) elAiSendBtn.disabled = false;
@@ -3369,9 +3328,9 @@ async function handleVoiceAudioBlob(blob, mimeType) {
       aiState.history.push({ role: 'user', text: userTextForHistory });
       aiState.history.push({ role: 'model', text: result.text });
       saveAiHistory();
-      appendAiMessage('assistant', result.text, result.engine);
+      appendAiMessage('assistant', result.text, result.engine, result.anchorPlace || null);
     } else {
-      appendAiMessage('assistant', 'Je n\'ai pas réussi à traiter l\'audio. Vérifiez votre clé IA ou utilisez le micro du clavier iPhone.');
+      appendAiMessage('assistant', (result && result.error) || 'Je n\'ai pas réussi à traiter l\'audio. Vérifiez votre clé IA ou utilisez le micro du clavier iPhone.');
     }
   } catch {
     thinking.remove();
