@@ -389,7 +389,7 @@ function ensureZoneLayers() {
       source: 'zones-poly-src',
       paint: {
         'fill-color': ['get', 'color'],
-        'fill-opacity': ['case', ['==', ['get', 'highlighted'], 1], 0.28, 0.13]
+        'fill-opacity': ['case', ['==', ['get', 'highlighted'], 1], 0.38, 0.22]
       }
     });
   }
@@ -401,8 +401,8 @@ function ensureZoneLayers() {
       source: 'zones-poly-src',
       paint: {
         'line-color': ['get', 'color'],
-        'line-width': ['case', ['==', ['get', 'highlighted'], 1], 2.8, 1.5],
-        'line-opacity': ['case', ['==', ['get', 'highlighted'], 1], 0.95, 0.62]
+        'line-width': ['case', ['==', ['get', 'highlighted'], 1], 3.2, 2.2],
+        'line-opacity': ['case', ['==', ['get', 'highlighted'], 1], 1, 0.82]
       }
     });
   }
@@ -412,18 +412,17 @@ function ensureZoneLayers() {
       id: 'zones-label',
       type: 'symbol',
       source: 'zones-label-src',
-      minzoom: 10.5,
-      maxzoom: 15.6,
+      minzoom: 9.5,
+      maxzoom: 17,
       layout: {
         'text-field': ['get', 'name'],
-        'text-size': 11,
-        'text-font': ['Noto Sans Bold'],
+        'text-size': 11.5,
         'text-max-width': 12,
-        'text-allow-overlap': false
+        'text-allow-overlap': true
       },
       paint: {
         'text-color': ['get', 'color'],
-        'text-halo-color': 'rgba(255,255,255,0.95)',
+        'text-halo-color': 'rgba(255,255,255,0.96)',
         'text-halo-width': 2
       }
     });
@@ -996,6 +995,13 @@ async function loadAllData() {
       ensureMetroLayers();
       syncZoneVisibility();
       syncMetroVisibility();
+    } else {
+      map.once('load', () => {
+        ensureZoneLayers();
+        ensureMetroLayers();
+        syncZoneVisibility();
+        syncMetroVisibility();
+      });
     }
 
     updateCityCounts();
@@ -1775,9 +1781,22 @@ if (elToggleZones) {
   elToggleZones.addEventListener('click', () => {
     state.showZones = !state.showZones;
     elToggleZones.classList.toggle('active', state.showZones);
+    if (map.isStyleLoaded()) {
+      ensureZoneLayers();
+      refreshZoneLayers();
+    }
     syncZoneVisibility();
     syncVisibleMarkers();
     renderList();
+    if (state.showZones) {
+      const view = CITY_CONFIG[state.activeCity].view;
+      map.flyTo({
+        center: view.center,
+        zoom: Math.min(map.getZoom(), 12.6),
+        pitch: state.is3D ? 45 : 0,
+        speed: 1.4
+      });
+    }
   });
 }
 
