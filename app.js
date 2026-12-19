@@ -89,6 +89,9 @@ const state = {
   activeCategory: 'all',
   activeShopStyle: 'all', // 'all' | 'top' | 'basics' | 'creators' | 'brands' | 'deals'
   nearbyMode: false,
+  walkMode: false,
+  openOnly: false,
+  userHeading: null,
   nearbyTravelMode: 'walking', // 'walking' | 'metro' | 'driving'
   maxDistanceKm: 0, // 0 = no limit
   nearbyMetroCache: new Map(), // placeId -> minutes
@@ -125,11 +128,17 @@ const elSearch = document.getElementById('search-input');
 const elNearbyBanner = document.getElementById('nearby-banner');
 const elNearbyStatus = document.getElementById('nearby-status');
 const elNearbyClose = document.getElementById('nearby-close');
+const elOpenOnlyBtn = document.getElementById('open-only-btn');
 const elNearbyChips = Array.from(document.querySelectorAll('.nearby-chip'));
 const elNearbyModeBtns = Array.from(document.querySelectorAll('.nearby-mode-btn'));
 const elNearbyTaxiLabel = document.getElementById('nearby-taxi-label');
 const elRadiusBtns = Array.from(document.querySelectorAll('.radius-btn'));
 const elLocateMe = document.getElementById('locate-me');
+const elWalk3DBtn = document.getElementById('walk-3d-btn');
+const elWalkHud = document.getElementById('walk-hud');
+const elWalkHudTitle = document.getElementById('walk-hud-title');
+const elWalkHudStrip = document.getElementById('walk-hud-strip');
+const elWalkHudExit = document.getElementById('walk-hud-exit');
 const elCatFilters = document.getElementById('category-filters');
 const elShopSubfilters = document.getElementById('shop-subfilters');
 const elShopSubBtns = Array.from(document.querySelectorAll('.shop-sub-btn'));
@@ -177,7 +186,7 @@ map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'bott
 map.addControl(new maplibregl.ScaleControl({ maxWidth: 120, unit: 'metric' }), 'bottom-left');
 
 function syncZoomLabels() {
-  elMap.classList.toggle('zoom-labels', map.getZoom() >= 14.3);
+  elMap.classList.toggle('zoom-labels', state.walkMode || map.getZoom() >= 14.3);
 }
 
 map.on('zoom', syncZoomLabels);
@@ -1048,6 +1057,7 @@ function switchCity(cityId) {
       state.nearbyMetroCache.clear();
       updateUserLocationMarker();
       updateNearbyBanner();
+      if (state.walkMode) renderWalkHud();
     }
   }
 
@@ -1115,6 +1125,49 @@ function getNearbySortScore(place) {
   return km;
 }
 
+function getCityLocalMinutes(cityId) {
+  const tz = cityId === 'seoul' ? 'Asia/Seoul' : 'Asia/Shanghai';
+  try {
+    const parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone: tz,
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false
+    }).formatToParts(new Date());
+    const h = Number(parts.find((p) => p.type === 'hour').value) % 24;
+    const m = Number(parts.find((p) => p.type === 'minute').value);
+    return h * 60 + m;
+  } catch {
+    const now = new Date();
+    const offset = cityId === 'seoul' ? 9 : 8;
+    const utcMin = now.getUTCHours() * 60 + now.getUTCMinutes();
+    return (utcMin + offset * 60) % 1440;
+  }
+}
+
+function getPlaceOpenStatus(place) {
+  const hrs = String(place.hours || '').trim();
+  if (!hrs) return null;
+  if (/24h|accès libre/i.test(hrs)) {
+    return { open: true, label: 'Ouvert' };
+  }
+  const nowMin = getCityLocalMinutes(place.city || 'shanghai');
+  const ranges = [...hrs.matchAll(/(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/g)];
+  if (!ranges.length) return null;
+
+  for (const m of ranges) {
+    const start = Number(m[1]) * 60 + Number(m[2]);
+    let end = Number(m[3]) * 60 + Number(m[4]);
+    if (end <= start) {
+      // Overnight (e.g. 10:00-03:00)
+      if (nowMin >= start || nowMin < end) return { open: true, label: 'Ouvert' };
+    } else if (nowMin >= start && nowMin < end) {
+      return { open: true, label: 'Ouvert' };
+    }
+  }
+  return { open: false, label: 'Fermé' };
+}
+
 function getFilteredPlaces() {
   const q = state.searchQuery.trim().toLowerCase();
   const activeZone = state.activeZoneId
@@ -1133,6 +1186,10 @@ function getFilteredPlaces() {
       } else if (!Array.isArray(p.shopStyles) || !p.shopStyles.includes(state.activeShopStyle)) {
         return false;
       }
+    }
+    if (state.openOnly) {
+      const st = getPlaceOpenStatus(p);
+      if (st && !st.open) return false;
     }
     if (state.nearbyMode && state.userLocation && state.maxDistanceKm > 0) {
       const km = haversineKm(state.userLocation, p.coords);
@@ -1288,6 +1345,7 @@ function renderList() {
     btn.className = `place-item ${place.id === state.selectedPlaceId ? 'selected' : ''}`;
     btn.style.setProperty('--item-color', cat.color);
     const shortPrice = place.price ? place.price.split('(')[0].split('·')[0].trim() : '';
+    const openStatus = getPlaceOpenStatus(place);
     btn.innerHTML = `
       <span class="place-icon-box">${getCatIconSvg(place.category)}</span>
       <div class="place-info">
@@ -1297,6 +1355,7 @@ function renderList() {
         </div>
         ${place.localName ? `<div class="place-local">${escapeHtml(place.localName)}</div>` : ''}
         <div class="place-sub">
+          ${openStatus ? `<span class="status-pill ${openStatus.open ? 'open' : 'closed'}"><span class="status-dot"></span>${openStatus.label}</span>` : ''}
           ${place.mustDo ? '<span class="mustdo-tag">À faire</span>' : ''}
           ${place.topPick && state.activeCategory === 'shopping' ? '<span class="top-tag">Top</span>' : ''}
           <span class="place-meta-type">${escapeHtml(typeLabel)}</span>
@@ -1346,16 +1405,13 @@ function selectPlace(place) {
 function showDetailCard(place) {
   const cat = CATEGORIES[place.category] || CATEGORIES.sight;
   const typeLabel = place.type || cat.label;
-  const cityCfg = CITY_CONFIG[place.city || 'shanghai'] || CITY_CONFIG.shanghai;
+  const isSeoul = place.city === 'seoul';
   const hotel = getHotelPlace();
   const isHotel = hotel && hotel.id === place.id;
-  const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    `${place.name} ${place.localName || ''} ${place.address || cityCfg.country}`
-  )}`;
-  const naverUrl =
-    place.city === 'seoul'
-      ? `https://map.naver.com/p/search/${encodeURIComponent(place.localName ? place.localName.split('·')[0].trim() : place.name)}`
-      : '';
+  const openStatus = getPlaceOpenStatus(place);
+  const amapQuery = place.localName ? place.localName.split('·')[0].trim() : place.name;
+  const amapUrl = `https://uri.amap.com/search?keyword=${encodeURIComponent(amapQuery)}&city=310000&callnative=1`;
+  const naverUrl = `https://map.naver.com/p/search/${encodeURIComponent(place.localName ? place.localName.split('·')[0].trim() : place.name)}`;
 
   // Nearest metro station info
   let nearestHtml = '';
@@ -1388,8 +1444,9 @@ function showDetailCard(place) {
     ${place.localName ? `<div class="detail-local">${escapeHtml(place.localName)}</div>` : ''}
     ${place.address ? `<div class="detail-address">${escapeHtml(place.address)}</div>` : ''}
     ${
-      place.price || place.practical
+      place.hours || place.price || place.practical
         ? `<div class="detail-info-grid">
+            ${place.hours ? `<div><strong>Horaires :</strong> ${escapeHtml(place.hours)}${openStatus ? ` <span class="status-pill ${openStatus.open ? 'open' : 'closed'}" style="margin-left:6px;"><span class="status-dot"></span>${openStatus.label}</span>` : ''}</div>` : ''}
             ${place.price ? `<div><strong>Prix :</strong> ${escapeHtml(place.price)}</div>` : ''}
             ${place.practical ? `<div><strong>Infos :</strong> ${escapeHtml(place.practical)}</div>` : ''}
           </div>`
@@ -1403,16 +1460,15 @@ function showDetailCard(place) {
       <button id="detail-measure-btn" class="action-btn">Itinéraire libre</button>
       <button id="detail-copy-cn" class="action-btn">Copier l'adresse</button>
       ${
-        naverUrl
-          ? `<a class="action-btn" href="${naverUrl}" target="_blank" rel="noopener">Naver Map</a>`
-          : ''
+        isSeoul
+          ? `<a class="action-btn" href="${naverUrl}" target="_blank" rel="noopener">Ouvrir dans Naver Map</a>`
+          : `<a class="action-btn" href="${amapUrl}" target="_blank" rel="noopener">Ouvrir dans Amap</a>`
       }
       ${
         place.tiktokUrl
           ? `<a class="action-btn tiktok" href="${escapeAttr(place.tiktokUrl)}" target="_blank" rel="noopener">TikTok</a>`
           : ''
       }
-      <a class="action-btn" href="${gmapsUrl}" target="_blank" rel="noopener">Google Maps</a>
     </div>
   `;
 
@@ -1515,9 +1571,12 @@ async function renderRoute() {
   }
 
   const [a, b] = state.measurePoints;
-  const gmapsDirUrl = `https://www.google.com/maps/dir/?api=1&origin=${a.coords[1]},${a.coords[0]}&destination=${b.coords[1]},${b.coords[0]}&travelmode=${
-    state.routeMode === 'metro' ? 'transit' : state.routeMode
-  }`;
+  const isSeoulRoute = state.activeCity === 'seoul';
+  const amapMode = state.routeMode === 'walking' ? 'walk' : state.routeMode === 'driving' ? 'car' : 'bus';
+  const externalMapLabel = isSeoulRoute ? 'Ouvrir dans Naver Map ↗' : 'Ouvrir dans Amap ↗';
+  const externalMapUrl = isSeoulRoute
+    ? `https://map.naver.com/p/search/${encodeURIComponent(b.localName ? b.localName.split('·')[0].trim() : b.name)}`
+    : `https://uri.amap.com/navigation?from=${a.coords[0]},${a.coords[1]},${encodeURIComponent(a.name)}&to=${b.coords[0]},${b.coords[1]},${encodeURIComponent(b.name)}&mode=${amapMode}&callnative=1`;
 
   const endpointsHtml = `
     <div class="measure-endpoints">
@@ -1555,7 +1614,7 @@ async function renderRoute() {
         </div>
         <div class="measure-note">Prenez le métro (Ligne 2 ou 10) jusqu'à <strong>Hongqiao Railway Station</strong> puis le train G (~25 à 60 min).</div>
         <div class="route-external-row">
-          <a class="action-btn" href="${gmapsDirUrl}" target="_blank" rel="noopener">Voir sur Google Maps ↗</a>
+          <a class="action-btn" href="${externalMapUrl}" target="_blank" rel="noopener">${externalMapLabel}</a>
         </div>
       `;
       return;
@@ -1646,7 +1705,7 @@ async function renderRoute() {
     </div>
     <div class="metro-steps">${stepsHtml.join('')}</div>
     <div class="route-external-row">
-      <a class="action-btn" href="${gmapsDirUrl}" target="_blank" rel="noopener">Google Maps ↗</a>
+      <a class="action-btn" href="${externalMapUrl}" target="_blank" rel="noopener">${externalMapLabel}</a>
     </div>
   `;
     return;
@@ -1702,7 +1761,7 @@ async function renderRoute() {
       ${route.live ? 'Tracé réel rue par rue (OpenStreetMap / OSRM).' : 'Estimation rapide (serveur de routage temporairement indisponible).'}
     </div>
     <div class="route-external-row">
-      <a class="action-btn" href="${gmapsDirUrl}" target="_blank" rel="noopener">Ouvrir dans Google Maps ↗</a>
+      <a class="action-btn" href="${externalMapUrl}" target="_blank" rel="noopener">${externalMapLabel}</a>
     </div>
   `;
 }
@@ -1891,13 +1950,213 @@ function updateUserLocationMarker() {
   if (!state.userMarker) {
     const el = document.createElement('div');
     el.className = 'user-location-marker';
-    el.innerHTML = '<div class="user-location-pulse"></div><div class="user-location-dot"></div>';
+    el.innerHTML = '<div class="user-location-cone"></div><div class="user-location-pulse"></div><div class="user-location-dot"></div>';
     state.userMarker = new maplibregl.Marker({ element: el, anchor: 'center' })
       .setLngLat(state.userLocation)
       .addTo(map);
   } else {
     state.userMarker.setLngLat(state.userLocation);
   }
+  const markerEl = state.userMarker.getElement();
+  const cone = markerEl.querySelector('.user-location-cone');
+  if (state.userHeading !== null && !Number.isNaN(state.userHeading)) {
+    markerEl.classList.add('has-heading');
+    if (cone) {
+      const relAngle = state.userHeading - map.getBearing();
+      cone.style.transform = `rotate(${relAngle}deg)`;
+    }
+  } else {
+    markerEl.classList.remove('has-heading');
+  }
+}
+
+function renderWalkHud() {
+  if (!elWalkHud || !elWalkHudStrip) return;
+  if (!state.walkMode || !state.userLocation) {
+    elWalkHud.classList.add('hidden');
+    return;
+  }
+  elWalkHud.classList.remove('hidden');
+  if (elWalkHudTitle) {
+    elWalkHudTitle.textContent = state.userLocationSimulated
+      ? 'Marche 3D · Vue rue (autour de l\'hôtel)'
+      : state.userHeading !== null
+        ? 'Marche 3D · Suivi GPS & boussole en direct'
+        : 'Marche 3D · Suivi GPS en direct';
+  }
+  const nearby = getCityPlaces()
+    .map((p) => ({ place: p, km: haversineKm(state.userLocation, p.coords) }))
+    .sort((a, b) => a.km - b.km)
+    .slice(0, 8);
+
+  elWalkHudStrip.innerHTML = '';
+  nearby.forEach(({ place, km }) => {
+    const dist = km < 1 ? `${Math.round(km * 1000)} m` : `${km.toFixed(1)} km`;
+    const walkMin = Math.max(1, Math.round((km * 1.25 / 4.5) * 60));
+    const st = getPlaceOpenStatus(place);
+    const card = document.createElement('button');
+    card.className = 'walk-card';
+    card.innerHTML = `
+      <div class="walk-card-top">
+        <span>${dist} · ${walkMin} min</span>
+        ${st ? `<span class="status-pill ${st.open ? 'open' : 'closed'}"><span class="status-dot"></span>${st.label}</span>` : ''}
+      </div>
+      <div class="walk-card-name">${escapeHtml(place.name)}</div>
+      <div class="walk-card-sub">${escapeHtml(place.type || '')}</div>
+    `;
+    card.addEventListener('click', () => {
+      selectPlace(place);
+    });
+    elWalkHudStrip.appendChild(card);
+  });
+}
+
+let compassHandler = null;
+function stopWalkMode() {
+  state.walkMode = false;
+  if (elWalk3DBtn) elWalk3DBtn.classList.remove('active');
+  if (elWalkHud) elWalkHud.classList.add('hidden');
+  if (compassHandler) {
+    window.removeEventListener('deviceorientation', compassHandler, true);
+    window.removeEventListener('deviceorientationabsolute', compassHandler, true);
+    compassHandler = null;
+  }
+  syncZoomLabels();
+  map.easeTo({ zoom: 14.5, pitch: state.is3D ? 55 : 0, duration: 700 });
+}
+
+function startCompassTracking() {
+  if (compassHandler) return;
+  let lastApplied = 0;
+  compassHandler = (ev) => {
+    if (!state.walkMode) return;
+    let heading = null;
+    if (typeof ev.webkitCompassHeading === 'number') {
+      heading = ev.webkitCompassHeading;
+    } else if (ev.absolute && typeof ev.alpha === 'number') {
+      heading = (360 - ev.alpha) % 360;
+    }
+    if (heading === null || Number.isNaN(heading)) return;
+    state.userHeading = heading;
+    const now = Date.now();
+    if (now - lastApplied > 250) {
+      lastApplied = now;
+      updateUserLocationMarker();
+      map.easeTo({ bearing: heading, duration: 240 });
+    }
+  };
+  window.addEventListener('deviceorientation', compassHandler, true);
+  window.addEventListener('deviceorientationabsolute', compassHandler, true);
+}
+
+async function toggleWalkMode() {
+  if (state.walkMode) {
+    stopWalkMode();
+    return;
+  }
+
+  // Request iOS Safari compass permission directly from user gesture
+  if (
+    typeof DeviceOrientationEvent !== 'undefined' &&
+    typeof DeviceOrientationEvent.requestPermission === 'function'
+  ) {
+    try {
+      const perm = await DeviceOrientationEvent.requestPermission();
+      if (perm === 'granted') startCompassTracking();
+    } catch {}
+  } else {
+    startCompassTracking();
+  }
+
+  state.walkMode = true;
+  state.is3D = true;
+  if (elToggle3D) elToggle3D.classList.add('active');
+  if (elWalk3DBtn) elWalk3DBtn.classList.add('active');
+  elSidebar.classList.remove('open');
+  elDetailCard.classList.add('hidden');
+
+  const enterStreetView = (coords, isSim) => {
+    state.nearbyMode = true;
+    state.userLocation = coords;
+    state.userLocationSimulated = isSim;
+    state.nearbyMetroCache.clear();
+    updateUserLocationMarker();
+    updateNearbyBanner();
+    syncVisibleMarkers();
+    syncZoomLabels();
+    renderList();
+    renderWalkHud();
+    map.flyTo({
+      center: coords,
+      zoom: 17.5,
+      pitch: 72,
+      bearing: state.userHeading !== null ? state.userHeading : -18,
+      speed: 1.5,
+      essential: true
+    });
+  };
+
+  if (state.userLocation) {
+    enterStreetView(state.userLocation, state.userLocationSimulated);
+    return;
+  }
+
+  const fallback = () => {
+    const hotel = getHotelPlace();
+    const coords = hotel ? hotel.coords : CITY_CONFIG[state.activeCity].view.center;
+    enterStreetView(coords, true);
+    showToast('Vue rue 3D activée autour de votre hôtel (sur place, elle suit votre GPS en marchant).', 4200);
+  };
+
+  if (!navigator.geolocation) {
+    fallback();
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      const gps = [pos.coords.longitude, pos.coords.latitude];
+      const distSh = haversineKm(gps, CITY_CONFIG.shanghai.view.center);
+      const distSl = haversineKm(gps, CITY_CONFIG.seoul.view.center);
+      if (distSh <= 120) {
+        if (state.activeCity !== 'shanghai') switchCity('shanghai');
+        enterStreetView(gps, false);
+      } else if (distSl <= 120) {
+        if (state.activeCity !== 'seoul') switchCity('seoul');
+        enterStreetView(gps, false);
+      } else {
+        fallback();
+        return;
+      }
+      if (state.geoWatchId === null) {
+        state.geoWatchId = navigator.geolocation.watchPosition(
+          (p) => {
+            if (!state.nearbyMode && !state.walkMode) return;
+            if (state.userLocationSimulated) return;
+            state.userLocation = [p.coords.longitude, p.coords.latitude];
+            if (typeof p.coords.heading === 'number' && !Number.isNaN(p.coords.heading)) {
+              state.userHeading = p.coords.heading;
+            }
+            state.nearbyMetroCache.clear();
+            updateUserLocationMarker();
+            if (state.walkMode) {
+              map.easeTo({
+                center: state.userLocation,
+                bearing: state.userHeading !== null ? state.userHeading : map.getBearing(),
+                duration: 450
+              });
+              renderWalkHud();
+            }
+            renderList();
+          },
+          () => {},
+          { enableHighAccuracy: true, maximumAge: 5000, timeout: 15000 }
+        );
+      }
+    },
+    fallback,
+    { enableHighAccuracy: true, timeout: 7000, maximumAge: 10000 }
+  );
 }
 
 function updateNearbyBanner() {
@@ -1923,6 +2182,9 @@ function updateNearbyBanner() {
   elNearbyModeBtns.forEach((btn) =>
     btn.classList.toggle('active', btn.dataset.travel === state.nearbyTravelMode)
   );
+  if (elOpenOnlyBtn) {
+    elOpenOnlyBtn.classList.toggle('active', state.openOnly);
+  }
   elRadiusBtns.forEach((btn) =>
     btn.classList.toggle('active', Number(btn.dataset.km) === state.maxDistanceKm)
   );
@@ -1954,7 +2216,9 @@ function applyNearbyLocation(coords, isSimulated, fly = true) {
 
 function stopNearbyMode() {
   state.nearbyMode = false;
+  state.openOnly = false;
   state.maxDistanceKm = 0;
+  if (state.walkMode) stopWalkMode();
   if (state.geoWatchId !== null && navigator.geolocation) {
     navigator.geolocation.clearWatch(state.geoWatchId);
     state.geoWatchId = null;
@@ -2028,6 +2292,16 @@ if (elLocateMe) elLocateMe.addEventListener('click', activateNearbyMode);
 if (elSidebarLocateBtn) elSidebarLocateBtn.addEventListener('click', activateNearbyMode);
 if (elMobileNearby) elMobileNearby.addEventListener('click', activateNearbyMode);
 if (elNearbyClose) elNearbyClose.addEventListener('click', stopNearbyMode);
+if (elOpenOnlyBtn) {
+  elOpenOnlyBtn.addEventListener('click', () => {
+    state.openOnly = !state.openOnly;
+    updateNearbyBanner();
+    syncVisibleMarkers();
+    renderList();
+  });
+}
+if (elWalk3DBtn) elWalk3DBtn.addEventListener('click', toggleWalkMode);
+if (elWalkHudExit) elWalkHudExit.addEventListener('click', stopWalkMode);
 elNearbyChips.forEach((btn) => {
   btn.addEventListener('click', () => {
     state.activeCategory = btn.dataset.cat;

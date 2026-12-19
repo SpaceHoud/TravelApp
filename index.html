@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=20261218n" />
+  <link rel="stylesheet" href="./style.css?v=20261219a" />
 </head>
 <body>
   <div id="app">
@@ -76,7 +76,10 @@
       <div id="nearby-banner" class="nearby-banner hidden">
         <div class="nearby-banner-top">
           <span id="nearby-status">Trié par distance autour de vous</span>
-          <button id="nearby-close" class="nearby-close-btn" aria-label="Désactiver Autour de moi">Quitter</button>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button id="open-only-btn" class="open-toggle-btn" title="Afficher uniquement les lieux ouverts maintenant">Ouvert</button>
+            <button id="nearby-close" class="nearby-close-btn" aria-label="Désactiver Autour de moi">Quitter</button>
+          </div>
         </div>
 
         <!-- Category quick filters (including Activités) -->
@@ -149,6 +152,14 @@
             <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
           </svg>
           <span class="btn-label hide-sm">Autour</span>
+        </button>
+        <button id="walk-3d-btn" class="ctrl-btn" title="Mode Marche 3D : vue rue en direct avec boussole" aria-label="Mode Marche 3D">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="4.5" r="2"></circle>
+            <path d="M9 21l1.5-6 3 2.5V21"></path>
+            <path d="M7.5 13.5l2-4.5 4 1 2.5 2.5"></path>
+          </svg>
+          <span class="btn-label hide-sm">Marche 3D</span>
         </button>
         <button id="toggle-3d" class="ctrl-btn active" title="Vue 3D ou 2D" aria-label="3D">
           <span class="ctrl-text-icon">3D</span>
@@ -242,11 +253,23 @@
     </div>
     <div id="zone-card" class="zone-card hidden" aria-live="polite"></div>
 
+    <!-- Walk 3D First-Person Street HUD -->
+    <div id="walk-hud" class="walk-hud hidden" aria-live="polite">
+      <div class="walk-hud-head">
+        <div class="walk-hud-status">
+          <span class="walk-live-dot"></span>
+          <span id="walk-hud-title">Marche 3D · Vue rue en direct</span>
+        </div>
+        <button id="walk-hud-exit" class="walk-exit-btn">Quitter</button>
+      </div>
+      <div id="walk-hud-strip" class="walk-hud-strip"></div>
+    </div>
+
     <!-- Toast -->
     <div id="toast" class="toast hidden" role="status"></div>
   </div>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="./app.js?v=20261218n"></script>
+  <script src="./app.js?v=20261219a"></script>
 </body>
 </html>
