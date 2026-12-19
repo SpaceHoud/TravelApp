@@ -2839,11 +2839,10 @@ async function fetchAvailableModelsForKey(key, force = false) {
       if (res.ok) {
         const data = await res.json();
         const preferredFree = [
-          'nvidia/nemotron-3.5-super-vl:free',
+          'z-ai/glm-5.3:free',
           'openrouter/free',
           'google/gemma-4-26b-a4b-it:free',
-          'google/gemma-4-31b-it:free',
-          'z-ai/glm-5.3:free'
+          'google/gemma-4-31b-it:free'
         ];
         const freeModels = (data.data || [])
           .filter((m) => m.id && m.id.endsWith(':free') && !m.id.startsWith('~') && !/1\.7b|toolcall|flint/i.test(m.id))
@@ -2859,10 +2858,11 @@ async function fetchAvailableModelsForKey(key, force = false) {
           .map((m) => ({ id: m.id, label: m.name ? `${m.name}` : m.id }))
           .slice(0, 35);
         models = [
-          { id: 'nvidia/nemotron-3.5-super-vl:free', label: 'Nemotron 3.5 Super (Gratuit)' },
+          { id: 'z-ai/glm-5.3:free', label: 'GLM 5.3 (Gratuit)' },
+          { id: 'z-ai/glm-5.3', label: 'GLM 5.3 (Direct rapide)' },
           { id: 'openrouter/free', label: 'OpenRouter Free Auto (Gratuit)' },
-          ...freeModels.filter((m) => m.id !== 'nvidia/nemotron-3.5-super-vl:free'),
-          ...paidModels
+          ...freeModels.filter((m) => m.id !== 'z-ai/glm-5.3:free'),
+          ...paidModels.filter((m) => m.id !== 'z-ai/glm-5.3')
         ];
       }
     }
@@ -3599,11 +3599,9 @@ async function callSingleProviderWithHarness(key, forcedProvider, isBackup, user
     openrouter: {
       urls: ['https://openrouter.ai/api/v1/chat/completions'],
       fallbacks: [
-        'nvidia/nemotron-3.5-super-vl:free',
-        'openrouter/free',
-        'google/gemma-4-26b-a4b-it:free',
-        'google/gemma-4-31b-it:free',
-        'z-ai/glm-5.3:free'
+        'z-ai/glm-5.3:free',
+        'z-ai/glm-5.3',
+        'openrouter/free'
       ]
     },
     groq: { urls: ['https://api.groq.com/openai/v1/chat/completions'], fallbacks: ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'] },
