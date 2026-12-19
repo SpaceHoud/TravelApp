@@ -1064,6 +1064,11 @@ function switchCity(cityId) {
 
   if (elSearch) elSearch.value = '';
   if (elCityTitle) elCityTitle.textContent = CITY_CONFIG[cityId].title;
+  if (typeof aiState !== 'undefined') {
+    aiState.history = [];
+    if (elAiMessages) elAiMessages.innerHTML = '';
+    if (aiState.open) initAiWelcome();
+  }
   elCityTabs.forEach((btn) => btn.classList.toggle('active', btn.dataset.city === cityId));
   elDetailCard.classList.add('hidden');
   if (state.measureMode) setMeasureMode(false);
@@ -2469,6 +2474,588 @@ elRadiusBtns.forEach((btn) => {
   });
 });
 
+// ==========================================================================
+// TravelApp AI Assistant (Strict City/GPS Harness + Gemini + Offline Concierge)
+// ==========================================================================
+
+const GEMINI_KEY_STORAGE = 'travelapp_gemini_key';
+
+const elAiToggle = document.getElementById('ai-toggle');
+const elMobileAi = document.getElementById('mobile-ai');
+const elAiPanel = document.getElementById('ai-panel');
+const elAiClose = document.getElementById('ai-close-btn');
+const elAiClear = document.getElementById('ai-clear-btn');
+const elAiSettingsBtn = document.getElementById('ai-settings-btn');
+const elAiSettingsBox = document.getElementById('ai-settings-box');
+const elAiKeyInput = document.getElementById('ai-key-input');
+const elAiKeySave = document.getElementById('ai-key-save');
+const elAiKeyDelete = document.getElementById('ai-key-delete');
+const elAiShareLinkBtn = document.getElementById('ai-share-link-btn');
+const elAiEngineBadge = document.getElementById('ai-engine-badge');
+const elAiMessages = document.getElementById('ai-messages');
+const elAiForm = document.getElementById('ai-form');
+const elAiInput = document.getElementById('ai-input');
+const elAiSendBtn = document.getElementById('ai-send-btn');
+const elAiSuggestBtns = Array.from(document.querySelectorAll('.ai-suggest-btn'));
+
+const aiState = {
+  open: false,
+  busy: false,
+  history: [] // [{ role: 'user'|'model', text: string }]
+};
+
+function sanitizeGeminiKey(raw) {
+  const s = String(raw || '').trim();
+  const match = s.match(/(?:AQ|AIza)[A-Za-z0-9._-]+/);
+  return match ? match[0] : s.replace(/\s+/g, '');
+}
+
+function getGeminiKey() {
+  try {
+    return sanitizeGeminiKey(localStorage.getItem(GEMINI_KEY_STORAGE) || '');
+  } catch {
+    return '';
+  }
+}
+
+function resolveGeminiKeyFromHash() {
+  try {
+    const hash = window.location.hash || '';
+    const m = hash.match(/gemini=([^&]+)/);
+    if (m && m[1]) {
+      const k = sanitizeGeminiKey(decodeURIComponent(m[1]));
+      if (k) {
+        localStorage.setItem(GEMINI_KEY_STORAGE, k);
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+        showToast('Clé Gemini enregistrée sur cet appareil.', 3200);
+      }
+    }
+  } catch {}
+}
+
+function syncAiBadge() {
+  const key = getGeminiKey();
+  if (elAiEngineBadge) {
+    elAiEngineBadge.textContent = key ? 'Gemini' : 'Local';
+    elAiEngineBadge.classList.toggle('gemini', Boolean(key));
+  }
+  if (elAiKeyInput && document.activeElement !== elAiKeyInput) {
+    elAiKeyInput.value = key;
+  }
+}
+
+function getCityLocalTimeStr(cityId) {
+  const tz = cityId === 'seoul' ? 'Asia/Seoul' : 'Asia/Shanghai';
+  try {
+    return new Intl.DateTimeFormat('fr-FR', {
+      timeZone: tz,
+      weekday: 'long',
+      hour: '2-digit',
+      minute: '2-digit'
+    }).format(new Date());
+  } catch {
+    return '';
+  }
+}
+
+function getEffectiveUserCoords() {
+  if (state.userLocation) {
+    return {
+      coords: state.userLocation,
+      label: state.userLocationSimulated
+        ? 'Position simulée à votre hôtel'
+        : 'Position GPS réelle en direct'
+    };
+  }
+  const hotel = getHotelPlace();
+  if (hotel) {
+    return {
+      coords: hotel.coords,
+      label: `Base par défaut : ${hotel.name}`
+    };
+  }
+  return {
+    coords: CITY_CONFIG[state.activeCity].view.center,
+    label: `Centre de ${CITY_CONFIG[state.activeCity].country}`
+  };
+}
+
+function buildCityPlacesContext(userQuery) {
+  const cityPlaces = getCityPlaces();
+  const ref = getEffectiveUserCoords();
+  const tokens = String(userQuery || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .split(/[^a-z0-9]+/)
+    .filter((t) => t.length >= 3);
+
+  const scored = cityPlaces.map((p) => {
+    const km = haversineKm(ref.coords, p.coords);
+    const hay = [p.name, p.localName, p.type, p.neighborhood, p.category, ...(p.tags || []), ...(p.shopStyles || [])]
+      .filter(Boolean)
+      .join(' ')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+    let hits = 0;
+    for (const tok of tokens) {
+      if (hay.includes(tok)) hits++;
+    }
+    return { p, km, hits };
+  });
+
+  const pickedMap = new Map();
+  // 1. Direct query matches first (so named spots anywhere in the active city are always included)
+  scored
+    .filter((x) => x.hits > 0)
+    .sort((a, b) => b.hits - a.hits || a.km - b.km)
+    .slice(0, 18)
+    .forEach((x) => pickedMap.set(x.p.id, x));
+
+  // 2. Active city's must-do activities
+  scored
+    .filter((x) => x.p.mustDo)
+    .sort((a, b) => a.km - b.km)
+    .forEach((x) => {
+      if (!pickedMap.has(x.p.id)) pickedMap.set(x.p.id, x);
+    });
+
+  // 3. Closest spots around the user right now
+  scored
+    .sort((a, b) => a.km - b.km)
+    .slice(0, 32)
+    .forEach((x) => {
+      if (!pickedMap.has(x.p.id) && pickedMap.size < 52) pickedMap.set(x.p.id, x);
+    });
+
+  const list = Array.from(pickedMap.values()).sort((a, b) => a.km - b.km);
+  const lines = list.map(({ p, km }) => {
+    const st = getPlaceOpenStatus(p);
+    const openTxt = st ? st.label : 'Horaires variables';
+    const distTxt = km < 1 ? `${Math.round(km * 1000)}m` : `${km.toFixed(1)}km`;
+    const walkMin = Math.max(1, Math.round((km * 1.25 / 4.5) * 60));
+    const styles = Array.isArray(p.shopStyles) && p.shopStyles.length ? ` | style:${p.shopStyles.join(',')}` : '';
+    const must = p.mustDo ? ' | A_FAIRE' : '';
+    return `- [[${p.id}]] ${p.name} | cat:${p.category} | ${p.type} | quartier:${p.neighborhood || ''} | dist:${distTxt} (~${walkMin}min pied) | ${openTxt} (${p.hours || ''}) | prix:${p.price || ''}${styles}${must}`;
+  });
+
+  const cityName = state.activeCity === 'seoul' ? 'Séoul (Corée du Sud)' : 'Shanghai (Chine)';
+  const localTime = getCityLocalTimeStr(state.activeCity);
+  const nearestSt = findNearestStations(ref.coords, 1)[0];
+  const metroNote = nearestSt ? `Station métro la plus proche : ${nearestSt.name} (${nearestSt.lines.join('/')}, ~${nearestSt.walkMin} min à pied).` : '';
+
+  const systemPrompt = [
+    `Tu es l'assistant intégré à TravelApp pour un voyageur français actuellement à ${cityName}.`,
+    `Heure locale actuelle : ${localTime}.`,
+    `Position actuelle : ${ref.label} [${ref.coords[1].toFixed(4)}, ${ref.coords[0].toFixed(4)}]. ${metroNote}`,
+    'RÈGLES STRICTES :',
+    '1. Propose UNIQUEMENT des lieux issus de la liste TravelApp ci-dessous (ne mentionne aucun lieu hors de cette liste et aucun lieu de l\'autre ville).',
+    '2. Cite chaque lieu recommandé avec son identifiant exact entre doubles crochets sous la forme [[id]] (ex: [[no3-warehouse]]). L\'appli remplacera [[id]] par son nom et affichera une carte cliquable.',
+    '3. Privilégie les lieux actuellement OUVERTS sauf si l\'utilisateur demande un plan pour plus tard. S\'il demande plusieurs lieux, propose le meilleur ordre géographique.',
+    '4. Réponds en français naturel, clair et concis (4 à 7 lignes max). N\'utilise JAMAIS de tirets longs.',
+    '',
+    `LISTE TRAVELAPP (${cityName}) :`,
+    ...lines
+  ].join('\n');
+
+  return { systemPrompt, ref };
+}
+
+async function callGeminiWithHarness(userQuery) {
+  const key = getGeminiKey();
+  if (!key) return null;
+
+  const { systemPrompt } = buildCityPlacesContext(userQuery);
+  const isVertexExpress = key.startsWith('AQ.');
+  const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+
+  const recentTurns = aiState.history.slice(-6).map((m) => ({
+    role: m.role,
+    parts: [{ text: m.text }]
+  }));
+  recentTurns.push({ role: 'user', parts: [{ text: userQuery }] });
+
+  const body = {
+    systemInstruction: { parts: [{ text: systemPrompt }] },
+    contents: recentTurns,
+    generationConfig: {
+      temperature: 0.45,
+      maxOutputTokens: 520
+    }
+  };
+
+  for (const model of models) {
+    const endpoint = isVertexExpress
+      ? `https://aiplatform.googleapis.com/v1/publishers/google/models/${model}:generateContent?key=${encodeURIComponent(key)}`
+      : `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`;
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 14000);
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+        signal: controller.signal
+      });
+      clearTimeout(timer);
+      if (!res.ok) continue;
+      const data = await res.json();
+      const text =
+        data &&
+        data.candidates &&
+        data.candidates[0] &&
+        data.candidates[0].content &&
+        data.candidates[0].content.parts
+          ? data.candidates[0].content.parts.map((p) => p.text || '').join('').trim()
+          : '';
+      if (text) return { text, engine: 'Gemini' };
+    } catch {
+      clearTimeout(timer);
+    }
+  }
+  return null;
+}
+
+function runLocalConcierge(userQuery) {
+  const cityPlaces = getCityPlaces();
+  const ref = getEffectiveUserCoords();
+  const q = String(userQuery || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+
+  const withDist = cityPlaces.map((p) => ({
+    p,
+    km: haversineKm(ref.coords, p.coords),
+    st: getPlaceOpenStatus(p)
+  }));
+
+  const isOpen = (x) => !x.st || x.st.open;
+
+  // 1. Check if user explicitly named specific places (e.g. "No. 3 Warehouse, Bottega et le Bund")
+  const named = withDist.filter(({ p }) => {
+    const cleanName = p.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const core = cleanName.split('(')[0].trim();
+    if (core.length >= 4 && q.includes(core)) return true;
+    const words = core.split(/\s+/).filter((w) => w.length >= 5);
+    return words.some((w) => q.includes(w));
+  });
+
+  if (named.length >= 2) {
+    // Greedy nearest-neighbor ordering starting from current position
+    const remaining = [...named];
+    const ordered = [];
+    let cur = ref.coords;
+    while (remaining.length && ordered.length < 5) {
+      remaining.sort((a, b) => haversineKm(cur, a.p.coords) - haversineKm(cur, b.p.coords));
+      const next = remaining.shift();
+      ordered.push(next);
+      cur = next.p.coords;
+    }
+    const steps = ordered.map((x, i) => `${i + 1}. [[${x.p.id}]] (${x.p.neighborhood || x.p.type})`).join('\n');
+    return {
+      text: `Voici le meilleur ordre depuis votre position actuelle :\n${steps}\nCliquez sur une étape pour l'afficher sur la carte ou lancer l'itinéraire.`,
+      engine: 'Local'
+    };
+  }
+
+  // 2. Must-dos request
+  if (/incontournable|a faire|oblig/.test(q)) {
+    const musts = withDist.filter((x) => x.p.mustDo).sort((a, b) => a.km - b.km).slice(0, 6);
+    const listTxt = musts.map((x) => `• [[${x.p.id}]] (${x.p.neighborhood || x.p.type})`).join('\n');
+    return {
+      text: `Voici vos incontournables prioritaires ici, du plus proche au plus loin :\n${listTxt}`,
+      engine: 'Local'
+    };
+  }
+
+  // 3. Intent-based filtering
+  let filtered = withDist;
+  let intro = 'Voici les meilleures options proches autour de vous :';
+
+  if (/halal/.test(q)) {
+    filtered = withDist.filter((x) => x.p.category === 'halal');
+    intro = 'Meilleurs restaurants halal autour de votre position :';
+  } else if (/italien|pizza|pates|bottega|vaso/.test(q)) {
+    filtered = withDist.filter((x) => /italien|pizza|bottega|vaso/i.test(x.p.name + ' ' + x.p.type + ' ' + (x.p.tags || []).join(' ')));
+    intro = 'Vos adresses italiennes repérées :';
+  } else if (/cafe|coffee|the|matcha|boulangerie/.test(q) && /shop|uniqlo|mall|vetement|habit|createur/.test(q)) {
+    const cafe = withDist.filter((x) => x.p.category === 'cafe' && isOpen(x)).sort((a, b) => a.km - b.km)[0];
+    const shop = withDist
+      .filter((x) => x.p.category === 'shopping' && isOpen(x))
+      .sort((a, b) => (cafe ? haversineKm(cafe.p.coords, a.p.coords) - haversineKm(cafe.p.coords, b.p.coords) : a.km - b.km))
+      .slice(0, 2);
+    const combo = [cafe, ...shop].filter(Boolean);
+    if (combo.length) {
+      return {
+        text: `Bon combo café + shopping juste à côté :\n${combo.map((x, i) => `${i + 1}. [[${x.p.id}]]`).join('\n')}`,
+        engine: 'Local'
+      };
+    }
+  } else if (/cafe|coffee|the|matcha|boulangerie/.test(q)) {
+    filtered = withDist.filter((x) => x.p.category === 'cafe');
+    intro = 'Meilleurs cafés et salons de thé proches :';
+  } else if (/manger|resto|diner|dejeuner|faim|poisson|vege/.test(q)) {
+    filtered = withDist.filter((x) => x.p.category === 'halal' || x.p.category === 'food');
+    intro = 'Bonnes adresses pour manger autour de vous :';
+  } else if (/uniqlo|muji|basique|musinsa/.test(q)) {
+    filtered = withDist.filter((x) => Array.isArray(x.p.shopStyles) && x.p.shopStyles.includes('basics'));
+    intro = 'Meilleurs spots basiques / Uniqlo :';
+  } else if (/createur|rue|boutique|vintage/.test(q)) {
+    filtered = withDist.filter((x) => Array.isArray(x.p.shopStyles) && x.p.shopStyles.includes('creators'));
+    intro = 'Meilleurs spots créateurs et rues tendance :';
+  } else if (/shop|mall|centre commercial|marque|nike|outlet/.test(q)) {
+    filtered = withDist.filter((x) => x.p.category === 'shopping');
+    intro = 'Meilleurs spots shopping autour de vous :';
+  } else if (/spa|massage|detente/.test(q)) {
+    filtered = withDist.filter((x) => x.p.category === 'spa' || /spa|jjimjil/i.test(x.p.name + ' ' + x.p.type));
+    intro = 'Vos spas et massages repérés :';
+  } else if (/patin|ski|neige|noel/.test(q)) {
+    filtered = withDist.filter((x) => x.p.category === 'christmas' || /patin|ski/i.test(x.p.name + ' ' + x.p.type));
+    intro = 'Activités d\'hiver et patinoires :';
+  } else if (/quoi faire|maintenant|programme|idee|propose/.test(q)) {
+    // Smart 3-step live combo: 1 open activity + 1 open cafe + 1 open restaurant nearby
+    const openOnly = withDist.filter(isOpen).sort((a, b) => a.km - b.km);
+    const act = openOnly.find((x) => ACTIVITY_CATEGORIES.has(x.p.category) || x.p.category === 'shopping');
+    const caf = openOnly.find((x) => x.p.category === 'cafe' && (!act || x.p.id !== act.p.id));
+    const eat = openOnly.find((x) => (x.p.category === 'halal' || x.p.category === 'food') && (!act || x.p.id !== act.p.id));
+    const picks = [act, caf, eat].filter(Boolean);
+    if (picks.length) {
+      return {
+        text: `Idée d'enchaînement ouvert en ce moment autour de vous :\n${picks.map((x, i) => `${i + 1}. [[${x.p.id}]] (${x.p.type})`).join('\n')}`,
+        engine: 'Local'
+      };
+    }
+  }
+
+  const openFirst = filtered
+    .sort((a, b) => Number(isOpen(b)) - Number(isOpen(a)) || a.km - b.km)
+    .slice(0, 4);
+
+  if (!openFirst.length) {
+    return {
+      text: 'Je n\'ai pas trouvé de lieu exact pour cette demande dans cette ville. Essayez un autre mot (café, halal, italien, Uniqlo, spa, patinoire).',
+      engine: 'Local'
+    };
+  }
+
+  return {
+    text: `${intro}\n${openFirst.map((x) => `• [[${x.p.id}]]`).join('\n')}`,
+    engine: 'Local'
+  };
+}
+
+function appendAiMessage(role, rawText, engineLabel) {
+  if (!elAiMessages) return;
+  const cityPlaces = getCityPlaces();
+  const byId = new Map(cityPlaces.map((p) => [p.id, p]));
+  const ref = getEffectiveUserCoords();
+
+  // Extract [[place-id]] references and replace them cleanly in displayed text
+  const citedPlaces = [];
+  const seenIds = new Set();
+  const displayText = String(rawText || '')
+    .replace(/\u2014/g, ' : ')
+    .replace(/\u2013/g, '-')
+    .replace(/\[\[([a-z0-9-]+)\]\]/gi, (full, pid) => {
+      const found = byId.get(pid);
+      if (found) {
+        if (!seenIds.has(found.id)) {
+          seenIds.add(found.id);
+          citedPlaces.push(found);
+        }
+        return found.name;
+      }
+      return pid;
+    });
+
+  const wrapper = document.createElement('div');
+  wrapper.className = `ai-msg ${role}`;
+
+  const bubble = document.createElement('div');
+  bubble.className = 'ai-bubble';
+  bubble.textContent = displayText;
+  wrapper.appendChild(bubble);
+
+  if (role === 'assistant' && citedPlaces.length) {
+    const cardsBox = document.createElement('div');
+    cardsBox.className = 'ai-place-cards';
+    citedPlaces.forEach((place) => {
+      const km = haversineKm(ref.coords, place.coords);
+      const dist = km < 1 ? `${Math.round(km * 1000)} m` : `${km.toFixed(1)} km`;
+      const st = getPlaceOpenStatus(place);
+      const card = document.createElement('button');
+      card.className = 'ai-place-card';
+      card.innerHTML = `
+        <div class="ai-place-card-main">
+          <div class="ai-place-card-title">${escapeHtml(place.name)}</div>
+          <div class="ai-place-card-meta">
+            <span>${dist}</span>
+            ${st ? `<span class="status-pill ${st.open ? 'open' : 'closed'}"><span class="status-dot"></span>${st.label}</span>` : ''}
+            <span>${escapeHtml(place.type || '')}</span>
+          </div>
+        </div>
+        <span class="ai-place-card-go">Voir →</span>
+      `;
+      card.addEventListener('click', () => {
+        if (window.innerWidth <= 820) toggleAiPanel(false);
+        selectPlace(place);
+      });
+      cardsBox.appendChild(card);
+    });
+    wrapper.appendChild(cardsBox);
+
+    if (citedPlaces.length >= 2) {
+      const fitBtn = document.createElement('button');
+      fitBtn.className = 'ai-route-all-btn';
+      fitBtn.textContent = `Cadrer ces ${citedPlaces.length} lieux sur la carte`;
+      fitBtn.addEventListener('click', () => {
+        const bounds = new maplibregl.LngLatBounds();
+        citedPlaces.forEach((p) => bounds.extend(p.coords));
+        if (window.innerWidth <= 820) toggleAiPanel(false);
+        map.fitBounds(bounds, {
+          padding: { top: 80, bottom: 80, left: window.innerWidth > 820 ? 410 : 35, right: 50 },
+          maxZoom: 15.2,
+          pitch: state.is3D ? 50 : 0,
+          duration: 900
+        });
+      });
+      wrapper.appendChild(fitBtn);
+    }
+  }
+
+  elAiMessages.appendChild(wrapper);
+  elAiMessages.scrollTop = elAiMessages.scrollHeight;
+}
+
+function initAiWelcome() {
+  if (!elAiMessages || elAiMessages.children.length > 0) return;
+  const cityLabel = state.activeCity === 'seoul' ? 'Séoul' : 'Shanghai';
+  const hasKey = Boolean(getGeminiKey());
+  appendAiMessage(
+    'assistant',
+    `Bonjour ! Je suis calé sur ${cityLabel} avec vos lieux, leurs horaires et votre position. Demandez-moi quoi faire maintenant, un resto ouvert, du shopping ou un enchaînement de plusieurs endroits.${hasKey ? '' : ' (Mode local actif : ajoutez votre clé dans Clé IA pour activer Gemini.)'}`
+  );
+}
+
+function toggleAiPanel(forceOpen) {
+  aiState.open = typeof forceOpen === 'boolean' ? forceOpen : !aiState.open;
+  if (elAiPanel) elAiPanel.classList.toggle('hidden', !aiState.open);
+  if (elAiToggle) elAiToggle.classList.toggle('active', aiState.open);
+  if (elMobileAi) elMobileAi.classList.toggle('active', aiState.open);
+  if (aiState.open) {
+    elSidebar.classList.remove('open');
+    syncAiBadge();
+    initAiWelcome();
+  }
+}
+
+async function handleAiSubmit(queryText) {
+  const q = String(queryText || '').trim();
+  if (!q || aiState.busy) return;
+
+  aiState.busy = true;
+  if (elAiSendBtn) elAiSendBtn.disabled = true;
+  appendAiMessage('user', q);
+
+  const thinking = document.createElement('div');
+  thinking.className = 'ai-msg assistant';
+  thinking.innerHTML = '<div class="ai-bubble" style="color:#86868b;">Réflexion en cours...</div>';
+  elAiMessages.appendChild(thinking);
+  elAiMessages.scrollTop = elAiMessages.scrollHeight;
+
+  let result = null;
+  if (getGeminiKey()) {
+    result = await callGeminiWithHarness(q);
+  }
+  if (!result) {
+    result = runLocalConcierge(q);
+  }
+
+  thinking.remove();
+  aiState.history.push({ role: 'user', text: q });
+  aiState.history.push({ role: 'model', text: result.text });
+  appendAiMessage('assistant', result.text, result.engine);
+
+  aiState.busy = false;
+  if (elAiSendBtn) elAiSendBtn.disabled = false;
+}
+
+if (elAiToggle) elAiToggle.addEventListener('click', () => toggleAiPanel());
+if (elMobileAi) elMobileAi.addEventListener('click', () => toggleAiPanel());
+if (elAiClose) elAiClose.addEventListener('click', () => toggleAiPanel(false));
+
+if (elAiClear) {
+  elAiClear.addEventListener('click', () => {
+    aiState.history = [];
+    if (elAiMessages) elAiMessages.innerHTML = '';
+    initAiWelcome();
+  });
+}
+
+if (elAiSettingsBtn && elAiSettingsBox) {
+  elAiSettingsBtn.addEventListener('click', () => {
+    elAiSettingsBox.classList.toggle('hidden');
+    syncAiBadge();
+  });
+}
+
+if (elAiKeySave && elAiKeyInput) {
+  elAiKeySave.addEventListener('click', () => {
+    const val = sanitizeGeminiKey(elAiKeyInput.value);
+    if (!val) {
+      showToast('Collez une clé Gemini valide.', 2600);
+      return;
+    }
+    localStorage.setItem(GEMINI_KEY_STORAGE, val);
+    syncAiBadge();
+    if (elAiSettingsBox) elAiSettingsBox.classList.add('hidden');
+    showToast('Clé Gemini enregistrée sur cet appareil.', 2800);
+  });
+}
+
+if (elAiKeyDelete) {
+  elAiKeyDelete.addEventListener('click', () => {
+    localStorage.removeItem(GEMINI_KEY_STORAGE);
+    if (elAiKeyInput) elAiKeyInput.value = '';
+    syncAiBadge();
+    showToast('Clé supprimée. Retour en mode local.', 2600);
+  });
+}
+
+if (elAiShareLinkBtn) {
+  elAiShareLinkBtn.addEventListener('click', async () => {
+    const k = getGeminiKey();
+    if (!k) {
+      showToast('Enregistrez d\'abord votre clé Gemini.', 2600);
+      return;
+    }
+    const base = `${window.location.origin}${window.location.pathname}`;
+    const link = `${base}#gemini=${encodeURIComponent(k)}`;
+    try {
+      await navigator.clipboard.writeText(link);
+      showToast('Lien privé copié ! Envoyez-le à votre ami par message.', 3500);
+    } catch {
+      showToast('Impossible de copier automatiquement.', 3000);
+    }
+  });
+}
+
+elAiSuggestBtns.forEach((btn) => {
+  btn.addEventListener('click', () => handleAiSubmit(btn.dataset.prompt));
+});
+
+if (elAiForm && elAiInput) {
+  elAiForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const val = elAiInput.value;
+    elAiInput.value = '';
+    handleAiSubmit(val);
+  });
+}
+
 // Register PWA Service Worker for offline metro + places access
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
@@ -2477,6 +3064,8 @@ if ('serviceWorker' in navigator) {
 }
 
 // Boot
+resolveGeminiKeyFromHash();
+syncAiBadge();
 loadAllData().then(() => {
   const params = new URLSearchParams(window.location.search);
   if (params.get('nearby') === '1') {
