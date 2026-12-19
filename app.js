@@ -3534,7 +3534,7 @@ async function callSingleProviderWithHarness(key, forcedProvider, isBackup, user
   // 3. OpenAI / OpenRouter / Groq / DeepSeek / Alibaba Qwen / SiliconFlow / Zhipu GLM
   const compatDefaults = {
     openai: { urls: ['https://api.openai.com/v1/chat/completions'], fallbacks: ['gpt-4.1-mini', 'gpt-4o-mini', 'gpt-4o'] },
-    openrouter: { urls: ['https://openrouter.ai/api/v1/chat/completions'], fallbacks: ['z-ai/glm-5.3:free', 'openrouter/free', 'google/gemini-2.5-flash'] },
+    openrouter: { urls: ['https://openrouter.ai/api/v1/chat/completions'], fallbacks: ['openrouter/free', 'z-ai/glm-5.3:free'] },
     groq: { urls: ['https://api.groq.com/openai/v1/chat/completions'], fallbacks: ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'] },
     deepseek: { urls: ['https://api.deepseek.com/chat/completions'], fallbacks: ['deepseek-chat'] },
     qwen: { urls: ['https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions'], fallbacks: ['qwen-plus', 'qwen-turbo'] },
@@ -3559,8 +3559,8 @@ async function callSingleProviderWithHarness(key, forcedProvider, isBackup, user
     for (const model of compatModels) {
       const isReasoningOai = provider.id === 'openai' && /^(o1|o3|o4|gpt-5)/i.test(model);
       const payload = isReasoningOai
-        ? { model, max_completion_tokens: 1200, messages }
-        : { model, temperature: 0.15, max_tokens: 1200, messages };
+        ? { model, max_completion_tokens: 1600, messages }
+        : { model, temperature: 0.15, max_tokens: provider.id === 'openrouter' ? 2000 : 1200, messages };
 
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 25000);
@@ -3581,7 +3581,8 @@ async function callSingleProviderWithHarness(key, forcedProvider, isBackup, user
             data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content
               ? data.choices[0].message.content.trim()
               : '';
-          if (text) return { text, engine: model, anchorPlace: activeAnchor, transcript: effectiveQuery !== userQuery ? effectiveQuery : null };
+          const routedModel = (data && data.model) ? data.model : model;
+          if (text) return { text, engine: routedModel, anchorPlace: activeAnchor, transcript: effectiveQuery !== userQuery ? effectiveQuery : null };
           lastError = 'Réponse vide du modèle.';
         } else {
           let errMsg = `HTTP ${res.status}`;
