@@ -7,218 +7,251 @@
       "kind": "visit",
       "kindLabel": "Visites & Balades",
       "color": "#e11d48",
-      "summary": "Promenade mythique face aux tours de Pudong, architecture coloniale, Rockbund (marché de Noël), rooftops et ferry 2 ¥.",
+      "summary": "Promenade mythique au bord du fleuve face aux tours de Pudong, architecture coloniale et marché de Noël Rockbund.",
       "highlights": "The Bund, Rockbund, Regent Rooftop, Li Bai Xie",
-      "polygon": [[121.4848, 31.2465], [121.4945, 31.2465], [121.4955, 31.2315], [121.4852, 31.2315], [121.4848, 31.2465]]
+      "polygon": [[121.4875, 31.2448], [121.4926, 31.2448], [121.4926, 31.2332], [121.4875, 31.2332], [121.4875, 31.2448]]
     },
     {
       "id": "sh-zone-yuyuan",
       "city": "shanghai",
-      "name": "Yu Garden & Vieux Shanghai",
+      "name": "Yu Garden & Vieux Bazar",
       "kind": "visit",
       "kindLabel": "Visites & Balades",
       "color": "#e11d48",
-      "summary": "Jardin classique chinois, bazar illuminé la nuit, mosquée Fuyou Rd, BFC (patinoire et marché de Noël) et South Bund.",
+      "summary": "Jardin classique chinois, ruelles illuminées le soir, mosquée Fuyou Rd et patinoire BFC juste au sud.",
       "highlights": "Jardin Yuyuan, Fuyou Rd Mosque, Patinoire BFC",
-      "polygon": [[121.4855, 31.2312], [121.5030, 31.2312], [121.5035, 31.2195], [121.4860, 31.2195], [121.4855, 31.2312]]
+      "polygon": [[121.4898, 31.2300], [121.4968, 31.2300], [121.4968, 31.2242], [121.4898, 31.2242], [121.4898, 31.2300]]
     },
     {
-      "id": "sh-zone-french-concession",
+      "id": "sh-zone-wukang-anfu",
       "city": "shanghai",
-      "name": "Concession Française (Wukang / Anfu / Yuyuan)",
+      "name": "Wukang Rd & Anfu Rd",
       "kind": "visit",
       "kindLabel": "Visites & Balades",
       "color": "#e11d48",
-      "summary": "Les plus belles rues arborées pour flâner : villas historiques, coffee shops (Metal Hands, 13DE MARZO, Apoli), boutiques Anfu Rd et Bottega.",
-      "highlights": "Wukang Rd, Anfu Rd, 13DE MARZO, Apoli, Bottega",
-      "polygon": [[121.4320, 31.2215], [121.4570, 31.2215], [121.4570, 31.2030], [121.4320, 31.2030], [121.4320, 31.2215]]
+      "summary": "Le plus beau coin à pied de la Concession Française : platanes, villas, coffee shops viraux et boutiques créateurs.",
+      "highlights": "Wukang Mansion, Anfu Rd (Tagi, Harmay), 13DE MARZO, Apoli",
+      "polygon": [[121.4355, 31.2175], [121.4485, 31.2175], [121.4485, 31.2075], [121.4355, 31.2075], [121.4355, 31.2175]]
     },
     {
       "id": "sh-zone-lujiazui",
       "city": "shanghai",
-      "name": "Lujiazui Skyline (Pudong)",
+      "name": "Lujiazui Skyline",
       "kind": "visit",
       "kindLabel": "Visites & Balades",
       "color": "#e11d48",
-      "summary": "Les 3 gratte-ciel géants (Shanghai Tower), Tour de la Perle de l'Orient, IFC Mall, Super Brand Mall (VASO) et vue directe depuis votre rive.",
+      "summary": "Les 3 gratte-ciel géants, Tour de la Perle, IFC Mall et Super Brand Mall (VASO), à 10 min de votre Yihotel.",
       "highlights": "Shanghai Tower, Tour de la Perle, IFC Mall, VASO",
-      "polygon": [[121.4955, 31.2455], [121.5150, 31.2455], [121.5150, 31.2290], [121.4955, 31.2290], [121.4955, 31.2455]]
+      "polygon": [[121.4978, 31.2416], [121.5082, 31.2416], [121.5082, 31.2328], [121.4978, 31.2328], [121.4978, 31.2416]]
     },
     {
       "id": "sh-zone-north-bund",
       "city": "shanghai",
-      "name": "North Bund & Bord du fleuve",
+      "name": "North Bund",
       "kind": "visit",
       "kindLabel": "Visites & Balades",
       "color": "#e11d48",
-      "summary": "Vue spectaculaire sur toute la skyline avec beaucoup moins de monde que le Bund, parc au bord de l'eau et Xuyan Banquet Impérial.",
-      "highlights": "North Bund Park, Xuyan North Bund, Paulaner Noël",
-      "polygon": [[121.4910, 31.2580], [121.5125, 31.2580], [121.5125, 31.2468], [121.4910, 31.2468], [121.4910, 31.2580]]
+      "summary": "Promenade dégagée au bord de l'eau avec vue panoramique sur toute la skyline sans la foule du Bund.",
+      "highlights": "North Bund Park, Xuyan Banquet North Bund, Paulaner Noël",
+      "polygon": [[121.4940, 31.2538], [121.5070, 31.2538], [121.5070, 31.2475], [121.4940, 31.2475], [121.4940, 31.2538]]
     },
     {
-      "id": "sh-zone-westbund-expo",
+      "id": "sh-zone-expo-greenhouse",
       "city": "shanghai",
-      "name": "Expo Park, West Bund & Patinoire géante",
+      "name": "Expo Park & Serre Géante",
       "kind": "visit",
       "kindLabel": "Visites & Balades",
       "color": "#e11d48",
-      "summary": "Tout près du Yihotel : Serre géante Greenhouse Garden, teamLab Borderless, YANG Space Spa, Taikoo Li Qiantan et patinoire géante 1 500 m² Gate M.",
-      "highlights": "Greenhouse Garden, Patinoire Gate M, YANG Space Spa, teamLab",
-      "polygon": [[121.4510, 31.2010], [121.5090, 31.2010], [121.5090, 31.1500], [121.4510, 31.1500], [121.4510, 31.2010]]
+      "summary": "Tout près de votre hôtel : immense serre en verre Greenhouse Garden (3 écosystèmes) et grand parc au bord du fleuve.",
+      "highlights": "Shanghai Greenhouse Garden, Expo Culture Park",
+      "polygon": [[121.4820, 31.1885], [121.4965, 31.1885], [121.4965, 31.1780], [121.4820, 31.1780], [121.4820, 31.1885]]
+    },
+    {
+      "id": "sh-zone-westbund-rink",
+      "city": "shanghai",
+      "name": "Gate M West Bund (Patinoire)",
+      "kind": "visit",
+      "kindLabel": "Visites & Balades",
+      "color": "#e11d48",
+      "summary": "Front de fleuve ultra tendance avec la patinoire extérieure géante de 1 500 m² et chutes de neige toutes les heures.",
+      "highlights": "Patinoire géante Gate M, promenade West Bund",
+      "polygon": [[121.4520, 31.1695], [121.4605, 31.1695], [121.4605, 31.1605], [121.4520, 31.1605], [121.4520, 31.1695]]
     },
     {
       "id": "sh-zone-zhujiajiao",
       "city": "shanghai",
-      "name": "Zhujiajiao (Canaux & Barques)",
+      "name": "Zhujiajiao (Canaux)",
       "kind": "visit",
       "kindLabel": "Visites & Balades",
       "color": "#e11d48",
-      "summary": "Ancienne ville d'eau à l'ouest de Shanghai (Ligne 17) : ponts de pierre, ruelles anciennes et promenade en barque sur les canaux.",
+      "summary": "Coeur piéton de la ville d'eau : ponts de pierre, ruelles anciennes et promenade en barque sur les canaux.",
       "highlights": "Tour en barque, Pont Fangsheng, ruelles anciennes",
-      "polygon": [[121.0440, 31.1200], [121.0660, 31.1200], [121.0660, 31.1020], [121.0440, 31.1020], [121.0440, 31.1200]]
+      "polygon": [[121.0500, 31.1138], [121.0598, 31.1138], [121.0598, 31.1062], [121.0500, 31.1062], [121.0500, 31.1138]]
     },
     {
       "id": "sh-zone-nanjing-east",
       "city": "shanghai",
-      "name": "Nanjing East Rd & People's Square",
+      "name": "Nanjing East Rd (Piétonne)",
       "kind": "shopping",
-      "kindLabel": "Shopping, Cafés & Restos",
+      "kindLabel": "Shopping & Cafés",
       "color": "#7c3aed",
-      "summary": "Grande artère piétonne animée : No. 3 Warehouse (resto capsules), Nike 001, Pop Mart, Miniso Land et plein de restos halal juste autour.",
+      "summary": "La grande rue piétonne commerçante entre People's Square et le Bund : No. 3 Warehouse (capsules), Nike 001 et Pop Mart.",
       "highlights": "No. 3 Warehouse, Nike 001, Pop Mart, Amir / Pinhuiwei",
-      "polygon": [[121.4685, 31.2415], [121.4845, 31.2415], [121.4845, 31.2290], [121.4685, 31.2290], [121.4685, 31.2415]]
+      "polygon": [[121.4720, 31.2385], [121.4872, 31.2385], [121.4872, 31.2336], [121.4720, 31.2336], [121.4720, 31.2385]]
     },
     {
-      "id": "sh-zone-huaihai-xintiandi",
+      "id": "sh-zone-huaihai",
       "city": "shanghai",
-      "name": "Huaihai Rd, Xintiandi & Tianzifang",
+      "name": "Huaihai Middle Rd (Uniqlo / IAPM)",
       "kind": "shopping",
-      "kindLabel": "Shopping, Cafés & Restos",
+      "kindLabel": "Shopping & Cafés",
       "color": "#7c3aed",
-      "summary": "Le paradis du shopping et des terrasses : le plus grand Uniqlo du monde, MUJI, IAPM, Haus Nowhere, TX Huaihai, Xintiandi, Tianzifang et Bottega.",
-      "highlights": "Uniqlo Global Flagship, MUJI, IAPM, Haus Nowhere, Xintiandi",
-      "polygon": [[121.4572, 31.2265], [121.4830, 31.2265], [121.4830, 31.2075], [121.4572, 31.2075], [121.4572, 31.2265]]
+      "summary": "L'axe shopping n°1 : plus grand Uniqlo du monde (5 étages), MUJI Flagship, IAPM Mall, Haus Nowhere, TX Huaihai et Bottega.",
+      "highlights": "Uniqlo Global Flagship, MUJI, IAPM, Haus Nowhere, Bottega",
+      "polygon": [[121.4540, 31.2226], [121.4715, 31.2226], [121.4715, 31.2152], [121.4540, 31.2152], [121.4540, 31.2226]]
     },
     {
-      "id": "sh-zone-jingan-nanjing-west",
+      "id": "sh-zone-xintiandi",
       "city": "shanghai",
-      "name": "Jing'an & Nanjing West Rd",
+      "name": "Xintiandi & Tianzifang",
       "kind": "shopping",
-      "kindLabel": "Shopping, Cafés & Restos",
+      "kindLabel": "Shopping & Cafés",
       "color": "#7c3aed",
-      "summary": "Temple de Jing'an, LV « The Louis », Zhangyuan, HKRI Taikoo Hui, Starbucks Reserve, Jing'an Kerry Centre, Gongyan Banquet et Super Zhuanzhuan.",
-      "highlights": "Jing'an Temple, LV The Louis, Taikoo Hui, Gongyan Banquet",
-      "polygon": [[121.4415, 31.2360], [121.4675, 31.2360], [121.4675, 31.2220], [121.4415, 31.2220], [121.4415, 31.2360]]
+      "summary": "Ruelles chic en briques grises, cafés design (Le Labo Café), Bottega Xintiandi, The Roof et échoppes de Tianzifang.",
+      "highlights": "Xintiandi, Le Labo Café, Bottega, The Roof, Tianzifang",
+      "polygon": [[121.4685, 31.2215], [121.4785, 31.2215], [121.4785, 31.2095], [121.4685, 31.2095], [121.4685, 31.2215]]
+    },
+    {
+      "id": "sh-zone-nanjing-west",
+      "city": "shanghai",
+      "name": "Nanjing West Rd & Jing'an",
+      "kind": "shopping",
+      "kindLabel": "Shopping & Cafés",
+      "color": "#7c3aed",
+      "summary": "Temple de Jing'an, LV « The Louis », Zhangyuan, HKRI Taikoo Hui, Starbucks Reserve, Kerry Centre et Super Zhuanzhuan.",
+      "highlights": "Jing'an Temple, LV The Louis, Taikoo Hui, Kerry Centre",
+      "polygon": [[121.4455, 31.2320], [121.4630, 31.2320], [121.4630, 31.2228], [121.4455, 31.2228], [121.4455, 31.2320]]
     },
     {
       "id": "kr-zone-palaces-bukchon",
       "city": "seoul",
-      "name": "Palais Royaux & Bukchon Hanok",
+      "name": "Gyeongbokgung & Bukchon",
       "kind": "visit",
       "kindLabel": "Visites & Balades",
       "color": "#e11d48",
-      "summary": "Cœur historique de Séoul (direct Ligne 3 depuis Sinsa) : palais Gyeongbokgung, Changdeokgung et les ruelles traditionnelles de Bukchon.",
-      "highlights": "Gyeongbokgung, Bukchon Hanok, Changdeokgung, Iftar",
-      "polygon": [[126.9700, 37.5880], [126.9950, 37.5880], [126.9950, 37.5745], [126.9700, 37.5745], [126.9700, 37.5880]]
+      "summary": "Palais royal principal et ruelles traditionnelles hanok de Bukchon (accès direct Ligne 3 depuis Sinsa).",
+      "highlights": "Gyeongbokgung, Bukchon Hanok, Iftar Restaurant",
+      "polygon": [[126.9735, 37.5845], [126.9880, 37.5845], [126.9880, 37.5762], [126.9735, 37.5762], [126.9735, 37.5845]]
     },
     {
-      "id": "kr-zone-ikseon-gwanghwamun",
+      "id": "kr-zone-ikseon-seosulla",
       "city": "seoul",
-      "name": "Ikseon-dong, Seosulla-gil & Cheonggyecheon",
+      "name": "Ikseon-dong & Seosulla-gil",
       "kind": "visit",
       "kindLabel": "Visites & Balades",
       "color": "#e11d48",
-      "summary": "Cafés hanok cachés, marché de Noël de Gwanghwamun, festival des lanternes de Cheonggyecheon, patinoire Seoul Plaza (1 000 ₩) et marché de Gwangjang.",
-      "highlights": "Seosulla-gil, Ikseon-dong, Lanternes, Patinoire 1 000 ₩",
-      "polygon": [[126.9720, 37.5742], [127.0020, 37.5742], [127.0020, 37.5645], [126.9720, 37.5645], [126.9720, 37.5742]]
+      "summary": "Petites ruelles hanok remplies de cafés (Mil Toast) et allée calme le long du mur UNESCO de Jongmyo.",
+      "highlights": "Seosulla-gil, Ikseon-dong, Mil Toast House",
+      "polygon": [[126.9882, 37.5765], [126.9952, 37.5765], [126.9952, 37.5712], [126.9882, 37.5712], [126.9882, 37.5765]]
     },
     {
-      "id": "kr-zone-namsan",
+      "id": "kr-zone-gwanghwamun",
       "city": "seoul",
-      "name": "Namsan & N Seoul Tower",
+      "name": "Gwanghwamun, Lanternes & Patinoire",
       "kind": "visit",
       "kindLabel": "Visites & Balades",
       "color": "#e11d48",
-      "summary": "Colline boisée au centre de Séoul avec la célèbre tour panoramique (superbe au coucher du soleil).",
-      "highlights": "N Seoul Tower, téléphérique Namsan, vue 360°",
-      "polygon": [[126.9810, 37.5565], [126.9965, 37.5565], [126.9965, 37.5470], [126.9810, 37.5470], [126.9810, 37.5565]]
+      "summary": "Marché de Noël de Gwanghwamun, festival des lanternes de Cheonggyecheon et patinoire Seoul Plaza à 1 000 ₩.",
+      "highlights": "Patinoire 1 000 ₩, Lanternes Cheonggyecheon, Marché Noël",
+      "polygon": [[126.9752, 37.5720], [126.9855, 37.5720], [126.9855, 37.5648], [126.9752, 37.5648], [126.9752, 37.5720]]
     },
     {
       "id": "kr-zone-itaewon",
       "city": "seoul",
-      "name": "Itaewon & Haebangchon",
+      "name": "Itaewon & Mosquée Centrale",
       "kind": "visit",
       "kindLabel": "Visites & Balades",
       "color": "#e11d48",
-      "summary": "Quartier cosmopolite autour de la Mosquée Centrale de Séoul : meilleur hub halal de Corée (Eid, Alpedo, Baraka) et cafés panoramiques à HBC.",
-      "highlights": "Mosquée Centrale, Eid Halal, Itaewon Hub, Plant Bakery",
-      "polygon": [[126.9830, 37.5450], [127.0030, 37.5450], [127.0030, 37.5300], [126.9830, 37.5300], [126.9830, 37.5450]]
+      "summary": "Rue de la Mosquée Centrale de Séoul et concentration n°1 de restaurants halal coréens et internationaux.",
+      "highlights": "Mosquée Centrale, Eid Halal, Alpedo, Baraka Cafe",
+      "polygon": [[126.9905, 37.5368], [126.9985, 37.5368], [126.9985, 37.5320], [126.9905, 37.5320], [126.9905, 37.5368]]
     },
     {
       "id": "kr-zone-myeongdong",
       "city": "seoul",
-      "name": "Myeongdong (K-Beauty & Marché de nuit)",
+      "name": "Myeongdong (K-Beauty & Shopping)",
       "kind": "shopping",
-      "kindLabel": "Shopping, Cafés & Restos",
+      "kindLabel": "Shopping & Cafés",
       "color": "#7c3aed",
-      "summary": "Temple du shopping et de la skincare : Olive Young, Musinsa Standard, Uniqlo, Lotte (T-Money gratuite), façade Noël Shinsegae et BBQ halal.",
-      "highlights": "Olive Young, Musinsa, Shinsegae Noël, Namsan Garden BBQ",
-      "polygon": [[126.9780, 37.5643], [126.9920, 37.5643], [126.9920, 37.5570], [126.9780, 37.5570], [126.9780, 37.5643]]
+      "summary": "Rues piétonnes shopping et skincare : Olive Young, Musinsa Standard, Uniqlo, Lotte (T-Money gratuite) et façade Shinsegae.",
+      "highlights": "Olive Young, Musinsa, Uniqlo, Shinsegae Noël, BBQ Halal",
+      "polygon": [[126.9808, 37.5650], [126.9885, 37.5650], [126.9885, 37.5594], [126.9808, 37.5594], [126.9808, 37.5650]]
     },
     {
       "id": "kr-zone-seongsu",
       "city": "seoul",
-      "name": "Seongsu-dong & Seoul Forest",
+      "name": "Seongsu (Yeonmujang-gil)",
       "kind": "shopping",
-      "kindLabel": "Shopping, Cafés & Restos",
+      "kindLabel": "Shopping & Cafés",
       "color": "#7c3aed",
-      "summary": "Le quartier le plus branché de Séoul : Olive Young N (5 étages), cafés viraux (Jayeondo, I'm Donut?, Super Matcha), boutiques créateurs et grand parc.",
-      "highlights": "Olive Young N, Jayeondo Salt Bread, Seoul Forest, Halal King",
-      "polygon": [[127.0340, 37.5515], [127.0640, 37.5515], [127.0640, 37.5370], [127.0340, 37.5370], [127.0340, 37.5515]]
+      "summary": "Le coeur tendance de Seongsu : Olive Young N (5 étages), cafés viraux (Jayeondo, Super Matcha) et petites marques coréennes.",
+      "highlights": "Olive Young N, Jayeondo Salt Bread, créateurs coréens",
+      "polygon": [[127.0502, 37.5465], [127.0608, 37.5465], [127.0608, 37.5408], [127.0502, 37.5408], [127.0502, 37.5465]]
     },
     {
-      "id": "kr-zone-gangnam-sinsa",
+      "id": "kr-zone-garosugil",
       "city": "seoul",
-      "name": "Gangnam, Garosu-gil & COEX (votre base)",
+      "name": "Garosu-gil (à 3 min de votre hôtel)",
       "kind": "shopping",
-      "kindLabel": "Shopping, Cafés & Restos",
+      "kindLabel": "Shopping & Cafés",
       "color": "#7c3aed",
-      "summary": "Autour de votre Hotel Tirol : Garosu-gil à 3 min à pied, Shinsegae & Goto Mall (600 boutiques), Gangnam Station, Club K Spa 24h et Starfield COEX.",
-      "highlights": "Hotel Tirol, Garosu-gil, Goto Mall, Club K Spa, COEX",
-      "polygon": [[127.0010, 37.5260], [127.0650, 37.5260], [127.0650, 37.4945], [127.0010, 37.4945], [127.0010, 37.5260]]
+      "summary": "Avenue shopping chic juste à côté de votre Hotel Tirol : Apple Store, Tamburins, Gentle Monster, Zara, Nike et cafés.",
+      "highlights": "Garosu-gil, Tamburins, Gentle Monster, Apple Store",
+      "polygon": [[127.0202, 37.5238], [127.0265, 37.5238], [127.0265, 37.5168], [127.0202, 37.5168], [127.0202, 37.5238]]
+    },
+    {
+      "id": "kr-zone-gangnam-station",
+      "city": "seoul",
+      "name": "Gangnam Station (Flagships)",
+      "kind": "shopping",
+      "kindLabel": "Shopping & Cafés",
+      "color": "#7c3aed",
+      "summary": "Boulevard ultra commerçant à 2 arrêts de votre hôtel : Nike 3 étages, Uniqlo, Musinsa Standard, Zara, Apple et galerie souterraine.",
+      "highlights": "Nike Gangnam, Musinsa Standard, Uniqlo, galerie souterraine",
+      "polygon": [[127.0242, 37.5036], [127.0308, 37.5036], [127.0308, 37.4962], [127.0242, 37.4962], [127.0242, 37.5036]]
+    },
+    {
+      "id": "kr-zone-coex",
+      "city": "seoul",
+      "name": "COEX Mall & Starfield Library",
+      "kind": "shopping",
+      "kindLabel": "Shopping & Cafés",
+      "color": "#7c3aed",
+      "summary": "Immense mall souterrain chauffé avec la bibliothèque géante Starfield Library, salle de prière et Terarosa Coffee.",
+      "highlights": "Starfield Library, COEX Mall, Terarosa POSCO",
+      "polygon": [[127.0552, 37.5146], [127.0630, 37.5146], [127.0630, 37.5082], [127.0552, 37.5082], [127.0552, 37.5146]]
     },
     {
       "id": "kr-zone-hongdae",
       "city": "seoul",
-      "name": "Hongdae, Yeonnam & Mangwon",
+      "name": "Hongdae Street",
       "kind": "shopping",
-      "kindLabel": "Shopping, Cafés & Restos",
+      "kindLabel": "Shopping & Cafés",
       "color": "#7c3aed",
-      "summary": "Quartier jeune et animé : streetwear (AK&, Nike Style, Musinsa), friperies, cafés originaux et restos coréens halal (Seoul-iya, Busanjib).",
-      "highlights": "AK& Hongdae, Seoul-iya, Busanjib, Zero Space Mangwon",
-      "polygon": [[126.9060, 37.5640], [126.9350, 37.5640], [126.9350, 37.5470], [126.9060, 37.5470], [126.9060, 37.5640]]
-    },
-    {
-      "id": "kr-zone-dongdaemun",
-      "city": "seoul",
-      "name": "Dongdaemun (DDP & Outlets)",
-      "kind": "shopping",
-      "kindLabel": "Shopping, Cafés & Restos",
-      "color": "#7c3aed",
-      "summary": "Architecture futuriste du DDP (avec salle de prière), Hyundai City Outlet (Nike/Adidas/North Face) et shopping nocturne jusqu'à minuit.",
-      "highlights": "DDP, Hyundai City Outlet, Doota Mall",
-      "polygon": [[127.0040, 37.5715], [127.0155, 37.5715], [127.0155, 37.5635], [127.0040, 37.5635], [127.0040, 37.5715]]
+      "summary": "Zone piétonne jeune et vivante : AK& Hongdae, Nike Style, Musinsa Standard, friperies et restos coréens halal.",
+      "highlights": "AK& Hongdae, Seoul-iya, Busanjib, streetwear",
+      "polygon": [[126.9200, 37.5590], [126.9288, 37.5590], [126.9288, 37.5522], [126.9200, 37.5522], [126.9200, 37.5590]]
     },
     {
       "id": "kr-zone-jamsil",
       "city": "seoul",
-      "name": "Jamsil (Lotte World Mall & Tower)",
+      "name": "Lotte World Mall (Jamsil)",
       "kind": "shopping",
-      "kindLabel": "Shopping, Cafés & Restos",
+      "kindLabel": "Shopping & Cafés",
       "color": "#7c3aed",
-      "summary": "Méga centre commercial au chaud (Uniqlo géant, Zara, Apple, Olive Young) au pied de la tour de 555 m et du lac Seokchon.",
-      "highlights": "Lotte World Mall, Seoul Sky 555 m, Lac Seokchon",
-      "polygon": [[127.0950, 37.5180], [127.1120, 37.5180], [127.1120, 37.5065], [127.0950, 37.5065], [127.0950, 37.5180]]
+      "summary": "Méga centre commercial au pied de la tour de 555 m : Uniqlo géant, Zara, COS, Nike, Apple et Olive Young.",
+      "highlights": "Lotte World Mall, Seoul Sky 555 m, Uniqlo géant",
+      "polygon": [[127.0990, 37.5160], [127.1072, 37.5160], [127.1072, 37.5104], [127.0990, 37.5104], [127.0990, 37.5160]]
     }
   ]
 }

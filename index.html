@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=20261218l" />
+  <link rel="stylesheet" href="./style.css?v=20261218m" />
 </head>
 <body>
   <div id="app">
@@ -153,7 +153,7 @@
         <button id="toggle-3d" class="ctrl-btn active" title="Vue 3D ou 2D" aria-label="3D">
           <span class="ctrl-text-icon">3D</span>
         </button>
-        <button id="toggle-zones" class="ctrl-btn active" title="Afficher les quartiers à visiter en couleur" aria-label="Zones à visiter">
+        <button id="toggle-zones" class="ctrl-btn" title="Afficher les zones et rues à visiter" aria-label="Zones à visiter">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
             <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
             <polyline points="2 17 12 22 22 17"></polyline>
@@ -235,8 +235,8 @@
       <div id="detail-body"></div>
     </div>
 
-    <!-- Zone Legend & Hover/Tap Info Card -->
-    <div id="zone-legend" class="zone-legend">
+    <!-- Zone Legend & Hover/Tap Info Card (hidden until Zones button is toggled on) -->
+    <div id="zone-legend" class="zone-legend hidden">
       <span class="legend-item"><span class="legend-swatch" style="background:#e11d48"></span>Visites</span>
       <span class="legend-item"><span class="legend-swatch" style="background:#7c3aed"></span>Shopping &amp; Cafés</span>
     </div>
@@ -247,6 +247,6 @@
   </div>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="./app.js?v=20261218l"></script>
+  <script src="./app.js?v=20261218m"></script>
 </body>
 </html>

@@ -79,7 +79,7 @@ const ALWAYS_SHOW_LABEL_CATEGORIES = new Set(['hotel', 'airport', 'daytrip']);
 const state = {
   places: [],
   zones: [],
-  showZones: true,
+  showZones: false,
   activeZoneId: null,
   hoveredZoneId: null,
   activeCity: 'shanghai', // 'shanghai' | 'seoul'
