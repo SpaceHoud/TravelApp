@@ -5176,7 +5176,7 @@
         37.5567
       ],
       "price": "~15 000-25 000 ₩ (~10-17 €)",
-      "practical": "Très populaire à Hongdae · Cuisine coréenne 100 % halal",
+      "practical": "Attention : fermé tous les vendredis ! Très populaire à Hongdae · Cuisine coréenne 100 % halal",
       "description": "Incontournable de la cuisine coréenne halal à Hongdae, présent dans plusieurs de tes TikToks.",
       "tags": [
         "halal",
@@ -5186,7 +5186,7 @@
       "day": "5",
       "tiktokUrl": "https://www.tiktok.com/@seouliya_official/video/7715642534994791687",
       "mustDo": false,
-      "hours": "11:30-21:30"
+      "hours": "11:30-21:30 (fermé ven)"
     },
     {
       "id": "seoul-eid-halal",
@@ -6041,10 +6041,10 @@
       "type": "Café / Brunch",
       "category": "cafe",
       "neighborhood": "Gyeongbokgung (Jongno-gu)",
-      "address": "Près du Palais Gyeongbokgung, Jongno-gu",
+      "address": "43 Jahamun-ro, Jongno-gu, Seoul",
       "coords": [
-        126.9722,
-        37.5778
+        126.9717,
+        37.5798
       ],
       "price": "~8 000-18 000 ₩ (~5-12 €)",
       "practical": "Idéal pour bruncher avant la visite du palais le matin",
@@ -7851,8 +7851,8 @@
         126.9779,
         37.5657
       ],
-      "price": "1 000 ₩ / heure (~0,65 €, patins et casque inclus)",
-      "practical": "Mi-décembre à février. Dim-Jeu 10h-21h30, Ven-Sam et 31 déc jusqu'à 00h30. Gants obligatoires (prenez les vôtres ou ~1 000 ₩ sur place). À 5 min à pied de Myeongdong et Cheonggyecheon.",
+      "price": "1 000 ₩/heure (patins, casque et genouillères inclus)",
+      "practical": "Ouverte du 18 déc au 9 fév. Dim-Jeu 10h-21h30, Ven-Sam et 31 déc jusqu'à 00h30. Gants obligatoires (~1 000 ₩ sur place). À 5 min à pied de Myeongdong.",
       "description": "La célèbre patinoire en plein air au pied de l'hôtel de ville de Séoul, juste à côté du grand sapin de Noël, de Myeongdong et du festival des lanternes de Cheonggyecheon. 1 000 ₩ tout compris pour 1h de patin.",
       "tags": [
         "patinoire",
@@ -7863,7 +7863,7 @@
         "pas cher"
       ],
       "day": null,
-      "tiktokUrl": "",
+      "tiktokUrl": "https://www.tiktok.com/@evamiot7/video/7720300187322764583",
       "mustDo": true,
       "hours": "10:00-21:30 (ven/sam 00:30)"
     },
@@ -8005,6 +8005,517 @@
       "mustDo": false,
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@aishainchina/photo/7693955890457726216"
+    },
+    {
+      "id": "seoul-wagyu-myeongdong",
+      "city": "seoul",
+      "name": "Wagyu Myeongdong (Wagyu Japonais Halal)",
+      "localName": "와규 명동 · 서울특별시 중구 명동4길 23-3 1층",
+      "type": "Wagyu BBQ & Burger Halal",
+      "category": "halal",
+      "neighborhood": "Myeongdong (Jung-gu)",
+      "address": "1F, 23-3 Myeongdong 4-gil, Jung-gu, Seoul 04536",
+      "coords": [
+        126.9839,
+        37.5629
+      ],
+      "price": "~22 000-55 000 ₩",
+      "practical": "100 % Halal · Famille japonaise spécialiste du boeuf depuis 1962 · Burgers Wagyu et BBQ Wagyu très tendres",
+      "description": "Véritable restaurant de Wagyu japonais 100 % halal en plein coeur de Myeongdong, tenu par un propriétaire japonais dont la famille travaille le boeuf depuis 5 générations. Wagyu burger et Wagyu BBQ validés.",
+      "tags": [
+        "halal",
+        "wagyu",
+        "bbq",
+        "burger",
+        "japonais",
+        "myeongdong"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@_w.bella/video/7715736290183941409",
+      "mustDo": true,
+      "hours": "11:30-22:00"
+    },
+    {
+      "id": "seoul-antapli-atelier",
+      "city": "seoul",
+      "name": "Antapli Atelier (Turc Halal · Seoul Forest)",
+      "localName": "안타플리 아틀리에 · 서울특별시 성동구 서울숲2길 14-8 1층",
+      "type": "Restaurant & Pâtisserie Turque Halal",
+      "category": "halal",
+      "neighborhood": "Seoul Forest / Seongsu (Seongdong-gu)",
+      "address": "1F, 14-8 Seoulsup 2-gil, Seongdong-gu, Seoul",
+      "coords": [
+        127.0419,
+        37.5476
+      ],
+      "price": "~14 000-28 000 ₩",
+      "practical": "À deux pas de Seoul Forest et Seongsu · Réputé pour son menemen et ses desserts turcs",
+      "description": "Adresse turque chaleureuse près de Seoul Forest, plébiscitée pour son menemen et ses pâtisseries turques authentiques.",
+      "tags": [
+        "halal",
+        "turc",
+        "menemen",
+        "baklava",
+        "seongsu",
+        "seoul forest"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@yunoor0629/video/7688300075272981780",
+      "mustDo": false,
+      "hours": "11:00-21:30"
+    },
+    {
+      "id": "seoul-kampungku-halal-mart",
+      "city": "seoul",
+      "name": "Kampungku Halal Mart (Supermarché Halal)",
+      "localName": "캄풍쿠 할랄마트 · 서울특별시 중구 퇴계로20길 23",
+      "type": "Supermarché Halal",
+      "category": "shopping",
+      "neighborhood": "Myeongdong (Métro Myeongdong Sortie 3)",
+      "address": "23 Toegye-ro 20-gil, Jung-gu, Seoul",
+      "coords": [
+        126.9863,
+        37.5602
+      ],
+      "price": "~3 000-15 000 ₩",
+      "practical": "Snacks coréens halal, ramens certifiés halal et produits du quotidien en plein Myeongdong",
+      "description": "Supermarché halal hyper pratique à Myeongdong pour acheter des ramens, snacks et produits certifiés halal pendant le séjour.",
+      "tags": [
+        "halal",
+        "supermarché",
+        "snacks",
+        "ramen",
+        "myeongdong"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7720131442256235783",
+      "mustDo": false,
+      "hours": "10:00-21:00"
+    },
+    {
+      "id": "seoul-yes-halal-mart",
+      "city": "seoul",
+      "name": "YES! HALAL Supermarket",
+      "localName": "예스할랄 · 서울특별시 동대문구 천장산로7길 62",
+      "type": "Supermarché Halal",
+      "category": "shopping",
+      "neighborhood": "Imun-dong / Dongdaemun-gu",
+      "address": "62 Cheonjangsan-ro 7-gil, Imun-dong, Dongdaemun-gu, Seoul",
+      "coords": [
+        127.0589,
+        37.5966
+      ],
+      "price": "~3 000-15 000 ₩",
+      "practical": "Épicerie et produits certifiés halal dans l'est de Séoul",
+      "description": "Supermarché spécialisé en produits et épicerie halal à Dongdaemun-gu.",
+      "tags": [
+        "halal",
+        "supermarché",
+        "épicerie",
+        "dongdaemun"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7720131442256235783",
+      "mustDo": false,
+      "hours": "10:00-21:00"
+    },
+    {
+      "id": "seoul-tim-hortons-seongsu",
+      "city": "seoul",
+      "name": "Tim Hortons Banff Town Seongsu",
+      "localName": "팀홀튼 밴프 타운 성수점 · 서울특별시 성동구 아차산로9길 8",
+      "type": "Coffee Shop Flagship",
+      "category": "cafe",
+      "neighborhood": "Seongsu-dong (Métro Seongsu L2, Sortie 2)",
+      "address": "8 Achasan-ro 9-gil, Seongdong-gu, Seoul",
+      "coords": [
+        127.0558,
+        37.5442
+      ],
+      "price": "~5 000-12 000 ₩",
+      "practical": "À 3 min à pied de Seongsu Station Sortie 2 · Ouvert tôt dès 8h",
+      "description": "Nouveau flagship Tim Hortons inspiré de Banff ouvert à Seongsu : cafés canadiens, donuts frais et décor chalet moderne.",
+      "tags": [
+        "café",
+        "donuts",
+        "seongsu",
+        "coffee hopping"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@ameliinee_/video/7713214812649573665",
+      "mustDo": false,
+      "hours": "08:00-22:00"
+    },
+    {
+      "id": "seoul-nakwon-cafe",
+      "city": "seoul",
+      "name": "Nakwon Station Cafe (Ikseon-dong)",
+      "localName": "낙원역 카페 · 서울특별시 종로구 수표로28길 33-5",
+      "type": "Café Hanok & Rails",
+      "category": "cafe",
+      "neighborhood": "Ikseon-dong (Jongno 3-ga)",
+      "address": "33-5 Supyo-ro 28-gil, Jongno-gu, Seoul",
+      "coords": [
+        126.9899,
+        37.5742
+      ],
+      "price": "~7 000-15 000 ₩",
+      "practical": "Cour végétalisée avec rails de train au sol et tapis roulant de gâteaux",
+      "description": "Un des cafés hanok les plus iconiques d'Ikseon-dong avec sa cour calme, ses rails vintage et ses desserts sur tapis roulant.",
+      "tags": [
+        "café",
+        "hanok",
+        "ikseon-dong",
+        "desserts",
+        "photo"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@dg_travel/video/7713531271405784359",
+      "mustDo": false,
+      "hours": "11:30-22:30"
+    },
+    {
+      "id": "seoul-cheongsudang-bakery",
+      "city": "seoul",
+      "name": "Cheongsudang Bakery (Jardin Bambou)",
+      "localName": "청수당 베이커리 · 서울특별시 종로구 돈화문로11나길 31-9",
+      "type": "Café Jardin & Pâtisserie",
+      "category": "cafe",
+      "neighborhood": "Ikseon-dong (Jongno 3-ga)",
+      "address": "31-9 Donhwamun-ro 11na-gil, Jongno-gu, Seoul",
+      "coords": [
+        126.9897,
+        37.5744
+      ],
+      "price": "~7 000-16 000 ₩",
+      "practical": "Entrée sur pierres au-dessus de l'eau entourée de bambous et lanternes",
+      "description": "Café-boulangerie magique dans un jardin de bambous à Ikseon-dong, célèbre pour ses soufflés castella et son matcha.",
+      "tags": [
+        "café",
+        "boulangerie",
+        "bambou",
+        "ikseon-dong",
+        "matcha"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@dg_travel/video/7713531271405784359",
+      "mustDo": false,
+      "hours": "10:30-21:00"
+    },
+    {
+      "id": "seoul-dalimmak-seongsu",
+      "city": "seoul",
+      "name": "Dalim Bread / Dalimmak (Seongsu)",
+      "localName": "달임막 성수 · 서울특별시 성동구 연무장길 38-2 1층",
+      "type": "Boulangerie & Café",
+      "category": "cafe",
+      "neighborhood": "Seongsu-dong (Yeonmujang-gil)",
+      "address": "1F, 38-2 Yeonmujang-gil, Seongdong-gu, Seoul",
+      "coords": [
+        127.0548,
+        37.5436
+      ],
+      "price": "~6 000-14 000 ₩",
+      "practical": "Sur la rue principale Yeonmujang-gil · Célèbre pour ses brioches oursons et sa déco cosy",
+      "description": "Boulangerie-café adorable au coeur de Seongsu avec ses pâtisseries en forme d'ours et ses boissons chaudes réconfortantes.",
+      "tags": [
+        "café",
+        "boulangerie",
+        "seongsu",
+        "cute"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@dg_travel/video/7713531271405784359",
+      "mustDo": false,
+      "hours": "09:00-22:00"
+    },
+    {
+      "id": "seoul-shinleedoga-hongdae",
+      "city": "seoul",
+      "name": "Shinleedoga Cafe (Hongdae)",
+      "localName": "신리도가 · 서울특별시 마포구 잔다리로 20-12",
+      "type": "Café Hanok Minimaliste",
+      "category": "cafe",
+      "neighborhood": "Hongdae (Mapo-gu)",
+      "address": "20-12 Jandari-ro, Mapo-gu, Seoul",
+      "coords": [
+        126.9219,
+        37.5546
+      ],
+      "price": "~6 500-15 000 ₩",
+      "practical": "Poutres en bois chaleureuses, cour intérieure et ambiance calme en plein Hongdae · Ouvert tard jusqu'à 23h",
+      "description": "Grand café au design bois minimaliste et apaisant caché dans Hongdae, parfait pour souffler après le shopping.",
+      "tags": [
+        "café",
+        "hongdae",
+        "minimaliste",
+        "hanok"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@dg_travel/video/7713531271405784359",
+      "mustDo": false,
+      "hours": "11:00-23:00"
+    },
+    {
+      "id": "seoul-rain-report-gyeongridan",
+      "city": "seoul",
+      "name": "Rain Report (Café Pluie · Itaewon)",
+      "localName": "레인리포트 · 서울특별시 용산구 소월로40길 85",
+      "type": "Concept Café Pluie",
+      "category": "cafe",
+      "neighborhood": "Gyeongridan / Itaewon (Yongsan-gu)",
+      "address": "85 Sowol-ro 40-gil, Yongsan-gu, Seoul",
+      "coords": [
+        126.9923,
+        37.5408
+      ],
+      "price": "~7 000-16 000 ₩",
+      "practical": "Il pleut en continu dans la cour de bambous toutes les 15 minutes · Très photogénique",
+      "description": "Concept café spectaculaire à l'ambiance sombre et élégante où une vraie pluie artificielle tombe sur la cour intérieure.",
+      "tags": [
+        "café",
+        "concept",
+        "itaewon",
+        "gyeongridan",
+        "photo"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@dg_travel/video/7713531271405784359",
+      "mustDo": false,
+      "hours": "11:00-22:00"
+    },
+    {
+      "id": "seoul-hanok-langsom-ikseon",
+      "city": "seoul",
+      "name": "Hanok Langsom (Ikseon-dong)",
+      "localName": "한옥랑솜 익선 · 서울특별시 종로구 수표로28길 21-6 1층",
+      "type": "Café Hanok & Jardin",
+      "category": "cafe",
+      "neighborhood": "Ikseon-dong (Jongno 3-ga)",
+      "address": "1F, 21-6 Supyo-ro 28-gil, Jongno-gu, Seoul",
+      "coords": [
+        126.9894,
+        37.5739
+      ],
+      "price": "~6 500-14 000 ₩",
+      "practical": "Architecture hanok traditionnelle et jardin paisible au coeur des ruelles d'Ikseon-dong",
+      "description": "Café hanok plein de charme niché dans Ikseon-dong avec boissons artisanales et cour calme.",
+      "tags": [
+        "café",
+        "hanok",
+        "ikseon-dong",
+        "jardin"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@dg_travel/video/7713531271405784359",
+      "mustDo": false,
+      "hours": "11:00-22:00"
+    },
+    {
+      "id": "seoul-wagle-wagle-bake",
+      "city": "seoul",
+      "name": "Wagle Wagle Bake Shop (Dongdaemun)",
+      "localName": "와글와글 베이크샵 · 서울특별시 중구 을지로 245",
+      "type": "Boulangerie & Crowaffle",
+      "category": "cafe",
+      "neighborhood": "Euljiro / Dongdaemun (près de DDP)",
+      "address": "245 Eulji-ro, Jung-gu, Seoul",
+      "coords": [
+        127.0063,
+        37.5662
+      ],
+      "price": "~5 000-13 000 ₩",
+      "practical": "Ouvert très tôt dès 7h30 · Juste à côté de DDP Dongdaemun · Viennoiseries crowaffles",
+      "description": "Boulangerie populaire près de DDP réputée pour ses viennoiseries fraîches et ses crowaffles dès le matin.",
+      "tags": [
+        "boulangerie",
+        "café",
+        "petit-déjeuner",
+        "dongdaemun",
+        "euljiro"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@dg_travel/video/7713531271405784359",
+      "mustDo": false,
+      "hours": "07:30-20:00"
+    },
+    {
+      "id": "seoul-1in1jan-eunpyeong",
+      "city": "seoul",
+      "name": "1in1jan (1인1잔 · Vue Village Hanok)",
+      "localName": "1인1잔 · 서울특별시 은평구 연서로 534",
+      "type": "Café Panoramique Hanok",
+      "category": "cafe",
+      "neighborhood": "Eunpyeong Hanok Village (Nord de Séoul)",
+      "address": "534 Yeonseo-ro, Jingwan-dong, Eunpyeong-gu, Seoul",
+      "coords": [
+        126.9384,
+        37.6412
+      ],
+      "price": "~7 000-16 000 ₩",
+      "practical": "Fermé le lundi · Montez au 3e/4e étage pour la vue iconique sur tous les toits hanok et la montagne Bukhansan",
+      "description": "Le café à la vue panoramique la plus célèbre sur le village hanok d'Eunpyeong et les montagnes de Bukhansan.",
+      "tags": [
+        "café",
+        "vue",
+        "hanok",
+        "eunpyeong",
+        "bukhansan",
+        "photo"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@dg_travel/video/7713531271405784359",
+      "mustDo": false,
+      "hours": "10:00-21:00 (fermé lun)"
+    },
+    {
+      "id": "seoul-red-accord-cafe",
+      "city": "seoul",
+      "name": "Red Accord Café (Changdeokgung)",
+      "localName": "레드어코드 카페 · 서울특별시 종로구 창덕궁1길 34",
+      "type": "Café Design & Artistique",
+      "category": "cafe",
+      "neighborhood": "Bukchon / Changdeokgung (Jongno-gu)",
+      "address": "34 Changdeokgung 1-gil, Jongno-gu, Seoul",
+      "coords": [
+        126.9885,
+        37.5777
+      ],
+      "price": "~6 500-14 000 ₩",
+      "practical": "Juste à côté du Palais Changdeokgung · Décor rouge artistique très original",
+      "description": "Café design aux touches rouge vif et à l'esthétique artistique, idéal après la visite de Changdeokgung.",
+      "tags": [
+        "café",
+        "design",
+        "changdeokgung",
+        "bukchon"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@dg_travel/video/7713531271405784359",
+      "mustDo": false,
+      "hours": "10:00-20:00"
+    },
+    {
+      "id": "seoul-perfume-workshop",
+      "city": "seoul",
+      "name": "Atelier Création de Parfum sur Mesure",
+      "localName": "아뜰리에 프루스트 · Atelier PROUST (Jongno / Seongsu)",
+      "type": "Atelier Parfum sur Mesure",
+      "category": "park",
+      "neighborhood": "Jongno / Hyehwa (aussi studios à Seongsu)",
+      "address": "Atelier PROUST, Jongno-gu (ou Aromind / Greedy Scent à Seongsu)",
+      "coords": [
+        126.9994,
+        37.5825
+      ],
+      "price": "~55 000-85 000 ₩",
+      "practical": "Durée 1h à 1h30 · Repartez avec votre flacon 50 ml (autorisé en cabine) · Réservation conseillée sur Klook ou GetYourGuide",
+      "description": "Créez votre propre parfum personnalisé guidé par un parfumeur coréen (Atelier PROUST dans un hanok ou studios modernes à Seongsu).",
+      "tags": [
+        "parfum",
+        "atelier",
+        "activité",
+        "souvenir",
+        "seongsu",
+        "hanok"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@mochi_en_coree/video/7696889106025958689",
+      "mustDo": false,
+      "hours": "11:00-20:00"
+    },
+    {
+      "id": "seoul-seochon-village",
+      "city": "seoul",
+      "name": "Seochon Village (Quartier traditionnel & cafés)",
+      "localName": "서촌마을 · 서울특별시 종로구 자하문로",
+      "type": "Quartier local & Ruelles",
+      "category": "street",
+      "neighborhood": "Ouest de Gyeongbokgung (Jongno-gu)",
+      "address": "Jahamun-ro, Jongno-gu, Seoul",
+      "coords": [
+        126.9707,
+        37.5796
+      ],
+      "price": "Gratuit",
+      "practical": "Beaucoup plus calme et authentique que Bukchon · Boutiques locales, galeries et cafés cachés",
+      "description": "Quartier historique plein de charme juste à l'ouest de Gyeongbokgung, adoré des locaux pour ses ruelles calmes et ses cafés.",
+      "tags": [
+        "quartier",
+        "balade",
+        "hanok",
+        "cafés",
+        "local"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@okcoolkr/photo/7717685695111892263",
+      "mustDo": false,
+      "hours": "Accès libre (~10:00-21:00)"
+    },
+    {
+      "id": "seoul-hannam-dong",
+      "city": "seoul",
+      "name": "Hannam-dong (Shopping créateurs & concept stores)",
+      "localName": "한남동 · 서울특별시 용산구 이태원로54길",
+      "type": "Quartier Shopping Créateurs",
+      "category": "shopping",
+      "neighborhood": "Hannam-dong (Métro Hangangjin L6)",
+      "address": "Itaewon-ro 54-gil, Yongsan-gu, Seoul",
+      "coords": [
+        127.0018,
+        37.5364
+      ],
+      "price": "Boutiques créateurs & marques coréennes",
+      "practical": "Marques coréennes tendance (Mardi Mercredi, Emis, Marithe, Nonfiction, Rockfish) · À 10 min en taxi de votre hôtel Sinsa",
+      "description": "L'un des meilleurs quartiers shopping de Séoul, mêlant boutiques de créateurs coréens, parfumeries et cafés stylés.",
+      "tags": [
+        "shopping",
+        "créateurs",
+        "mode",
+        "hannam",
+        "marques coréennes"
+      ],
+      "shopStyles": [
+        "creators",
+        "brands"
+      ],
+      "topPick": true,
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@okcoolkr/photo/7717685695111892263",
+      "mustDo": false,
+      "hours": "11:00-21:00"
+    },
+    {
+      "id": "seoul-yeonnam-hapjeong",
+      "city": "seoul",
+      "name": "Yeonnam-dong & Hapjeong (Cafés, vintage & boutiques)",
+      "localName": "연남동 · 합정동 · 서울특별시 마포구",
+      "type": "Quartier Branché & Local",
+      "category": "street",
+      "neighborhood": "Autour de Hongdae (Métro Hongik Univ. Sortie 3 / Hapjeong)",
+      "address": "Yeonnam-dong & Hapjeong-dong, Mapo-gu, Seoul",
+      "coords": [
+        126.9242,
+        37.5612
+      ],
+      "price": "Gratuit",
+      "practical": "Ambiance plus locale et détendue que la rue principale de Hongdae · Boutiques vintage, cafés et restos",
+      "description": "Les deux quartiers coups de coeur des locaux autour de Hongdae pour les cafés indépendants, friperies vintage et petites marques coréennes.",
+      "tags": [
+        "quartier",
+        "cafés",
+        "vintage",
+        "shopping",
+        "yeonnam",
+        "hapjeong"
+      ],
+      "shopStyles": [
+        "creators"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@okcoolkr/photo/7717685695111892263",
+      "mustDo": false,
+      "hours": "Accès libre (~11:00-22:00)"
     }
   ]
 }
