@@ -2745,14 +2745,17 @@ async function callGeminiWithHarness(userQuery, audioPayload = null) {
   const recentHistory = getCleanRecentHistory();
   let lastError = '';
 
-  // 1. Google Gemini (Vertex Express AQ.* or AI Studio AIza*)
+  // 1. Google Gemini (AI Studio & Vertex Express: both AIza* and AQ.* keys)
   if (provider.id === 'gemini-vertex' || provider.id === 'gemini-studio') {
-    const isVertexExpress = provider.id === 'gemini-vertex';
-    const attempts = [
-      { model: 'gemini-2.5-flash', disableThinking: true },
-      { model: 'gemini-2.5-flash', disableThinking: false },
-      { model: 'gemini-2.0-flash', disableThinking: false }
-    ];
+    const isAQ = provider.id === 'gemini-vertex';
+    const hosts = isAQ
+      ? ['generativelanguage', 'aiplatform']
+      : ['generativelanguage'];
+    const attempts = [];
+    for (const host of hosts) {
+      attempts.push({ host, model: 'gemini-2.5-flash', disableThinking: true });
+      attempts.push({ host, model: 'gemini-2.0-flash', disableThinking: false });
+    }
     const recentTurns = recentHistory.map((m) => ({
       role: m.role,
       parts: [{ text: m.text }]
@@ -2775,7 +2778,7 @@ async function callGeminiWithHarness(userQuery, audioPayload = null) {
     recentTurns.push({ role: 'user', parts: userParts });
 
     for (const att of attempts) {
-      const endpoint = isVertexExpress
+      const endpoint = att.host === 'aiplatform'
         ? `https://aiplatform.googleapis.com/v1/publishers/google/models/${att.model}:generateContent?key=${encodeURIComponent(key)}`
         : `https://generativelanguage.googleapis.com/v1beta/models/${att.model}:generateContent?key=${encodeURIComponent(key)}`;
       const genCfg = { temperature: 0.4, maxOutputTokens: 1200 };
@@ -2803,7 +2806,7 @@ async function callGeminiWithHarness(userQuery, audioPayload = null) {
           try {
             const errJson = await res.json();
             if (errJson && errJson.error && errJson.error.message) {
-              errMsg = `HTTP ${res.status} (${errJson.error.message.slice(0, 120)})`;
+              errMsg = `HTTP ${res.status} (${errJson.error.message.slice(0, 300)})`;
             }
           } catch {}
           lastError = errMsg;
