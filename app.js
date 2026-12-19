@@ -122,10 +122,14 @@ function getShortEurPrice(rawPrice) {
   if (/réservé/i.test(rawPrice)) return 'Réservé';
   const m = String(rawPrice).match(/(\d[\d\s]*)(?:\s*(?:-|à)\s*(\d[\d\s]*))?\s*(¥|₩)/);
   if (m) {
-    const v1 = Number(m[1].replace(/\s+/g, ''));
-    const v2 = m[2] ? Number(m[2].replace(/\s+/g, '')) : null;
+    const n1Clean = m[1].trim();
+    const n2Clean = m[2] ? m[2].trim() : '';
+    const v1 = Number(n1Clean.replace(/\s+/g, ''));
+    const v2 = n2Clean ? Number(n2Clean.replace(/\s+/g, '')) : null;
     if (v1 > 0) {
-      return formatEurRange(v1, v2, m[3] === '₩' ? 'KRW' : 'CNY');
+      const localTxt = `${n1Clean}${n2Clean ? `-${n2Clean}` : ''} ${m[3]}`;
+      const eurTxt = formatEurRange(v1, v2, m[3] === '₩' ? 'KRW' : 'CNY');
+      return `${localTxt} (${eurTxt})`;
     }
   }
   const mEur = String(rawPrice).match(/(~?\d+(?:[,.]\d+)?(?:\s*-\s*\d+(?:[,.]\d+)?)?\s*€)/);
@@ -1381,8 +1385,9 @@ function formatDistanceFromUser(place) {
     const rawVal = isSeoul
       ? Math.max(4800, Math.round((4800 + Math.max(0, roadKm - 1.6) * 1050) / 500) * 500)
       : Math.max(16, Math.round(14 + Math.max(0, roadKm - 3) * 2.5));
+    const localTxt = isSeoul ? `~${rawVal.toLocaleString('fr-FR')} ₩` : `~${rawVal} ¥`;
     const eurTxt = formatEurRange(rawVal, null, isSeoul ? 'KRW' : 'CNY');
-    return `~${mins} min ${label} · ${eurTxt}`;
+    return `~${mins} min ${label} · ${localTxt} (${eurTxt})`;
   }
 
   const walkMin = Math.max(1, Math.round((km * 1.25 / 4.5) * 60));
@@ -2672,7 +2677,7 @@ function buildCityPlacesContext(userQuery) {
     const walkMin = Math.max(1, Math.round((km * 1.25 / 4.5) * 60));
     const styles = Array.isArray(p.shopStyles) && p.shopStyles.length ? ` | style:${p.shopStyles.join(',')}` : '';
     const must = p.mustDo ? ' | A_FAIRE' : '';
-    return `- [[${p.id}]] ${p.name} | cat:${p.category} | ${p.type} | quartier:${p.neighborhood || ''} | dist:${distTxt} (~${walkMin}min pied) | ${openTxt} (${p.hours || ''}) | prix:${p.price || ''}${styles}${must}`;
+    return `- [[${p.id}]] ${p.name} | cat:${p.category} | ${p.type} | quartier:${p.neighborhood || ''} | dist:${distTxt} (~${walkMin}min pied) | ${openTxt} (${p.hours || ''}) | prix:${enrichPriceWithLiveEur(p.price || '')}${styles}${must}`;
   });
 
   const cityName = state.activeCity === 'seoul' ? 'Séoul (Corée du Sud)' : 'Shanghai (Chine)';
@@ -2682,7 +2687,7 @@ function buildCityPlacesContext(userQuery) {
 
   const systemPrompt = [
     `Tu es l'assistant intégré à TravelApp pour un voyageur français actuellement à ${cityName}.`,
-    `Heure locale actuelle : ${localTime}. Taux de change du jour : 1 € = ${fxRates.CNY.toFixed(2)} ¥ = ${Math.round(fxRates.KRW)} ₩ (donne toujours une estimation en euros quand tu parles de prix).`,
+    `Heure locale actuelle : ${localTime}. Taux de change du jour : 1 € = ${fxRates.CNY.toFixed(2)} ¥ = ${Math.round(fxRates.KRW)} ₩ (quand tu parles de prix, donne toujours le montant en monnaie locale ¥ ou ₩ suivi de sa correspondance en euros).`,
     `Position actuelle : ${ref.label} [${ref.coords[1].toFixed(4)}, ${ref.coords[0].toFixed(4)}]. ${metroNote}`,
     'RÈGLES STRICTES :',
     '1. Propose UNIQUEMENT des lieux issus de la liste TravelApp ci-dessous (ne mentionne aucun lieu hors de cette liste et aucun lieu de l\'autre ville).',
@@ -2703,7 +2708,7 @@ async function callGeminiWithHarness(userQuery, audioPayload = null) {
   if (!key || !provider) return null;
 
   const { systemPrompt } = buildCityPlacesContext(userQuery || '');
-  const recentHistory = aiState.history.slice(-6);
+  const recentHistory = aiState.history.slice(-12);
 
   // 1. Google Gemini (Vertex Express AQ.* or AI Studio AIza*)
   if (provider.id === 'gemini-vertex' || provider.id === 'gemini-studio') {
@@ -2821,7 +2826,7 @@ async function callGeminiWithHarness(userQuery, audioPayload = null) {
         if (!res.ok) continue;
         const data = await res.json();
         const text = Array.isArray(data.content) ? data.content.map((c) => c.text || '').join('').trim() : '';
-        if (text) return { text, engine: 'IA' };
+        if (text) return { text, engine: 'IA', transcript: effectiveQuery !== userQuery ? effectiveQuery : null };
       } catch {
         clearTimeout(timer);
       }
@@ -2869,7 +2874,7 @@ async function callGeminiWithHarness(userQuery, audioPayload = null) {
         data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content
           ? data.choices[0].message.content.trim()
           : '';
-      if (text) return { text, engine: 'IA' };
+      if (text) return { text, engine: 'IA', transcript: effectiveQuery !== userQuery ? effectiveQuery : null };
     }
   } catch {
     clearTimeout(timer);
@@ -3246,20 +3251,30 @@ elAiSuggestBtns.forEach((btn) => {
 if (elAiForm && elAiInput) {
   elAiForm.addEventListener('submit', (e) => {
     e.preventDefault();
+    if (isRecordingVoice && mediaRec && mediaRec.state !== 'inactive') {
+      stopAllVoiceRecording();
+      return;
+    }
+    if (isRecordingVoice && speechRec) {
+      stopAllVoiceRecording();
+    }
     const val = elAiInput.value;
     elAiInput.value = '';
     handleAiSubmit(val);
   });
 }
 
-// Voice Input for Assistant (Web Speech API live French + Gemini Multimodal Audio Recorder fallback for iOS PWA)
+// Voice Input for Assistant (continuous manual-stop speech recognition + audio recorder for iOS PWA)
 let speechRec = null;
 let mediaRec = null;
 let mediaStream = null;
 let audioChunks = [];
 let isRecordingVoice = false;
+let voiceManualStop = false;
+let voiceBaseText = '';
+let voiceCommittedText = '';
 
-function setMicVisual(active) {
+function setMicVisual(active, mode = 'speech') {
   isRecordingVoice = active;
   if (elAiMicBtn) {
     elAiMicBtn.classList.toggle('recording', active);
@@ -3269,16 +3284,21 @@ function setMicVisual(active) {
   }
   if (elAiInput) {
     elAiInput.placeholder = active
-      ? 'Parlez maintenant, puis appuyez sur ■ pour envoyer...'
+      ? mode === 'media'
+        ? 'Enregistrement... Prenez votre temps, puis ■ pour envoyer'
+        : 'Écoute active... Prenez votre temps, puis ■ ou envoyer'
       : 'Parlez ou écrivez votre question...';
   }
 }
 
 function stopAllVoiceRecording() {
+  voiceManualStop = true;
   if (speechRec) {
-    try { speechRec.stop(); } catch {}
+    const recToStop = speechRec;
     speechRec = null;
+    try { recToStop.stop(); } catch {}
     setMicVisual(false);
+    if (elAiInput) elAiInput.focus();
     return;
   }
   if (mediaRec && mediaRec.state !== 'inactive') {
@@ -3318,6 +3338,7 @@ async function handleVoiceAudioBlob(blob, mimeType) {
   aiState.busy = true;
   if (elAiSendBtn) elAiSendBtn.disabled = true;
   appendAiMessage('user', 'Message vocal envoyé');
+  const lastUserBubble = elAiMessages ? elAiMessages.querySelector('.ai-msg.user:last-of-type .ai-bubble') : null;
 
   const thinking = document.createElement('div');
   thinking.className = 'ai-msg assistant';
@@ -3341,7 +3362,11 @@ async function handleVoiceAudioBlob(blob, mimeType) {
     const result = await callGeminiWithHarness('', { base64, mimeType: cleanMime, blob });
     thinking.remove();
     if (result && result.text) {
-      aiState.history.push({ role: 'user', text: '(Message vocal)' });
+      const userTextForHistory = result.transcript || '(Message vocal)';
+      if (result.transcript && lastUserBubble) {
+        lastUserBubble.textContent = result.transcript;
+      }
+      aiState.history.push({ role: 'user', text: userTextForHistory });
       aiState.history.push({ role: 'model', text: result.text });
       saveAiHistory();
       appendAiMessage('assistant', result.text, result.engine);
@@ -3363,6 +3388,7 @@ async function startMediaRecorderFallback() {
     return;
   }
   try {
+    voiceManualStop = false;
     mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
     const preferred = ['audio/mp4', 'audio/aac', 'audio/webm;codecs=opus', 'audio/webm'];
     const mimeType = preferred.find((m) => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
@@ -3383,11 +3409,76 @@ async function startMediaRecorderFallback() {
       handleVoiceAudioBlob(blob, finalType);
     };
     mediaRec.start(250);
-    setMicVisual(true);
-    showToast('Micro actif : parlez puis appuyez sur le carré rouge pour envoyer.', 2800);
+    setMicVisual(true, 'media');
+    showToast('Micro actif : prenez votre temps, puis appuyez sur ■ pour envoyer.', 2800);
   } catch {
     setMicVisual(false);
     showToast('Accès micro refusé. Autorisez le micro dans Safari ou utilisez le micro du clavier.', 3600);
+  }
+}
+
+function startContinuousSpeechSession(SpeechRec) {
+  try {
+    const rec = new SpeechRec();
+    rec.lang = 'fr-FR';
+    rec.interimResults = true;
+    rec.continuous = true;
+    speechRec = rec;
+    let sessionFinal = '';
+
+    rec.onstart = () => {
+      if (!voiceManualStop) setMicVisual(true, 'speech');
+    };
+    rec.onresult = (event) => {
+      let finals = '';
+      let interim = '';
+      for (let i = 0; i < event.results.length; i++) {
+        const txt = event.results[i][0].transcript;
+        if (event.results[i].isFinal) {
+          finals += txt;
+        } else {
+          interim += txt;
+        }
+      }
+      sessionFinal = finals;
+      const combined = [voiceBaseText, voiceCommittedText, finals, interim].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
+      if (elAiInput) elAiInput.value = combined;
+    };
+    rec.onerror = (ev) => {
+      // Ignore harmless silence/no-speech pauses while the user is thinking
+      if (ev && (ev.error === 'no-speech' || ev.error === 'aborted')) {
+        return;
+      }
+      voiceManualStop = true;
+      speechRec = null;
+      setMicVisual(false);
+      if (getGeminiKey()) {
+        startMediaRecorderFallback();
+      } else {
+        showToast('Micro bloqué : utilisez le micro du clavier ou ajoutez votre clé IA.', 3400);
+      }
+    };
+    rec.onend = () => {
+      if (sessionFinal.trim()) {
+        voiceCommittedText = [voiceCommittedText, sessionFinal.trim()].filter(Boolean).join(' ').trim();
+      }
+      // Browser stopped due to a pause/hesitation: automatically keep listening until manual stop!
+      if (isRecordingVoice && !voiceManualStop) {
+        setTimeout(() => {
+          if (isRecordingVoice && !voiceManualStop) {
+            startContinuousSpeechSession(SpeechRec);
+          }
+        }, 120);
+        return;
+      }
+      speechRec = null;
+      setMicVisual(false);
+    };
+    rec.start();
+    return true;
+  } catch {
+    speechRec = null;
+    return false;
   }
 }
 
@@ -3397,7 +3488,7 @@ function toggleVoiceInput() {
     return;
   }
 
-  // On iPhone/iPad (Safari or Home-Screen PWA), MediaRecorder -> Gemini native audio is far more reliable than webkitSpeechRecognition!
+  // On iPhone/iPad (Safari or Home-Screen PWA), MediaRecorder -> AI audio is far more reliable than webkitSpeechRecognition!
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
 
@@ -3407,52 +3498,15 @@ function toggleVoiceInput() {
   }
 
   if (SpeechRec) {
-    try {
-      const rec = new SpeechRec();
-      rec.lang = 'fr-FR';
-      rec.interimResults = true;
-      rec.continuous = false;
-      speechRec = rec;
-      let finalTranscript = '';
-
-      rec.onstart = () => {
-        setMicVisual(true);
-      };
-      rec.onresult = (event) => {
-        let interim = '';
-        for (let i = event.resultIndex; i < event.results.length; i++) {
-          const txt = event.results[i][0].transcript;
-          if (event.results[i].isFinal) {
-            finalTranscript += txt;
-          } else {
-            interim += txt;
-          }
-        }
-        if (elAiInput) elAiInput.value = (finalTranscript || interim).trim();
-      };
-      rec.onerror = () => {
-        speechRec = null;
-        setMicVisual(false);
-        if (getGeminiKey()) {
-          startMediaRecorderFallback();
-        } else {
-          showToast('Micro bloqué : utilisez le micro du clavier ou ajoutez votre clé Gemini.', 3400);
-        }
-      };
-      rec.onend = () => {
-        const toSend = (finalTranscript || (elAiInput ? elAiInput.value : '')).trim();
-        speechRec = null;
-        setMicVisual(false);
-        if (toSend) {
-          if (elAiInput) elAiInput.value = '';
-          handleAiSubmit(toSend);
-        }
-      };
-      rec.start();
+    voiceManualStop = false;
+    voiceBaseText = elAiInput ? elAiInput.value.trim() : '';
+    voiceCommittedText = '';
+    setMicVisual(true, 'speech');
+    if (startContinuousSpeechSession(SpeechRec)) {
+      showToast('Micro actif : prenez votre temps, il ne coupe plus tout seul.', 2600);
       return;
-    } catch {
-      speechRec = null;
     }
+    setMicVisual(false);
   }
 
   startMediaRecorderFallback();
