@@ -4034,11 +4034,23 @@ if (elAiForm && elAiInput) {
       stopAllVoiceRecording();
       return;
     }
-    if (isRecordingVoice && speechRec) {
-      stopAllVoiceRecording();
-    }
     const val = elAiInput.value;
+    if (isRecordingVoice || speechRec) {
+      stopAllVoiceRecording(true);
+    }
+    voiceBaseText = '';
+    voiceCommittedText = '';
     elAiInput.value = '';
+    elAiInput.blur();
+    // Guard against late iOS keyboard dictation or speech buffer flush right after submit
+    const sentTrim = val.trim();
+    if (sentTrim) {
+      setTimeout(() => {
+        if (!isRecordingVoice && elAiInput && elAiInput.value.trim() === sentTrim) {
+          elAiInput.value = '';
+        }
+      }, 160);
+    }
     handleAiSubmit(val);
   });
 }
@@ -4050,6 +4062,7 @@ let mediaStream = null;
 let audioChunks = [];
 let isRecordingVoice = false;
 let voiceManualStop = false;
+let voiceSessionId = 0;
 let voiceBaseText = '';
 let voiceCommittedText = '';
 
@@ -4070,14 +4083,26 @@ function setMicVisual(active, mode = 'speech') {
   }
 }
 
-function stopAllVoiceRecording() {
+function stopAllVoiceRecording(discardLateResults = false) {
   voiceManualStop = true;
+  if (discardLateResults) {
+    voiceSessionId += 1;
+    voiceBaseText = '';
+    voiceCommittedText = '';
+  }
   if (speechRec) {
     const recToStop = speechRec;
     speechRec = null;
-    try { recToStop.stop(); } catch {}
+    if (discardLateResults) {
+      recToStop.onresult = null;
+      recToStop.onend = null;
+      recToStop.onerror = null;
+      try { recToStop.abort(); } catch {}
+    } else {
+      try { recToStop.stop(); } catch {}
+    }
     setMicVisual(false);
-    if (elAiInput) elAiInput.focus();
+    if (!discardLateResults && elAiInput) elAiInput.focus();
     return;
   }
   if (mediaRec && mediaRec.state !== 'inactive') {
@@ -4200,6 +4225,7 @@ async function startMediaRecorderFallback() {
 
 function startContinuousSpeechSession(SpeechRec) {
   try {
+    const mySession = voiceSessionId;
     const rec = new SpeechRec();
     rec.lang = 'fr-FR';
     rec.interimResults = true;
@@ -4208,9 +4234,10 @@ function startContinuousSpeechSession(SpeechRec) {
     let sessionFinal = '';
 
     rec.onstart = () => {
-      if (!voiceManualStop) setMicVisual(true, 'speech');
+      if (mySession === voiceSessionId && !voiceManualStop) setMicVisual(true, 'speech');
     };
     rec.onresult = (event) => {
+      if (mySession !== voiceSessionId || voiceManualStop) return;
       let finals = '';
       let interim = '';
       for (let i = 0; i < event.results.length; i++) {
@@ -4226,6 +4253,7 @@ function startContinuousSpeechSession(SpeechRec) {
       if (elAiInput) elAiInput.value = combined;
     };
     rec.onerror = (ev) => {
+      if (mySession !== voiceSessionId) return;
       // Ignore harmless silence/no-speech pauses while the user is thinking
       if (ev && (ev.error === 'no-speech' || ev.error === 'aborted')) {
         return;
@@ -4233,20 +4261,21 @@ function startContinuousSpeechSession(SpeechRec) {
       voiceManualStop = true;
       speechRec = null;
       setMicVisual(false);
-      if (getGeminiKey()) {
+      if (getGeminiKey() && !isForceBackupEnabled()) {
         startMediaRecorderFallback();
       } else {
         showToast('Micro bloqué : utilisez le micro du clavier ou ajoutez votre clé IA.', 3400);
       }
     };
     rec.onend = () => {
+      if (mySession !== voiceSessionId) return;
       if (sessionFinal.trim()) {
         voiceCommittedText = [voiceCommittedText, sessionFinal.trim()].filter(Boolean).join(' ').trim();
       }
       // Browser stopped due to a pause/hesitation: automatically keep listening until manual stop!
       if (isRecordingVoice && !voiceManualStop) {
         setTimeout(() => {
-          if (isRecordingVoice && !voiceManualStop) {
+          if (mySession === voiceSessionId && isRecordingVoice && !voiceManualStop) {
             startContinuousSpeechSession(SpeechRec);
           }
         }, 120);
@@ -4273,12 +4302,13 @@ function toggleVoiceInput() {
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
 
-  if (isIOS && getGeminiKey()) {
+  if (isIOS && getGeminiKey() && !isForceBackupEnabled()) {
     startMediaRecorderFallback();
     return;
   }
 
   if (SpeechRec) {
+    voiceSessionId += 1;
     voiceManualStop = false;
     voiceBaseText = elAiInput ? elAiInput.value.trim() : '';
     voiceCommittedText = '';
