@@ -3140,10 +3140,15 @@ let isRecordingVoice = false;
 
 function setMicVisual(active) {
   isRecordingVoice = active;
-  if (elAiMicBtn) elAiMicBtn.classList.toggle('recording', active);
+  if (elAiMicBtn) {
+    elAiMicBtn.classList.toggle('recording', active);
+    elAiMicBtn.innerHTML = active
+      ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"></rect></svg>'
+      : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><line x1="12" y1="17" x2="12" y2="21"></line><line x1="9" y1="21" x2="15" y2="21"></line></svg>';
+  }
   if (elAiInput) {
     elAiInput.placeholder = active
-      ? 'Écoute en cours... parlez puis rappuyez sur le micro'
+      ? 'Parlez maintenant, puis appuyez sur ■ pour envoyer...'
       : 'Parlez ou écrivez votre question...';
   }
 }
@@ -3152,9 +3157,25 @@ function stopAllVoiceRecording() {
   if (speechRec) {
     try { speechRec.stop(); } catch {}
     speechRec = null;
+    setMicVisual(false);
+    return;
   }
   if (mediaRec && mediaRec.state !== 'inactive') {
-    try { mediaRec.stop(); } catch {}
+    // Do NOT stop mediaStream tracks before onstop fires on iOS Safari, otherwise the audio buffer is lost!
+    setMicVisual(false);
+    try {
+      mediaRec.requestData && mediaRec.requestData();
+    } catch {}
+    try {
+      mediaRec.stop();
+    } catch {
+      if (mediaStream) {
+        mediaStream.getTracks().forEach((t) => t.stop());
+        mediaStream = null;
+      }
+      mediaRec = null;
+    }
+    return;
   }
   if (mediaStream) {
     mediaStream.getTracks().forEach((t) => t.stop());
@@ -3164,7 +3185,10 @@ function stopAllVoiceRecording() {
 }
 
 async function handleVoiceAudioBlob(blob, mimeType) {
-  if (!blob || blob.size < 400) return;
+  if (!blob || blob.size < 200) {
+    showToast('Vocal trop court ou vide : parlez 2 secondes puis appuyez sur ■.', 3500);
+    return;
+  }
   if (!getGeminiKey()) {
     showToast('Ajoutez votre clé dans Clé IA pour envoyer un vocal directement à Gemini.', 3800);
     return;
@@ -3192,7 +3216,7 @@ async function handleVoiceAudioBlob(blob, mimeType) {
       reader.readAsDataURL(blob);
     });
 
-    const cleanMime = (mimeType || blob.type || 'audio/mp4').split(';')[0];
+    const cleanMime = (mimeType || blob.type || 'audio/mp4').split(';')[0] || 'audio/mp4';
     const result = await callGeminiWithHarness('', { base64, mimeType: cleanMime });
     thinking.remove();
     if (result && result.text) {
@@ -3201,7 +3225,7 @@ async function handleVoiceAudioBlob(blob, mimeType) {
       saveAiHistory();
       appendAiMessage('assistant', result.text, result.engine);
     } else {
-      appendAiMessage('assistant', 'Je n\'ai pas réussi à traiter l\'audio. Réessayez ou utilisez la dictée du clavier iPhone.');
+      appendAiMessage('assistant', 'Je n\'ai pas réussi à traiter l\'audio. Vérifiez votre clé Gemini ou utilisez le micro du clavier iPhone.');
     }
   } catch {
     thinking.remove();
@@ -3219,7 +3243,7 @@ async function startMediaRecorderFallback() {
   }
   try {
     mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    const preferred = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'];
+    const preferred = ['audio/mp4', 'audio/aac', 'audio/webm;codecs=opus', 'audio/webm'];
     const mimeType = preferred.find((m) => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
     audioChunks = [];
     mediaRec = mimeType ? new MediaRecorder(mediaStream, { mimeType }) : new MediaRecorder(mediaStream);
@@ -3227,22 +3251,22 @@ async function startMediaRecorderFallback() {
       if (ev.data && ev.data.size > 0) audioChunks.push(ev.data);
     };
     mediaRec.onstop = () => {
-      const blob = new Blob(audioChunks, { type: mimeType || 'audio/mp4' });
-      const usedMime = mimeType || blob.type || 'audio/mp4';
+      const finalType = mimeType || (audioChunks[0] && audioChunks[0].type) || 'audio/mp4';
+      const blob = new Blob(audioChunks, { type: finalType });
       if (mediaStream) {
         mediaStream.getTracks().forEach((t) => t.stop());
         mediaStream = null;
       }
       mediaRec = null;
       setMicVisual(false);
-      handleVoiceAudioBlob(blob, usedMime);
+      handleVoiceAudioBlob(blob, finalType);
     };
-    mediaRec.start();
+    mediaRec.start(250);
     setMicVisual(true);
-    showToast('Enregistrement vocal... parlez puis rappuyez sur le micro pour envoyer.', 2800);
+    showToast('Micro actif : parlez puis appuyez sur le carré rouge pour envoyer.', 2800);
   } catch {
     setMicVisual(false);
-    showToast('Accès micro refusé. Autorisez le micro dans Safari ou utilisez la dictée du clavier.', 3600);
+    showToast('Accès micro refusé. Autorisez le micro dans Safari ou utilisez le micro du clavier.', 3600);
   }
 }
 
@@ -3252,12 +3276,11 @@ function toggleVoiceInput() {
     return;
   }
 
-  // On standalone iOS PWA or when Gemini key is active, MediaRecorder -> Gemini native audio is rock-solid;
-  // On standard browser with SpeechRecognition, use live French speech-to-text first, falling back to MediaRecorder!
-  const isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+  // On iPhone/iPad (Safari or Home-Screen PWA), MediaRecorder -> Gemini native audio is far more reliable than webkitSpeechRecognition!
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
 
-  if (isStandalone && getGeminiKey()) {
+  if (isIOS && getGeminiKey()) {
     startMediaRecorderFallback();
     return;
   }
