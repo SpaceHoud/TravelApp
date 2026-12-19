@@ -2916,7 +2916,7 @@ function appendAiMessage(role, rawText, engineLabel) {
         <span class="ai-place-card-go">Voir →</span>
       `;
       card.addEventListener('click', () => {
-        if (window.innerWidth <= 820) toggleAiPanel(false);
+        toggleAiPanel(false);
         selectPlace(place);
       });
       cardsBox.appendChild(card);
@@ -2930,7 +2930,7 @@ function appendAiMessage(role, rawText, engineLabel) {
       fitBtn.addEventListener('click', () => {
         const bounds = new maplibregl.LngLatBounds();
         citedPlaces.forEach((p) => bounds.extend(p.coords));
-        if (window.innerWidth <= 820) toggleAiPanel(false);
+        toggleAiPanel(false);
         map.fitBounds(bounds, {
           padding: { top: 80, bottom: 80, left: window.innerWidth > 820 ? 410 : 35, right: 50 },
           maxZoom: 15.2,
