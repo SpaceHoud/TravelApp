@@ -2622,13 +2622,16 @@ function renderAiModelDropdown() {
 function scoreGeminiModelId(id) {
   const s = id.toLowerCase();
   if (s === 'gemini-3.5-flash-lite') return 1000;
-  if (s === 'gemini-flash-lite-latest') return 950;
-  if (s === 'gemini-3.5-flash') return 900;
-  if (s === 'gemini-flash-latest') return 880;
-  if (s === 'gemini-pro-latest') return 840;
+  if (s === 'gemini-flash-lite-latest') return 960;
+  if (s === 'gemini-3.8-flash') return 940;
+  if (s === 'gemini-3.7-flash') return 930;
+  if (s === 'gemini-3.5-flash') return 920;
+  if (s === 'gemini-flash-latest') return 900;
+  if (s === 'gemini-pro-latest') return 870;
+  if (s === 'gemini-3.1-pro-preview') return 860;
   const verMatch = s.match(/gemini-(\d+)(?:\.(\d+))?/);
   const verScore = verMatch ? Number(verMatch[1]) * 100 + Number(verMatch[2] || 0) * 10 : 0;
-  const fastBonus = s.includes('flash-lite') ? 45 : s.includes('flash') ? 35 : s.includes('pro') ? 25 : 0;
+  const fastBonus = s.includes('flash-lite') ? 45 : s.includes('flash') ? 35 : s.includes('pro') ? 25 : 20;
   const previewPenalty = s.includes('preview') || s.includes('exp') ? -12 : 0;
   return verScore + fastBonus + previewPenalty;
 }
@@ -2655,7 +2658,7 @@ async function fetchAvailableModelsForKey(key, force = false) {
       });
       if (res.ok) {
         const data = await res.json();
-        const skipRe = /tts|image|imagen|nano-banana|transcribe|embedding|veo|aqa|customtools|omni|gemma|robotics|computer-use|learnlm/i;
+        const skipRe = /tts|image|imagen|nano-banana|transcribe|embedding|veo|lyria|aqa|customtools|omni|gemma|robotics|computer-use|learnlm/i;
         models = (data.models || [])
           .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
           .map((m) => ({
@@ -2836,14 +2839,29 @@ function getEffectiveUserCoords() {
   };
 }
 
-function findMentionedAnchorPlace(userQuery, cityPlaces) {
-  const q = String(userQuery || '')
+function normalizeAnchorText(raw) {
+  return String(raw || '')
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\bmusee\b/g, 'museum')
+    .replace(/\btour\b/g, 'tower')
+    .replace(/\bjardin\b/g, 'garden')
+    .replace(/\bmosquee\b/g, 'mosque')
+    .replace(/\bmarche\b/g, 'market')
+    .replace(/\bparc\b/g, 'park')
+    .replace(/\bpalais\b/g, 'palace')
+    .replace(/\briviere\b/g, 'river')
+    .replace(/\bquartier\b/g, 'district')
+    .replace(/\baeroport\b/g, 'airport')
+    .replace(/\bpont\b/g, 'bridge')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+function findMentionedAnchorPlace(userQuery, cityPlaces) {
+  const q = normalizeAnchorText(userQuery);
   if (!q || q.length < 4) return null;
 
   const stopWords = new Set([
@@ -2856,13 +2874,7 @@ function findMentionedAnchorPlace(userQuery, cityPlaces) {
   let best = null;
   let bestScore = 0;
   for (const p of cityPlaces) {
-    const cleanName = String(p.name || '')
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .replace(/[^a-z0-9\s]/g, ' ')
-      .replace(/\s+/g, ' ')
-      .trim();
+    const cleanName = normalizeAnchorText(p.name);
     const core = cleanName.split('(')[0].trim();
     if (core.length >= 5 && q.includes(core)) {
       const score = 100 + core.length;
@@ -2950,14 +2962,73 @@ function getCleanRecentHistory() {
   return cleaned;
 }
 
-async function callGeminiWithHarness(userQuery, audioPayload = null) {
+async function transcribeGeminiAudio(key, audioPayload) {
+  const models = ['gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.5-flash'];
+  const body = {
+    contents: [
+      {
+        role: 'user',
+        parts: [
+          {
+            inlineData: {
+              mimeType: audioPayload.mimeType || 'audio/mp4',
+              data: audioPayload.base64
+            }
+          },
+          {
+            text: 'Transcris mot pour mot en français ce message vocal. Réponds UNIQUEMENT par la transcription exacte, sans guillemets ni commentaire.'
+          }
+        ]
+      }
+    ],
+    generationConfig: { temperature: 0, maxOutputTokens: 300 }
+  };
+  for (const m of models) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(key)}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+        signal: controller.signal
+      });
+      clearTimeout(timer);
+      if (!res.ok) continue;
+      const data = await res.json();
+      const tx =
+        data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts
+          ? data.candidates[0].content.parts.filter((p) => !p.thought && p.text).map((p) => p.text).join('').trim()
+          : '';
+      if (tx) return tx.replace(/^["«]|["»]$/g, '').trim();
+    } catch {
+      clearTimeout(timer);
+    }
+  }
+  return '';
+}
+
+async function callGeminiWithHarness(userQuery, audioPayload = null, onTranscript = null) {
   const key = getGeminiKey();
   const provider = detectAiProvider(key);
   if (!key || !provider) {
     return { error: 'Aucune clé IA enregistrée. Cliquez sur « Clé IA » en haut pour coller votre clé API.' };
   }
 
-  const { systemPrompt, anchorPlace } = buildCityPlacesContext(userQuery || '');
+  let effectiveQuery = userQuery || '';
+  let transcriptFromAudio = null;
+
+  // Step 1 for iPhone voice: transcribe audio FIRST so anchor-place detection & distances match desktop 100%!
+  if (audioPayload && audioPayload.base64 && (provider.id === 'gemini-vertex' || provider.id === 'gemini-studio')) {
+    const tx = await transcribeGeminiAudio(key, audioPayload);
+    if (tx) {
+      effectiveQuery = tx;
+      transcriptFromAudio = tx;
+      if (typeof onTranscript === 'function') onTranscript(tx);
+    }
+  }
+
+  const { systemPrompt, anchorPlace } = buildCityPlacesContext(effectiveQuery);
   const recentHistory = getCleanRecentHistory();
   const chosenModel = getSelectedAiModel();
   let lastError = '';
@@ -2990,7 +3061,7 @@ async function callGeminiWithHarness(userQuery, audioPayload = null) {
     }));
 
     const userParts = [];
-    if (audioPayload && audioPayload.base64) {
+    if (!effectiveQuery && audioPayload && audioPayload.base64) {
       userParts.push({
         inlineData: {
           mimeType: audioPayload.mimeType || 'audio/mp4',
@@ -3001,7 +3072,7 @@ async function callGeminiWithHarness(userQuery, audioPayload = null) {
         text: 'Écoute cet audio en français. Commence OBLIGATOIREMENT ta réponse par une première ligne exactement au format "TRANSCRIPTION: <ce que l\'utilisateur a dit mot pour mot>", puis fais un saut de ligne et réponds directement à la demande en respectant strictement la liste TravelApp et les identifiants [[id]].'
       });
     } else {
-      userParts.push({ text: userQuery });
+      userParts.push({ text: effectiveQuery });
     }
     recentTurns.push({ role: 'user', parts: userParts });
 
@@ -3009,14 +3080,15 @@ async function callGeminiWithHarness(userQuery, audioPayload = null) {
       const endpoint = att.host === 'aiplatform'
         ? `https://aiplatform.googleapis.com/v1/publishers/google/models/${att.model}:generateContent?key=${encodeURIComponent(key)}`
         : `https://generativelanguage.googleapis.com/v1beta/models/${att.model}:generateContent?key=${encodeURIComponent(key)}`;
+      const isHeavyModel = /pro|gemini-4/i.test(att.model);
       const body = {
         systemInstruction: { parts: [{ text: systemPrompt }] },
         contents: recentTurns,
-        generationConfig: { temperature: 0.4, maxOutputTokens: 1600 }
+        generationConfig: { temperature: 0.4, maxOutputTokens: isHeavyModel ? 2400 : 1600 }
       };
 
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 25000);
+      const timer = setTimeout(() => controller.abort(), isHeavyModel ? 35000 : 25000);
       try {
         const res = await fetch(endpoint, {
           method: 'POST',
@@ -3046,9 +3118,9 @@ async function callGeminiWithHarness(userQuery, audioPayload = null) {
                 .trim()
             : '';
         if (rawOut) {
-          let transcript = null;
+          let transcript = transcriptFromAudio;
           let text = rawOut;
-          if (audioPayload && audioPayload.base64) {
+          if (!transcript && audioPayload && audioPayload.base64) {
             const mTx = rawOut.match(/^TRANSCRIPTION\s*:\s*([^\n]+)\n+([\s\S]*)$/i);
             if (mTx) {
               transcript = mTx[1].trim().replace(/^["«]|["»]$/g, '');
@@ -3061,14 +3133,13 @@ async function callGeminiWithHarness(userQuery, audioPayload = null) {
         lastError = 'Réponse vide du modèle.';
       } catch (err) {
         clearTimeout(timer);
-        lastError = err && err.name === 'AbortError' ? 'Délai dépassé (25s).' : 'Erreur réseau lors de l\'appel API.';
+        lastError = err && err.name === 'AbortError' ? 'Délai dépassé.' : 'Erreur réseau lors de l\'appel API.';
       }
     }
     return { error: `Impossible de joindre l'IA : ${lastError || 'vérifiez votre clé IA et votre connexion.'}` };
   }
 
   // If audio was recorded for non-Gemini provider, transcribe via OpenAI/Groq Whisper first
-  let effectiveQuery = userQuery;
   if (audioPayload && audioPayload.blob && (provider.id === 'openai' || provider.id === 'groq')) {
     try {
       const ext = (audioPayload.mimeType || '').includes('webm') ? 'webm' : 'mp4';
@@ -3086,7 +3157,11 @@ async function callGeminiWithHarness(userQuery, audioPayload = null) {
       });
       if (txRes.ok) {
         const txData = await txRes.json();
-        if (txData && txData.text) effectiveQuery = txData.text.trim();
+        if (txData && txData.text) {
+          effectiveQuery = txData.text.trim();
+          transcriptFromAudio = effectiveQuery;
+          if (typeof onTranscript === 'function') onTranscript(effectiveQuery);
+        }
       } else {
         lastError = `Transcription audio HTTP ${txRes.status}`;
       }
@@ -3626,7 +3701,9 @@ async function handleVoiceAudioBlob(blob, mimeType) {
     });
 
     const cleanMime = (mimeType || blob.type || 'audio/mp4').split(';')[0] || 'audio/mp4';
-    const result = await callGeminiWithHarness('', { base64, mimeType: cleanMime, blob });
+    const result = await callGeminiWithHarness('', { base64, mimeType: cleanMime, blob }, (liveTx) => {
+      if (liveTx && lastUserBubble) lastUserBubble.textContent = liveTx;
+    });
     thinking.remove();
     if (result && result.text) {
       const userTextForHistory = result.transcript || '(Message vocal)';
