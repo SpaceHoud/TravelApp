@@ -138,6 +138,7 @@ const elWalk3DBtn = document.getElementById('walk-3d-btn');
 const elWalkHud = document.getElementById('walk-hud');
 const elWalkHudTitle = document.getElementById('walk-hud-title');
 const elWalkHudStrip = document.getElementById('walk-hud-strip');
+const elWalkSimBtn = document.getElementById('walk-sim-btn');
 const elWalkHudExit = document.getElementById('walk-hud-exit');
 const elCatFilters = document.getElementById('category-filters');
 const elShopSubfilters = document.getElementById('shop-subfilters');
@@ -2012,7 +2013,125 @@ function renderWalkHud() {
 }
 
 let compassHandler = null;
+let walkSimTimer = null;
+
+// Realistic street-level demo routes (Nanjing East Rd -> The Bund in Shanghai; Hotel Tirol -> Garosu-gil in Seoul)
+const DEMO_WALK_PATHS = {
+  shanghai: [
+    [121.4744, 31.2348],
+    [121.4765, 31.2353],
+    [121.4792, 31.2359],
+    [121.4820, 31.2366],
+    [121.4852, 31.2374],
+    [121.4882, 31.2381],
+    [121.4903, 31.2386],
+    [121.4906, 31.2412],
+    [121.4908, 31.2435]
+  ],
+  seoul: [
+    [127.0189, 37.5143],
+    [127.0201, 37.5162],
+    [127.0214, 37.5176],
+    [127.0226, 37.5194],
+    [127.0234, 37.5212],
+    [127.0241, 37.5230],
+    [127.0220, 37.5234]
+  ]
+};
+
+function computeBearingDeg(from, to) {
+  const toRad = (d) => (d * Math.PI) / 180;
+  const toDeg = (r) => (r * 180) / Math.PI;
+  const [lng1, lat1] = from;
+  const [lng2, lat2] = to;
+  const dLon = toRad(lng2 - lng1);
+  const y = Math.sin(dLon) * Math.cos(toRad(lat2));
+  const x =
+    Math.cos(toRad(lat1)) * Math.sin(toRad(lat2)) -
+    Math.sin(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.cos(dLon);
+  return (toDeg(Math.atan2(y, x)) + 360) % 360;
+}
+
+function stopWalkSimulation() {
+  if (walkSimTimer !== null) {
+    clearInterval(walkSimTimer);
+    walkSimTimer = null;
+  }
+  if (elWalkSimBtn) {
+    elWalkSimBtn.classList.remove('active');
+    elWalkSimBtn.textContent = 'Simuler';
+  }
+}
+
+function toggleWalkSimulation() {
+  if (walkSimTimer !== null) {
+    stopWalkSimulation();
+    renderWalkHud();
+    return;
+  }
+  const path = DEMO_WALK_PATHS[state.activeCity] || DEMO_WALK_PATHS.shanghai;
+  const samples = [];
+  const stepsPerSeg = 18;
+  for (let i = 0; i < path.length - 1; i++) {
+    const a = path[i];
+    const b = path[i + 1];
+    const brg = computeBearingDeg(a, b);
+    for (let s = 0; s < stepsPerSeg; s++) {
+      const t = s / stepsPerSeg;
+      samples.push({
+        coords: [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t],
+        bearing: brg
+      });
+    }
+  }
+
+  let idx = 0;
+  if (elWalkSimBtn) {
+    elWalkSimBtn.classList.add('active');
+    elWalkSimBtn.textContent = 'Stop';
+  }
+  if (elWalkHudTitle) {
+    elWalkHudTitle.textContent = state.activeCity === 'seoul'
+      ? 'Simulation · Hotel Tirol vers Garosu-gil'
+      : 'Simulation · Nanjing Rd vers The Bund';
+  }
+
+  const stepFn = () => {
+    if (!state.walkMode) {
+      stopWalkSimulation();
+      return;
+    }
+    const cur = samples[idx];
+    state.userLocation = cur.coords;
+    state.userHeading = cur.bearing;
+    state.userLocationSimulated = true;
+    state.nearbyMetroCache.clear();
+    updateUserLocationMarker();
+    map.easeTo({
+      center: cur.coords,
+      zoom: 17.6,
+      pitch: 72,
+      bearing: cur.bearing,
+      duration: 380,
+      easing: (t) => t
+    });
+    if (idx % 3 === 0) {
+      renderWalkHud();
+      if (elWalkHudTitle) {
+        elWalkHudTitle.textContent = state.activeCity === 'seoul'
+          ? 'Simulation · Hotel Tirol vers Garosu-gil'
+          : 'Simulation · Nanjing Rd vers The Bund';
+      }
+    }
+    idx = (idx + 1) % samples.length;
+  };
+
+  stepFn();
+  walkSimTimer = setInterval(stepFn, 380);
+}
+
 function stopWalkMode() {
+  stopWalkSimulation();
   state.walkMode = false;
   if (elWalk3DBtn) elWalk3DBtn.classList.remove('active');
   if (elWalkHud) elWalkHud.classList.add('hidden');
@@ -2301,6 +2420,7 @@ if (elOpenOnlyBtn) {
   });
 }
 if (elWalk3DBtn) elWalk3DBtn.addEventListener('click', toggleWalkMode);
+if (elWalkSimBtn) elWalkSimBtn.addEventListener('click', toggleWalkSimulation);
 if (elWalkHudExit) elWalkHudExit.addEventListener('click', stopWalkMode);
 elNearbyChips.forEach((btn) => {
   btn.addEventListener('click', () => {
