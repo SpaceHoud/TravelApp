@@ -9914,6 +9914,434 @@
       "tiktokUrl": "https://www.tiktok.com/@katsukatsu.paris/video/7679129552332803360",
       "mustDo": false,
       "hours": "12:00-14:30 / 19:00-22:30"
+    },
+    {
+      "id": "paris-holy-burek",
+      "city": "paris",
+      "name": "Holy Burek (Street Food Balkans)",
+      "localName": "66 Rue du Faubourg Poissonnière, Paris 10e",
+      "type": "Burek des Balkans (4,50-8 €)",
+      "category": "food",
+      "neighborhood": "Poissonnière / Gare de l'Est (Paris 10e)",
+      "address": "66 Rue du Faubourg Poissonnière, 75010 Paris",
+      "coords": [
+        2.3489,
+        48.8749
+      ],
+      "price": "4,50-8 € (fromage 6 €, épinards 6,50 €, poulet/veau 8 €)",
+      "practical": "Noté 4.6/5 · Pâte croustillante préparée sous vos yeux · Super rapport qualité/prix",
+      "description": "Première adresse dédiée au vrai burek des Balkans à Paris : pâte fine croustillante et garnitures généreuses à petit prix.",
+      "tags": [
+        "street food",
+        "burek",
+        "pas cher",
+        "végétarien",
+        "paris 10"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@lolacg/video/7629026681440816406",
+      "mustDo": false,
+      "hours": "11:00-21:00"
+    },
+    {
+      "id": "paris-ici-damas",
+      "city": "paris",
+      "name": "Ici Damas (Buffet Syrien à Volonté)",
+      "localName": "4 Rue Dancourt, Paris 18e",
+      "type": "Buffet Syrien à Volonté Halal",
+      "category": "halal",
+      "neighborhood": "Montmartre / Anvers (Paris 18e)",
+      "address": "4 Rue Dancourt, 75018 Paris",
+      "coords": [
+        2.3435,
+        48.8832
+      ],
+      "price": "~22-30 € (buffet à volonté)",
+      "practical": "Buffet syrien à volonté au pied de Montmartre · Mezzés, grillades et desserts orientaux",
+      "description": "Généreux buffet syrien halal à volonté à deux pas d'Anvers et Montmartre.",
+      "tags": [
+        "halal",
+        "syrien",
+        "buffet",
+        "à volonté",
+        "montmartre",
+        "paris 18"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@icidamas18/video/7643413470985178400",
+      "mustDo": false,
+      "hours": "12:00-15:00 / 19:00-23:00"
+    },
+    {
+      "id": "paris-karneo",
+      "city": "paris",
+      "name": "Boucherie Karneo (Halal Paris 11)",
+      "localName": "82 Av. Parmentier, Paris 11e",
+      "type": "Boucherie & Traiteur Halal",
+      "category": "halal",
+      "neighborhood": "Parmentier (Paris 11e)",
+      "address": "82 Avenue Parmentier, 75011 Paris",
+      "coords": [
+        2.3746,
+        48.8659
+      ],
+      "price": "~14-26 €",
+      "practical": "Viandes sélectionnées halal avenue Parmentier",
+      "description": "Boucherie et adresse viande halal très recommandée dans le 11e arrondissement.",
+      "tags": [
+        "halal",
+        "viande",
+        "boucherie",
+        "parmentier",
+        "paris 11"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@lecarnet_/video/7629306093918850326",
+      "mustDo": false,
+      "hours": "10:00-20:30"
+    },
+    {
+      "id": "paris-bises-nouilles",
+      "city": "paris",
+      "name": "Bises Nouilles (Tibétain Halal)",
+      "localName": "4 Rue Civiale (10e) & 61 Rue de Belleville (19e)",
+      "type": "Nouilles Fraîches Tibétaines Halal",
+      "category": "halal",
+      "neighborhood": "Belleville (Paris 10e / 19e)",
+      "address": "4 Rue Civiale, 75010 Paris (et 61 Rue de Belleville, 75019)",
+      "coords": [
+        2.3755,
+        48.8719
+      ],
+      "price": "~12-18 €",
+      "practical": "Boeuf, poulet et agneau halal · Ouvert tous les jours en continu 10h40-23h · Tél : 09 82 68 76 76",
+      "description": "Restaurant tibétain généreux spécialisé dans les nouilles fraîches faites maison avec viandes halal.",
+      "tags": [
+        "halal",
+        "nouilles",
+        "tibétain",
+        "belleville",
+        "paris 10"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@gyalnam2/video/7598511123935038742",
+      "mustDo": false,
+      "hours": "10:40-23:00"
+    },
+    {
+      "id": "paris-casa-rosa",
+      "city": "paris",
+      "name": "Casa Rosa (Italien Floral)",
+      "localName": "210 Bd Macdonald, Paris 19e",
+      "type": "Restaurant Italien & Cocktails",
+      "category": "food",
+      "neighborhood": "Rosa Parks / Macdonald (Paris 19e)",
+      "address": "210 Boulevard Macdonald, 75019 Paris",
+      "coords": [
+        2.3748,
+        48.8981
+      ],
+      "price": "~17-25 € (Lasagnes 17 €, Pizzas 18-19 €, Tiramisu pistache 12 €)",
+      "practical": "Décor floral très photogénique · Mocktails 11 € · Tiramisu pistache très apprécié",
+      "description": "Restaurant italien au décor fleuri dans le 19e, apprécié pour ses lasagnes, pizzas et tiramisu pistache.",
+      "tags": [
+        "italien",
+        "pizza",
+        "pâtes",
+        "tiramisu",
+        "paris 19"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@ayfah.f/video/7578304759518563606",
+      "mustDo": false,
+      "hours": "12:00-15:00 / 19:00-23:00"
+    },
+    {
+      "id": "paris-joayo-13",
+      "city": "paris",
+      "name": "Joayo 13 (Coréen Halal)",
+      "localName": "Joayo · Paris 13e",
+      "type": "Restaurant Coréen Halal",
+      "category": "halal",
+      "neighborhood": "Paris 13e (Quartier Asiatique)",
+      "address": "Paris 13e (Joayo 13)",
+      "coords": [
+        2.3612,
+        48.8265
+      ],
+      "price": "~16-26 €",
+      "practical": "Coréen halal très savoureux · Ne pas manquer leurs desserts coréens",
+      "description": "L'une des meilleures adresses coréennes halal du 13e arrondissement, réputée pour ses plats riches en saveurs et ses desserts.",
+      "tags": [
+        "halal",
+        "coréen",
+        "desserts",
+        "paris 13"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@themoroccanfa/photo/7574218616426499346",
+      "mustDo": false,
+      "hours": "12:00-14:30 / 18:30-22:30"
+    },
+    {
+      "id": "paris-genki",
+      "city": "paris",
+      "name": "Genki (Salon de Thé Japonais)",
+      "localName": "23 Rue Dauphine, Paris 6e",
+      "type": "Salon de Thé & Pâtisseries Japonaises",
+      "category": "cafe",
+      "neighborhood": "Odéon / Pont Neuf (Paris 6e)",
+      "address": "23 Rue Dauphine, 75006 Paris",
+      "coords": [
+        2.3402,
+        48.8557
+      ],
+      "price": "~6-14 €",
+      "practical": "Juste en face de la Brasserie Le Nesle · Parfait pour un goûter matcha / pâtisseries douces",
+      "description": "Salon de thé japonais plein de douceur rue Dauphine pour un teatime raffiné.",
+      "tags": [
+        "café",
+        "salon de thé",
+        "japonais",
+        "matcha",
+        "odéon",
+        "paris 6"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@genki_paris/video/7579769988186131734",
+      "mustDo": false,
+      "hours": "11:00-19:30"
+    },
+    {
+      "id": "paris-bacha-coffee",
+      "city": "paris",
+      "name": "Bacha Coffee (Champs-Élysées)",
+      "localName": "26 Av. des Champs-Élysées, Paris 8e",
+      "type": "Maison de Café Marocaine de Luxe",
+      "category": "cafe",
+      "neighborhood": "Champs-Élysées (Paris 8e)",
+      "address": "26 Avenue des Champs-Élysées, 75008 Paris",
+      "coords": [
+        2.3095,
+        48.8693
+      ],
+      "price": "~12-28 €",
+      "practical": "Prévoir un peu d'attente · Coups de coeur : chocolat chaud Sahara et tarte Tatin + sorbet citron gingembre",
+      "description": "La légendaire maison de café de Marrakech installée sur les Champs-Élysées dans un décor somptueux.",
+      "tags": [
+        "café",
+        "goûter",
+        "marocain",
+        "chocolat chaud",
+        "champs-élysées",
+        "paris 8"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@shesaidyas/video/7589697246636035350",
+      "mustDo": true,
+      "hours": "09:30-21:00"
+    },
+    {
+      "id": "paris-sokcho-wagyu",
+      "city": "paris",
+      "name": "Sokcho (BBQ Japonais Wagyu 100 % Halal)",
+      "localName": "6 Rue d'Antin, Paris 2e",
+      "type": "Wagyu BBQ Japonais 100 % Halal",
+      "category": "halal",
+      "neighborhood": "Opéra (Paris 2e)",
+      "address": "6 Rue d'Antin, 75002 Paris",
+      "coords": [
+        2.3324,
+        48.8682
+      ],
+      "price": "~22-38 € (Wagyu dès moins de 25 €)",
+      "practical": "100 % Halal · Wagyu japonais ou australien + fruits de mer (Saint-Jacques) · Tout fait maison",
+      "description": "Le premier barbecue japonais Wagyu 100 % halal de France près d'Opéra, tout fait maison.",
+      "tags": [
+        "halal",
+        "wagyu",
+        "japonais",
+        "bbq",
+        "fruits de mer",
+        "opéra",
+        "paris 2"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@onmangequoi.fr/video/7592317492433833238",
+      "mustDo": true,
+      "hours": "12:00-14:00 / 18:30-22:30"
+    },
+    {
+      "id": "paris-hoso-basque",
+      "city": "paris",
+      "name": "Hoso Basque (Cheesecake Japonais)",
+      "localName": "44 Rue Saint-Antoine, Paris 4e",
+      "type": "Coffee Shop & Cheesecake Basque Japonais",
+      "category": "cafe",
+      "neighborhood": "Le Marais / Saint-Paul (Paris 4e)",
+      "address": "44 Rue Saint-Antoine, 75004 Paris",
+      "coords": [
+        2.3638,
+        48.8542
+      ],
+      "price": "5,50-7,90 €",
+      "practical": "Cheesecakes basques japonais ultra crémeux (nature, matcha...) au coeur du Marais",
+      "description": "Coffee shop spécialisé dans les cheesecakes basques à la japonaise et boissons matcha dans le Marais.",
+      "tags": [
+        "café",
+        "cheesecake",
+        "japonais",
+        "matcha",
+        "marais",
+        "paris 4"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@resto.halal/video/7575116727999155478",
+      "mustDo": false,
+      "hours": "11:00-20:00"
+    },
+    {
+      "id": "paris-coffee-arts",
+      "city": "paris",
+      "name": "Coffee Arts Paris (Café & Poterie)",
+      "localName": "25 Bd du Temple, Paris 3e",
+      "type": "Coffee Shop & Atelier Poterie",
+      "category": "cafe",
+      "neighborhood": "République / Filles du Calvaire (Paris 3e)",
+      "address": "25 Boulevard du Temple, 75003 Paris",
+      "coords": [
+        2.3666,
+        48.8648
+      ],
+      "price": "~6-16 €",
+      "practical": "Grand espace lumineux · Café tiramisu, matcha tiramisu, sandwichs & ateliers poterie / peinture",
+      "description": "Nouveau coffee shop créatif où déguster un café ou matcha tiramisu tout en faisant de la poterie.",
+      "tags": [
+        "café",
+        "poterie",
+        "atelier",
+        "matcha",
+        "tiramisu",
+        "paris 3"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@alitalk__/video/7588208526091177238",
+      "mustDo": false,
+      "hours": "10:00-20:00"
+    },
+    {
+      "id": "paris-pocha-montparnasse",
+      "city": "paris",
+      "name": "Pocha (Street Food Coréenne Halal)",
+      "localName": "82 Bd du Montparnasse, Paris 14e",
+      "type": "Street Food Coréenne Halal",
+      "category": "halal",
+      "neighborhood": "Montparnasse (Paris 14e)",
+      "address": "82 Boulevard du Montparnasse, 75014 Paris",
+      "coords": [
+        2.3264,
+        48.8427
+      ],
+      "price": "~10-20 € (Menu midi 13,90-15,90 €)",
+      "practical": "Halal · À tester : Cheese Mandu, Cheese Rabokki et plats à partager (34-36 €)",
+      "description": "Ambiance street-food coréenne halal en plein Montparnasse avec mandus, rabokki au fromage et formules midi.",
+      "tags": [
+        "halal",
+        "coréen",
+        "street food",
+        "rabokki",
+        "montparnasse",
+        "paris 14"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@resto.halal/video/7585515336842153238",
+      "mustDo": false,
+      "hours": "11:45-15:00 / 18:30-22:30"
+    },
+    {
+      "id": "paris-crumbles",
+      "city": "paris",
+      "name": "Crumbles (1er Bar à Crumbles de Paris)",
+      "localName": "3 Rue Pierre Fontaine, Paris 9e",
+      "type": "Bar à Crumbles Maison",
+      "category": "cafe",
+      "neighborhood": "Pigalle (Paris 9e)",
+      "address": "3 Rue Pierre Fontaine, 75009 Paris",
+      "coords": [
+        2.3361,
+        48.8814
+      ],
+      "price": "6-8 € (Boissons 2-6 €)",
+      "practical": "100 % fait maison, fruits français de saison · Options vegan & sans gluten · Métro Pigalle",
+      "description": "Le tout premier bar à crumbles de Paris près de Pigalle : crumbles chauds de saison ultra réconfortants.",
+      "tags": [
+        "café",
+        "dessert",
+        "crumble",
+        "vegan",
+        "pigalle",
+        "paris 9"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@sortiesparis/video/7583377093883366678",
+      "mustDo": false,
+      "hours": "12:00-21:00"
+    },
+    {
+      "id": "paris-bcbg-gourmet",
+      "city": "paris",
+      "name": "BCBG Gourmet (Brunch & Burgers 100 % Halal)",
+      "localName": "96 Bd de Grenelle, Paris 15e",
+      "type": "Brunch & Burger Gourmet 100 % Halal",
+      "category": "halal",
+      "neighborhood": "La Motte-Picquet / Tour Eiffel (Paris 15e)",
+      "address": "96 Boulevard de Grenelle, 75015 Paris",
+      "coords": [
+        2.2974,
+        48.8501
+      ],
+      "price": "~18-30 €",
+      "practical": "100 % Halal · Burger truffe, effiloché de boeuf, bavette échalote, BCBG fries, cheesecake pistache · Sam 12h-23h, Dim 11h-23h",
+      "description": "Restaurant brunch et burgers gourmets 100 % halal dans le 15e arrondissement à deux pas de la Tour Eiffel.",
+      "tags": [
+        "halal",
+        "brunch",
+        "burger",
+        "truffe",
+        "paris 15"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@bcbg.gourmet/video/7579311829835336982",
+      "mustDo": false,
+      "hours": "12:00-15:00 / 18:00-23:00"
+    },
+    {
+      "id": "paris-yup-thai",
+      "city": "paris",
+      "name": "Yup Thai (Malaisien & Thaï Halal)",
+      "localName": "13 Rue Léon Frot, Paris 11e",
+      "type": "Malaisien & Thaïlandais Halal",
+      "category": "halal",
+      "neighborhood": "Charonne / Voltaire (Paris 11e)",
+      "address": "13 Rue Léon Frot, 75011 Paris",
+      "coords": [
+        2.3834,
+        48.8547
+      ],
+      "price": "10-13 €",
+      "practical": "Halal · Cuisine malaisienne & thaï très abordable (10-13 €) dans le 11e",
+      "description": "Belle adresse halal pas chère de cuisine malaisienne et thaïlandaise dans le 11e arrondissement.",
+      "tags": [
+        "halal",
+        "malaisien",
+        "thaï",
+        "pas cher",
+        "paris 11"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@resto.halal/video/7572157733378493718",
+      "mustDo": false,
+      "hours": "11:45-15:00 / 18:30-22:30"
     }
   ]
 }
