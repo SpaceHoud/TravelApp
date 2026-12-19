@@ -7977,6 +7977,34 @@
       "day": null,
       "tiktokUrl": "",
       "hours": "10:00-21:00"
+    },
+    {
+      "id": "sh-leyas-halal-xintiandi",
+      "city": "shanghai",
+      "name": "Leyas (Libanais / Moyen-Orient Halal)",
+      "localName": "Leyas · 上海市黄浦区太仓路181弄18号新天地",
+      "type": "Restaurant Halal Moderne",
+      "category": "halal",
+      "neighborhood": "Xintiandi (Huangpu)",
+      "address": "No. 18, Lane 181 Taicang Road, Xintiandi, Huangpu District, Shanghai",
+      "coords": [
+        121.4748,
+        31.2217
+      ],
+      "hours": "11:30-22:30",
+      "price": "~150-240 ¥/pers (~19-30 €)",
+      "practical": "Superbe maison Shikumen en plein Xintiandi (par le chef libanais d'Eli Falafel). Mezzés, grillades, agneau confit, falafels.",
+      "description": "Restaurant libanais et moyen-oriental moderne halal installé dans une maison traditionnelle Shikumen à Xintiandi.",
+      "tags": [
+        "halal",
+        "libanais",
+        "xintiandi",
+        "grillades",
+        "leyas"
+      ],
+      "mustDo": false,
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@aishainchina/photo/7693955890457726216"
     }
   ]
 }
