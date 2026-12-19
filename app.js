@@ -2919,18 +2919,84 @@ function detectRequestedCategories(userQuery) {
   return cats;
 }
 
+function crossesHuangpuRiver(coordsA, coordsB) {
+  if (state.activeCity !== 'shanghai') return false;
+  // Approximate Huangpu River centerline in central Shanghai (Bund / Lujiazui / Expo)
+  const isPudong = ([lon, lat]) => {
+    const riverLon = lat >= 31.22 ? 121.4945 : 121.4945 - (31.22 - lat) * 0.45;
+    return lon > riverLon;
+  };
+  return isPudong(coordsA) !== isPudong(coordsB);
+}
+
+function computeTravelSummary(originCoords, place) {
+  const km = haversineKm(originCoords, place.coords);
+  const crossesRiver = crossesHuangpuRiver(originCoords, place.coords);
+  const roadKm = km * (crossesRiver ? 1.85 : 1.3);
+  const isSeoul = state.activeCity === 'seoul';
+  const carLabel = isSeoul ? 'Taxi' : 'Didi';
+  const carMin = Math.max(5, Math.round((roadKm / 24) * 60 + (crossesRiver ? 6 : 3)));
+  const carRaw = isSeoul
+    ? Math.max(4800, Math.round((4800 + Math.max(0, roadKm - 1.6) * 1050) / 500) * 500)
+    : Math.max(16, Math.round(14 + Math.max(0, roadKm - 3) * 2.5));
+  const carLocal = isSeoul ? `~${carRaw.toLocaleString('fr-FR')} ₩` : `~${carRaw} ¥`;
+  const carEur = formatEurRange(carRaw, null, isSeoul ? 'KRW' : 'CNY');
+
+  const walkMin = crossesRiver ? null : Math.max(1, Math.round(((km * 1.28) / 4.5) * 60));
+
+  let metroMin = null;
+  let metroLines = '';
+  try {
+    const mRes = computeMetroRoute({ id: 'ai-origin', coords: originCoords }, place);
+    if (mRes && mRes.totalMin && !mRes.outOfMetroArea) {
+      metroMin = Math.round(mRes.totalMin);
+      if (Array.isArray(mRes.segments) && mRes.segments.length) {
+        metroLines = Array.from(new Set(mRes.segments.map((s) => s.lineId))).join('->');
+      }
+    }
+  } catch {}
+
+  const parts = [];
+  if (walkMin !== null) {
+    parts.push(`~${walkMin} min à pied`);
+  } else {
+    parts.push('fleuve Huangpu à traverser (ferry 2 ¥ ~10 min ou métro)');
+  }
+  if (metroMin !== null) {
+    parts.push(`~${metroMin} min métro${metroLines ? ` (${metroLines})` : ''}`);
+  }
+  parts.push(`~${carMin} min ${carLabel} (${carLocal} / ${carEur})`);
+
+  const bestRealMin = Math.min(
+    walkMin !== null ? walkMin : 999,
+    metroMin !== null ? metroMin : 999,
+    carMin
+  );
+
+  return { km, crossesRiver, walkMin, metroMin, carMin, bestRealMin, summary: parts.join(' | ') };
+}
+
+function detectRequestedTravelMode(userQuery) {
+  const q = normalizeAnchorText(userQuery);
+  if (/a pied|en marchant|marcher|sans metro|sans voiture/.test(q)) return 'walk';
+  if (/en metro|metro|ligne/.test(q)) return 'metro';
+  if (/voiture|didi|taxi|uber|en taxi/.test(q)) return 'car';
+  return 'auto';
+}
+
 function buildCityPlacesContext(userQuery) {
   const cityPlaces = getCityPlaces();
   const ref = getEffectiveUserCoords();
   const anchorPlace = findMentionedAnchorPlace(userQuery, cityPlaces);
   const originCoords = anchorPlace ? anchorPlace.coords : ref.coords;
+  const reqMode = detectRequestedTravelMode(userQuery);
 
   // Send ALL places of the active city (strictly active city only, never the other city)
   const list = cityPlaces
     .map((p) => ({ p, km: haversineKm(originCoords, p.coords) }))
     .sort((a, b) => a.km - b.km);
 
-  const formatLine = ({ p, km }) => {
+  const formatCompactLine = ({ p, km }) => {
     const st = getPlaceOpenStatus(p);
     const openTxt = st ? st.label : 'Horaires variables';
     const distTxt = km < 1 ? `${Math.round(km * 1000)}m` : `${km.toFixed(1)}km`;
@@ -2940,19 +3006,42 @@ function buildCityPlacesContext(userQuery) {
     return `- [[${p.id}]] ${p.name} | ${p.category} (${p.type}) | ${p.neighborhood || ''} | ${distTxt} | ${openTxt} (${p.hours || ''})${priceShort ? ` | ${priceShort}` : ''}${styles}${must}`;
   };
 
-  const lines = list.map(formatLine);
+  const lines = list.map(formatCompactLine);
   const reqCats = detectRequestedCategories(userQuery);
-  const topMatching = reqCats.size
-    ? list.filter(({ p }) => reqCats.has(p.category)).slice(0, 10).map(formatLine)
-    : [];
+  const candidates = (reqCats.size ? list.filter(({ p }) => reqCats.has(p.category)) : list).slice(0, 18);
+
+  // Enrich the top candidates with REAL travel times (walk + real Dijkstra metro + Didi/Taxi + river check)
+  const enrichedTop = candidates
+    .map(({ p }) => ({ p, tr: computeTravelSummary(originCoords, p) }))
+    .sort((a, b) => {
+      if (reqMode === 'walk') {
+        const aw = a.tr.walkMin !== null ? a.tr.walkMin : 200 + (a.tr.metroMin || a.tr.carMin);
+        const bw = b.tr.walkMin !== null ? b.tr.walkMin : 200 + (b.tr.metroMin || b.tr.carMin);
+        return aw - bw;
+      }
+      if (reqMode === 'metro') {
+        return (a.tr.metroMin || 999) - (b.tr.metroMin || 999);
+      }
+      if (reqMode === 'car') {
+        return a.tr.carMin - b.tr.carMin;
+      }
+      return a.tr.bestRealMin - b.tr.bestRealMin;
+    })
+    .slice(0, 10)
+    .map(({ p, tr }) => {
+      const st = getPlaceOpenStatus(p);
+      const openTxt = st ? st.label : 'Horaires variables';
+      const priceShort = getShortEurPrice(p.price || '');
+      return `- [[${p.id}]] ${p.name} | ${p.category} (${p.type}) | ${p.neighborhood || ''} | TRAJET RÉEL : ${tr.summary} | ${openTxt} (${p.hours || ''})${priceShort ? ` | ${priceShort}` : ''}`;
+    });
 
   const cityName = state.activeCity === 'seoul' ? 'Séoul (Corée du Sud)' : 'Shanghai (Chine)';
   const localTime = getCityLocalTimeStr(state.activeCity);
   const nearestSt = findNearestStations(originCoords, 1)[0];
   const metroNote = nearestSt ? `Station métro la plus proche : ${nearestSt.name} (${nearestSt.lines.join('/')}, ~${nearestSt.walkMin} min à pied).` : '';
   const originDesc = anchorPlace
-    ? `Point de référence détecté dans la question : ${anchorPlace.name} (${anchorPlace.neighborhood || ''}) [${anchorPlace.coords[1].toFixed(4)}, ${anchorPlace.coords[0].toFixed(4)}]. Toutes les distances ci-dessous sont calculées depuis CET endroit.`
-    : `Position actuelle : ${ref.label} [${ref.coords[1].toFixed(4)}, ${ref.coords[0].toFixed(4)}]. Toutes les distances ci-dessous sont calculées depuis cette position.`;
+    ? `Point de référence détecté dans la question : ${anchorPlace.name} (${anchorPlace.neighborhood || ''}) [${anchorPlace.coords[1].toFixed(4)}, ${anchorPlace.coords[0].toFixed(4)}]. Tous les trajets ci-dessous sont calculés depuis CET endroit.`
+    : `Position actuelle : ${ref.label} [${ref.coords[1].toFixed(4)}, ${ref.coords[0].toFixed(4)}]. Tous les trajets ci-dessous sont calculés depuis cette position.`;
 
   const systemPrompt = [
     `Tu es l'assistant IA intégré à TravelApp pour un voyageur français actuellement à ${cityName}.`,
@@ -2962,14 +3051,14 @@ function buildCityPlacesContext(userQuery) {
     '1. Propose UNIQUEMENT des lieux issus de la liste TravelApp ci-dessous (ne mentionne aucun lieu hors de cette liste et aucun lieu de l\'autre ville).',
     '2. Cite chaque lieu recommandé avec son identifiant exact entre doubles crochets sous la forme [[id]] (ex: [[amir-muslim]]). L\'appli remplacera [[id]] par son nom et affichera une carte cliquable.',
     '3. Respecte strictement la catégorie demandée (ex: si l\'utilisateur demande un resto halal, propose UNIQUEMENT des lieux de catégorie halal, jamais un musée ou un ferry).',
-    '4. Choisis TOUJOURS les lieux les plus proches en distance réelle (m/km) depuis le point de référence (même s\'ils sont dans le quartier voisin ou de l\'autre côté du fleuve : un resto à 850 m côté Bund est bien plus proche qu\'un resto à 3 km dans le même arrondissement !).',
+    '4. Base-toi sur les TRAJETS RÉELS (temps à pied, métro ou Didi/Taxi) fournis ci-dessous, PAS uniquement à vol d\'oiseau ! Si le fleuve Huangpu est entre les deux (ex: Pudong <-> Bund), précise qu\'il faut prendre le ferry (2 ¥) ou 1 arrêt de métro ou un Didi, et mentionne aussi les options accessibles directement à pied sur la même rive si l\'utilisateur veut marcher.',
     '5. Ignore les anciens lieux d\'une discussion précédente si l\'utilisateur change de secteur ou pose une nouvelle question.',
     '6. Privilégie les lieux actuellement OUVERTS sauf si l\'utilisateur demande pour plus tard. Réponds en français naturel, précis et concis (4 à 8 lignes). N\'utilise JAMAIS de tirets longs.',
-    ...(topMatching.length
-      ? ['', 'LES PLUS PROCHES CORRESPONDANT DIRECTEMENT À LA DEMANDE (prioritaires, triés du plus proche au plus loin) :', ...topMatching]
+    ...(enrichedTop.length
+      ? ['', `TOP 10 LES PLUS RAPIDES D'ACCÈS (triés par temps de trajet réel${reqMode !== 'auto' ? ` : mode ${reqMode}` : ''}) :`, ...enrichedTop]
       : []),
     '',
-    `LISTE COMPLÈTE TRAVELAPP (${cityName}, ${list.length} lieux triés par proximité) :`,
+    `LISTE COMPLÈTE TRAVELAPP (${cityName}, ${list.length} lieux) :`,
     ...lines
   ].join('\n');
 

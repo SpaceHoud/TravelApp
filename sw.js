@@ -1,4 +1,4 @@
-const CACHE_NAME = 'travelapp-data-v20261219s';
+const CACHE_NAME = 'travelapp-data-v20261219t';
 const DATA_ASSETS = [
   './data/places.json',
   './data/zones.json',
@@ -22,13 +22,23 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
-  // Only cache our JSON data offline; always fetch HTML/CSS/JS fresh so iOS Safari never freezes on stale code!
-  if (url.origin !== self.location.origin || !url.pathname.includes('/data/')) return;
+  if (url.origin !== self.location.origin || event.request.method !== 'GET') return;
+
+  // Force fresh network check for HTML/JS/CSS so iPhone PWA never gets stuck on an old cached version
+  if (url.pathname.endsWith('/') || /\.(html|js|css)$/i.test(url.pathname)) {
+    event.respondWith(
+      fetch(event.request, { cache: 'no-cache' }).catch(() => fetch(event.request))
+    );
+    return;
+  }
+
+  // Cache JSON data offline (network-first)
+  if (!url.pathname.includes('/data/')) return;
 
   event.respondWith(
     fetch(event.request)
       .then((res) => {
-        if (res && res.status === 200 && event.request.method === 'GET') {
+        if (res && res.status === 200) {
           const clone = res.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
         }
