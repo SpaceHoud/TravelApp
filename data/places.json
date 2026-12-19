@@ -10342,6 +10342,36 @@
       "tiktokUrl": "https://www.tiktok.com/@resto.halal/video/7572157733378493718",
       "mustDo": false,
       "hours": "11:45-15:00 / 18:30-22:30"
+    },
+    {
+      "id": "seoul-mibbedong",
+      "city": "seoul",
+      "name": "Mibbedong (Nouilles au Saumon · 미쁘동)",
+      "localName": "미쁘동 연남 · 서울특별시 마포구 동교로38길 33-21 2층",
+      "type": "Japonais Poisson & Nouilles au Saumon",
+      "category": "food",
+      "neighborhood": "Yeonnam-dong / Hongdae (Métro Hongik Univ. Sortie 3)",
+      "address": "2F, 33-21 Donggyo-ro 38-gil, Mapo-gu, Seoul",
+      "coords": [
+        126.926189,
+        37.562102
+      ],
+      "price": "~17 000-25 000 ₩ (Nouilles saumon 22 000 ₩, Kaisendon 18 000 ₩)",
+      "practical": "Ouvert tous les jours en continu 11h-22h (dernière commande 21h30) · Très populaire : file d'attente aux heures de pointe (coupe-file Mibbedong Pass dispo) · Poisson & fruits de mer",
+      "description": "Le restaurant viral de Yeonnam-dong célèbre pour ses nouilles de saumon cru dans un bouillon tomate frais avec tempura de crevette, ses sobas au saumon et ses bols de fruits de mer (kaisendon).",
+      "tags": [
+        "saumon",
+        "nouilles",
+        "poisson",
+        "japonais",
+        "kaisendon",
+        "yeonnam",
+        "hongdae"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@margauxrcs/video/7711019373841911072",
+      "mustDo": true,
+      "hours": "11:00-22:00"
     }
   ]
 }
