@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=20261219h" />
+  <link rel="stylesheet" href="./style.css?v=20261219i" />
 </head>
 <body>
   <div id="app">
@@ -285,7 +285,7 @@
           <span id="ai-engine-badge" class="ai-engine-badge">Local</span>
         </div>
         <div class="ai-header-actions">
-          <button id="ai-settings-btn" class="mini-text-btn" title="Configurer la clé Gemini">Clé IA</button>
+          <button id="ai-settings-btn" class="mini-text-btn" title="Configurer votre clé IA">Clé IA</button>
           <button id="ai-clear-btn" class="mini-text-btn" title="Nouvelle discussion">Effacer</button>
           <button id="ai-close-btn" class="icon-btn" aria-label="Fermer l'Assistant">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -296,13 +296,13 @@
         </div>
       </div>
 
-      <!-- Private Gemini API Key Settings (localStorage only, never in Git) -->
+      <!-- Private AI API Key Settings (localStorage only, never in Git) -->
       <div id="ai-settings-box" class="ai-settings-box hidden">
         <p class="ai-settings-note">
-          Votre clé Gemini reste stockée uniquement sur cet appareil (jamais sur GitHub). Compatible clé Google AI Studio ou Vertex Express.
+          Mettez votre clé IA. Elle reste stockée uniquement sur cet appareil, jamais sur GitHub.
         </p>
         <div class="ai-key-row">
-          <input id="ai-key-input" type="password" placeholder="Coller la clé Gemini..." autocomplete="off" spellcheck="false" />
+          <input id="ai-key-input" type="password" placeholder="Mettez votre clé IA..." autocomplete="off" spellcheck="false" />
           <button id="ai-key-save" class="ai-save-btn">Enregistrer</button>
         </div>
         <div class="ai-settings-links">
@@ -342,6 +342,6 @@
   </div>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="./app.js?v=20261219h"></script>
+  <script src="./app.js?v=20261219i"></script>
 </body>
 </html>

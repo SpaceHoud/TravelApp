@@ -2527,15 +2527,26 @@ const aiState = {
   history: [] // [{ role: 'user'|'model', text: string }]
 };
 
-function sanitizeGeminiKey(raw) {
+function sanitizeAiKey(raw) {
   const s = String(raw || '').trim();
-  const match = s.match(/(?:AQ|AIza)[A-Za-z0-9._-]+/);
+  const match = s.match(/(?:AQ\.|AIza|sk-ant-|sk-or-|sk-proj-|sk-|gsk_)[A-Za-z0-9._-]+/);
   return match ? match[0] : s.replace(/\s+/g, '');
+}
+
+function detectAiProvider(key) {
+  if (!key) return null;
+  if (key.startsWith('AQ.')) return { id: 'gemini-vertex', label: 'IA active' };
+  if (key.startsWith('AIza')) return { id: 'gemini-studio', label: 'IA active' };
+  if (key.startsWith('sk-ant-')) return { id: 'anthropic', label: 'IA active' };
+  if (key.startsWith('sk-or-')) return { id: 'openrouter', label: 'IA active' };
+  if (key.startsWith('gsk_')) return { id: 'groq', label: 'IA active' };
+  if (key.startsWith('sk-')) return { id: 'openai', label: 'IA active' };
+  return { id: 'openai', label: 'IA active' };
 }
 
 function getGeminiKey() {
   try {
-    return sanitizeGeminiKey(localStorage.getItem(GEMINI_KEY_STORAGE) || '');
+    return sanitizeAiKey(localStorage.getItem(GEMINI_KEY_STORAGE) || '');
   } catch {
     return '';
   }
@@ -2544,13 +2555,13 @@ function getGeminiKey() {
 function resolveGeminiKeyFromHash() {
   try {
     const hash = window.location.hash || '';
-    const m = hash.match(/gemini=([^&]+)/);
+    const m = hash.match(/(?:key|gemini)=([^&]+)/);
     if (m && m[1]) {
-      const k = sanitizeGeminiKey(decodeURIComponent(m[1]));
+      const k = sanitizeAiKey(decodeURIComponent(m[1]));
       if (k) {
         localStorage.setItem(GEMINI_KEY_STORAGE, k);
         history.replaceState(null, '', window.location.pathname + window.location.search);
-        showToast('Clé Gemini enregistrée sur cet appareil.', 3200);
+        showToast('Clé IA enregistrée sur cet appareil.', 3200);
       }
     }
   } catch {}
@@ -2558,9 +2569,10 @@ function resolveGeminiKeyFromHash() {
 
 function syncAiBadge() {
   const key = getGeminiKey();
+  const provider = detectAiProvider(key);
   if (elAiEngineBadge) {
-    elAiEngineBadge.textContent = key ? 'Gemini' : 'Local';
-    elAiEngineBadge.classList.toggle('gemini', Boolean(key));
+    elAiEngineBadge.textContent = provider ? provider.label : 'Local';
+    elAiEngineBadge.classList.toggle('gemini', Boolean(provider));
   }
   if (elAiKeyInput && document.activeElement !== elAiKeyInput) {
     elAiKeyInput.value = key;
@@ -2687,71 +2699,180 @@ function buildCityPlacesContext(userQuery) {
 
 async function callGeminiWithHarness(userQuery, audioPayload = null) {
   const key = getGeminiKey();
-  if (!key) return null;
+  const provider = detectAiProvider(key);
+  if (!key || !provider) return null;
 
   const { systemPrompt } = buildCityPlacesContext(userQuery || '');
-  const isVertexExpress = key.startsWith('AQ.');
-  const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+  const recentHistory = aiState.history.slice(-6);
 
-  const recentTurns = aiState.history.slice(-6).map((m) => ({
-    role: m.role,
-    parts: [{ text: m.text }]
-  }));
+  // 1. Google Gemini (Vertex Express AQ.* or AI Studio AIza*)
+  if (provider.id === 'gemini-vertex' || provider.id === 'gemini-studio') {
+    const isVertexExpress = provider.id === 'gemini-vertex';
+    const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+    const recentTurns = recentHistory.map((m) => ({
+      role: m.role,
+      parts: [{ text: m.text }]
+    }));
 
-  const userParts = [];
-  if (audioPayload && audioPayload.base64) {
-    userParts.push({
-      inlineData: {
-        mimeType: audioPayload.mimeType || 'audio/mp4',
-        data: audioPayload.base64
-      }
-    });
-    userParts.push({
-      text: 'Écoute cet audio en français et réponds directement à la demande en respectant strictement la liste TravelApp et les identifiants [[id]].'
-    });
-  } else {
-    userParts.push({ text: userQuery });
-  }
-  recentTurns.push({ role: 'user', parts: userParts });
-
-  const body = {
-    systemInstruction: { parts: [{ text: systemPrompt }] },
-    contents: recentTurns,
-    generationConfig: {
-      temperature: 0.45,
-      maxOutputTokens: 520
-    }
-  };
-
-  for (const model of models) {
-    const endpoint = isVertexExpress
-      ? `https://aiplatform.googleapis.com/v1/publishers/google/models/${model}:generateContent?key=${encodeURIComponent(key)}`
-      : `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`;
-
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 14000);
-    try {
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-        signal: controller.signal
+    const userParts = [];
+    if (audioPayload && audioPayload.base64) {
+      userParts.push({
+        inlineData: {
+          mimeType: audioPayload.mimeType || 'audio/mp4',
+          data: audioPayload.base64
+        }
       });
-      clearTimeout(timer);
-      if (!res.ok) continue;
+      userParts.push({
+        text: 'Écoute cet audio en français et réponds directement à la demande en respectant strictement la liste TravelApp et les identifiants [[id]].'
+      });
+    } else {
+      userParts.push({ text: userQuery });
+    }
+    recentTurns.push({ role: 'user', parts: userParts });
+
+    const body = {
+      systemInstruction: { parts: [{ text: systemPrompt }] },
+      contents: recentTurns,
+      generationConfig: { temperature: 0.45, maxOutputTokens: 520 }
+    };
+
+    for (const model of models) {
+      const endpoint = isVertexExpress
+        ? `https://aiplatform.googleapis.com/v1/publishers/google/models/${model}:generateContent?key=${encodeURIComponent(key)}`
+        : `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 14000);
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+        if (!res.ok) continue;
+        const data = await res.json();
+        const text =
+          data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts
+            ? data.candidates[0].content.parts.map((p) => p.text || '').join('').trim()
+            : '';
+        if (text) return { text, engine: 'IA' };
+      } catch {
+        clearTimeout(timer);
+      }
+    }
+    return null;
+  }
+
+  // If audio was recorded for non-Gemini provider, transcribe via OpenAI/Groq Whisper first
+  let effectiveQuery = userQuery;
+  if (audioPayload && audioPayload.blob && (provider.id === 'openai' || provider.id === 'groq')) {
+    try {
+      const ext = (audioPayload.mimeType || '').includes('webm') ? 'webm' : 'mp4';
+      const form = new FormData();
+      form.append('file', audioPayload.blob, `voice.${ext}`);
+      form.append('model', provider.id === 'groq' ? 'whisper-large-v3-turbo' : 'whisper-1');
+      form.append('language', 'fr');
+      const txUrl = provider.id === 'groq'
+        ? 'https://api.groq.com/openai/v1/audio/transcriptions'
+        : 'https://api.openai.com/v1/audio/transcriptions';
+      const txRes = await fetch(txUrl, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${key}` },
+        body: form
+      });
+      if (txRes.ok) {
+        const txData = await txRes.json();
+        if (txData && txData.text) effectiveQuery = txData.text.trim();
+      }
+    } catch {}
+  }
+  if (!effectiveQuery) return null;
+  const activeSystemPrompt = effectiveQuery !== userQuery ? buildCityPlacesContext(effectiveQuery).systemPrompt : systemPrompt;
+
+  // 2. Anthropic Claude (sk-ant-*)
+  if (provider.id === 'anthropic') {
+    const msgs = recentHistory.map((m) => ({
+      role: m.role === 'model' ? 'assistant' : 'user',
+      content: m.text
+    }));
+    msgs.push({ role: 'user', content: effectiveQuery });
+    for (const model of ['claude-haiku-4-5-20251001', 'claude-3-5-haiku-latest']) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 14000);
+      try {
+        const res = await fetch('https://api.anthropic.com/v1/messages', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-api-key': key,
+            'anthropic-version': '2023-06-01',
+            'anthropic-dangerous-direct-browser-access': 'true'
+          },
+          body: JSON.stringify({
+            model,
+            max_tokens: 520,
+            system: activeSystemPrompt,
+            messages: msgs
+          }),
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+        if (!res.ok) continue;
+        const data = await res.json();
+        const text = Array.isArray(data.content) ? data.content.map((c) => c.text || '').join('').trim() : '';
+        if (text) return { text, engine: 'IA' };
+      } catch {
+        clearTimeout(timer);
+      }
+    }
+    return null;
+  }
+
+  // 3. OpenAI / OpenRouter / Groq (OpenAI-compatible Chat Completions)
+  const compatCfg = {
+    openai: { url: 'https://api.openai.com/v1/chat/completions', model: 'gpt-4o-mini' },
+    openrouter: { url: 'https://openrouter.ai/api/v1/chat/completions', model: 'google/gemini-2.5-flash' },
+    groq: { url: 'https://api.groq.com/openai/v1/chat/completions', model: 'llama-3.3-70b-versatile' }
+  }[provider.id] || { url: 'https://api.openai.com/v1/chat/completions', model: 'gpt-4o-mini' };
+
+  const messages = [
+    { role: 'system', content: activeSystemPrompt },
+    ...recentHistory.map((m) => ({
+      role: m.role === 'model' ? 'assistant' : 'user',
+      content: m.text
+    })),
+    { role: 'user', content: effectiveQuery }
+  ];
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 14000);
+  try {
+    const res = await fetch(compatCfg.url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${key}`
+      },
+      body: JSON.stringify({
+        model: compatCfg.model,
+        temperature: 0.45,
+        max_tokens: 520,
+        messages
+      }),
+      signal: controller.signal
+    });
+    clearTimeout(timer);
+    if (res.ok) {
       const data = await res.json();
       const text =
-        data &&
-        data.candidates &&
-        data.candidates[0] &&
-        data.candidates[0].content &&
-        data.candidates[0].content.parts
-          ? data.candidates[0].content.parts.map((p) => p.text || '').join('').trim()
+        data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content
+          ? data.choices[0].message.content.trim()
           : '';
-      if (text) return { text, engine: 'Gemini' };
-    } catch {
-      clearTimeout(timer);
+      if (text) return { text, engine: 'IA' };
     }
+  } catch {
+    clearTimeout(timer);
   }
   return null;
 }
@@ -3004,7 +3125,7 @@ function initAiWelcome() {
   const hasKey = Boolean(getGeminiKey());
   appendAiMessage(
     'assistant',
-    `Bonjour ! Je suis calé sur ${cityLabel} avec vos lieux, leurs horaires et votre position. Demandez-moi quoi faire maintenant, un resto ouvert, du shopping ou un enchaînement de plusieurs endroits.${hasKey ? '' : ' (Mode local actif : ajoutez votre clé dans Clé IA pour activer Gemini.)'}`
+    `Bonjour ! Je suis calé sur ${cityLabel} avec vos lieux, leurs horaires et votre position. Demandez-moi quoi faire maintenant, un resto ouvert, du shopping ou un enchaînement de plusieurs endroits.${hasKey ? '' : ' (Mode local actif : ajoutez votre clé dans Clé IA pour activer votre IA.)'}`
   );
 }
 
@@ -3079,15 +3200,15 @@ if (elAiSettingsBtn && elAiSettingsBox) {
 
 if (elAiKeySave && elAiKeyInput) {
   elAiKeySave.addEventListener('click', () => {
-    const val = sanitizeGeminiKey(elAiKeyInput.value);
+    const val = sanitizeAiKey(elAiKeyInput.value);
     if (!val) {
-      showToast('Collez une clé Gemini valide.', 2600);
+      showToast('Collez une clé IA valide.', 2600);
       return;
     }
     localStorage.setItem(GEMINI_KEY_STORAGE, val);
     syncAiBadge();
     if (elAiSettingsBox) elAiSettingsBox.classList.add('hidden');
-    showToast('Clé Gemini enregistrée sur cet appareil.', 2800);
+    showToast('Clé IA enregistrée sur cet appareil.', 2800);
   });
 }
 
@@ -3104,11 +3225,11 @@ if (elAiShareLinkBtn) {
   elAiShareLinkBtn.addEventListener('click', async () => {
     const k = getGeminiKey();
     if (!k) {
-      showToast('Enregistrez d\'abord votre clé Gemini.', 2600);
+      showToast('Enregistrez d\'abord votre clé IA.', 2600);
       return;
     }
     const base = `${window.location.origin}${window.location.pathname}`;
-    const link = `${base}#gemini=${encodeURIComponent(k)}`;
+    const link = `${base}#key=${encodeURIComponent(k)}`;
     try {
       await navigator.clipboard.writeText(link);
       showToast('Lien privé copié ! Envoyez-le à votre ami par message.', 3500);
@@ -3190,7 +3311,7 @@ async function handleVoiceAudioBlob(blob, mimeType) {
     return;
   }
   if (!getGeminiKey()) {
-    showToast('Ajoutez votre clé dans Clé IA pour envoyer un vocal directement à Gemini.', 3800);
+    showToast('Ajoutez votre clé dans Clé IA pour envoyer un vocal directement.', 3800);
     return;
   }
   if (aiState.busy) return;
@@ -3217,7 +3338,7 @@ async function handleVoiceAudioBlob(blob, mimeType) {
     });
 
     const cleanMime = (mimeType || blob.type || 'audio/mp4').split(';')[0] || 'audio/mp4';
-    const result = await callGeminiWithHarness('', { base64, mimeType: cleanMime });
+    const result = await callGeminiWithHarness('', { base64, mimeType: cleanMime, blob });
     thinking.remove();
     if (result && result.text) {
       aiState.history.push({ role: 'user', text: '(Message vocal)' });
@@ -3225,7 +3346,7 @@ async function handleVoiceAudioBlob(blob, mimeType) {
       saveAiHistory();
       appendAiMessage('assistant', result.text, result.engine);
     } else {
-      appendAiMessage('assistant', 'Je n\'ai pas réussi à traiter l\'audio. Vérifiez votre clé Gemini ou utilisez le micro du clavier iPhone.');
+      appendAiMessage('assistant', 'Je n\'ai pas réussi à traiter l\'audio. Vérifiez votre clé IA ou utilisez le micro du clavier iPhone.');
     }
   } catch {
     thinking.remove();
