@@ -2495,6 +2495,7 @@ const elAiEngineBadge = document.getElementById('ai-engine-badge');
 const elAiMessages = document.getElementById('ai-messages');
 const elAiForm = document.getElementById('ai-form');
 const elAiInput = document.getElementById('ai-input');
+const elAiMicBtn = document.getElementById('ai-mic-btn');
 const elAiSendBtn = document.getElementById('ai-send-btn');
 const elAiSuggestBtns = Array.from(document.querySelectorAll('.ai-suggest-btn'));
 
@@ -2662,11 +2663,11 @@ function buildCityPlacesContext(userQuery) {
   return { systemPrompt, ref };
 }
 
-async function callGeminiWithHarness(userQuery) {
+async function callGeminiWithHarness(userQuery, audioPayload = null) {
   const key = getGeminiKey();
   if (!key) return null;
 
-  const { systemPrompt } = buildCityPlacesContext(userQuery);
+  const { systemPrompt } = buildCityPlacesContext(userQuery || '');
   const isVertexExpress = key.startsWith('AQ.');
   const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
 
@@ -2674,7 +2675,22 @@ async function callGeminiWithHarness(userQuery) {
     role: m.role,
     parts: [{ text: m.text }]
   }));
-  recentTurns.push({ role: 'user', parts: [{ text: userQuery }] });
+
+  const userParts = [];
+  if (audioPayload && audioPayload.base64) {
+    userParts.push({
+      inlineData: {
+        mimeType: audioPayload.mimeType || 'audio/mp4',
+        data: audioPayload.base64
+      }
+    });
+    userParts.push({
+      text: 'Écoute cet audio en français et réponds directement à la demande en respectant strictement la liste TravelApp et les identifiants [[id]].'
+    });
+  } else {
+    userParts.push({ text: userQuery });
+  }
+  recentTurns.push({ role: 'user', parts: userParts });
 
   const body = {
     systemInstruction: { parts: [{ text: systemPrompt }] },
@@ -3055,6 +3071,190 @@ if (elAiForm && elAiInput) {
     handleAiSubmit(val);
   });
 }
+
+// Voice Input for Assistant (Web Speech API live French + Gemini Multimodal Audio Recorder fallback for iOS PWA)
+let speechRec = null;
+let mediaRec = null;
+let mediaStream = null;
+let audioChunks = [];
+let isRecordingVoice = false;
+
+function setMicVisual(active) {
+  isRecordingVoice = active;
+  if (elAiMicBtn) elAiMicBtn.classList.toggle('recording', active);
+  if (elAiInput) {
+    elAiInput.placeholder = active
+      ? 'Écoute en cours... parlez puis rappuyez sur le micro'
+      : 'Parlez ou écrivez votre question...';
+  }
+}
+
+function stopAllVoiceRecording() {
+  if (speechRec) {
+    try { speechRec.stop(); } catch {}
+    speechRec = null;
+  }
+  if (mediaRec && mediaRec.state !== 'inactive') {
+    try { mediaRec.stop(); } catch {}
+  }
+  if (mediaStream) {
+    mediaStream.getTracks().forEach((t) => t.stop());
+    mediaStream = null;
+  }
+  setMicVisual(false);
+}
+
+async function handleVoiceAudioBlob(blob, mimeType) {
+  if (!blob || blob.size < 400) return;
+  if (!getGeminiKey()) {
+    showToast('Ajoutez votre clé dans Clé IA pour envoyer un vocal directement à Gemini.', 3800);
+    return;
+  }
+  if (aiState.busy) return;
+  aiState.busy = true;
+  if (elAiSendBtn) elAiSendBtn.disabled = true;
+  appendAiMessage('user', 'Message vocal envoyé');
+
+  const thinking = document.createElement('div');
+  thinking.className = 'ai-msg assistant';
+  thinking.innerHTML = '<div class="ai-bubble" style="color:#86868b;">Écoute de votre vocal...</div>';
+  elAiMessages.appendChild(thinking);
+  elAiMessages.scrollTop = elAiMessages.scrollHeight;
+
+  try {
+    const base64 = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        const res = String(reader.result || '');
+        const idx = res.indexOf(',');
+        resolve(idx >= 0 ? res.slice(idx + 1) : res);
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
+
+    const cleanMime = (mimeType || blob.type || 'audio/mp4').split(';')[0];
+    const result = await callGeminiWithHarness('', { base64, mimeType: cleanMime });
+    thinking.remove();
+    if (result && result.text) {
+      aiState.history.push({ role: 'user', text: '(Message vocal)' });
+      aiState.history.push({ role: 'model', text: result.text });
+      appendAiMessage('assistant', result.text, result.engine);
+    } else {
+      appendAiMessage('assistant', 'Je n\'ai pas réussi à traiter l\'audio. Réessayez ou utilisez la dictée du clavier iPhone.');
+    }
+  } catch {
+    thinking.remove();
+    appendAiMessage('assistant', 'Erreur lors de la lecture du vocal. Réessayez.');
+  }
+
+  aiState.busy = false;
+  if (elAiSendBtn) elAiSendBtn.disabled = false;
+}
+
+async function startMediaRecorderFallback() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+    showToast('Micro indisponible ici : utilisez le micro du clavier de votre iPhone.', 3500);
+    return;
+  }
+  try {
+    mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const preferred = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'];
+    const mimeType = preferred.find((m) => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
+    audioChunks = [];
+    mediaRec = mimeType ? new MediaRecorder(mediaStream, { mimeType }) : new MediaRecorder(mediaStream);
+    mediaRec.ondataavailable = (ev) => {
+      if (ev.data && ev.data.size > 0) audioChunks.push(ev.data);
+    };
+    mediaRec.onstop = () => {
+      const blob = new Blob(audioChunks, { type: mimeType || 'audio/mp4' });
+      const usedMime = mimeType || blob.type || 'audio/mp4';
+      if (mediaStream) {
+        mediaStream.getTracks().forEach((t) => t.stop());
+        mediaStream = null;
+      }
+      mediaRec = null;
+      setMicVisual(false);
+      handleVoiceAudioBlob(blob, usedMime);
+    };
+    mediaRec.start();
+    setMicVisual(true);
+    showToast('Enregistrement vocal... parlez puis rappuyez sur le micro pour envoyer.', 2800);
+  } catch {
+    setMicVisual(false);
+    showToast('Accès micro refusé. Autorisez le micro dans Safari ou utilisez la dictée du clavier.', 3600);
+  }
+}
+
+function toggleVoiceInput() {
+  if (isRecordingVoice) {
+    stopAllVoiceRecording();
+    return;
+  }
+
+  // On standalone iOS PWA or when Gemini key is active, MediaRecorder -> Gemini native audio is rock-solid;
+  // On standard browser with SpeechRecognition, use live French speech-to-text first, falling back to MediaRecorder!
+  const isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (isStandalone && getGeminiKey()) {
+    startMediaRecorderFallback();
+    return;
+  }
+
+  if (SpeechRec) {
+    try {
+      const rec = new SpeechRec();
+      rec.lang = 'fr-FR';
+      rec.interimResults = true;
+      rec.continuous = false;
+      speechRec = rec;
+      let finalTranscript = '';
+
+      rec.onstart = () => {
+        setMicVisual(true);
+      };
+      rec.onresult = (event) => {
+        let interim = '';
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const txt = event.results[i][0].transcript;
+          if (event.results[i].isFinal) {
+            finalTranscript += txt;
+          } else {
+            interim += txt;
+          }
+        }
+        if (elAiInput) elAiInput.value = (finalTranscript || interim).trim();
+      };
+      rec.onerror = () => {
+        speechRec = null;
+        setMicVisual(false);
+        if (getGeminiKey()) {
+          startMediaRecorderFallback();
+        } else {
+          showToast('Micro bloqué : utilisez le micro du clavier ou ajoutez votre clé Gemini.', 3400);
+        }
+      };
+      rec.onend = () => {
+        const toSend = (finalTranscript || (elAiInput ? elAiInput.value : '')).trim();
+        speechRec = null;
+        setMicVisual(false);
+        if (toSend) {
+          if (elAiInput) elAiInput.value = '';
+          handleAiSubmit(toSend);
+        }
+      };
+      rec.start();
+      return;
+    } catch {
+      speechRec = null;
+    }
+  }
+
+  startMediaRecorderFallback();
+}
+
+if (elAiMicBtn) elAiMicBtn.addEventListener('click', toggleVoiceInput);
 
 // Register PWA Service Worker for offline metro + places access
 if ('serviceWorker' in navigator) {
