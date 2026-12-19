@@ -9,7 +9,28 @@
       "color": "#e11d48",
       "summary": "Promenade mythique au bord du fleuve face aux tours de Pudong, architecture coloniale et marché de Noël Rockbund.",
       "highlights": "The Bund, Rockbund, Regent Rooftop, Li Bai Xie",
-      "polygon": [[121.4875, 31.2448], [121.4926, 31.2448], [121.4926, 31.2332], [121.4875, 31.2332], [121.4875, 31.2448]]
+      "polygon": [
+        [
+          121.483023,
+          31.246775
+        ],
+        [
+          121.488141,
+          31.24679
+        ],
+        [
+          121.488142,
+          31.235195
+        ],
+        [
+          121.483024,
+          31.23518
+        ],
+        [
+          121.483023,
+          31.246775
+        ]
+      ]
     },
     {
       "id": "sh-zone-yuyuan",
@@ -20,7 +41,28 @@
       "color": "#e11d48",
       "summary": "Jardin classique chinois, ruelles illuminées le soir, mosquée Fuyou Rd et patinoire BFC juste au sud.",
       "highlights": "Jardin Yuyuan, Fuyou Rd Mosque, Patinoire BFC",
-      "polygon": [[121.4898, 31.2300], [121.4968, 31.2300], [121.4968, 31.2242], [121.4898, 31.2242], [121.4898, 31.2300]]
+      "polygon": [
+        [
+          121.485332,
+          31.231989
+        ],
+        [
+          121.492357,
+          31.232009
+        ],
+        [
+          121.492358,
+          31.226212
+        ],
+        [
+          121.485333,
+          31.226191
+        ],
+        [
+          121.485332,
+          31.231989
+        ]
+      ]
     },
     {
       "id": "sh-zone-wukang-anfu",
@@ -31,7 +73,28 @@
       "color": "#e11d48",
       "summary": "Le plus beau coin à pied de la Concession Française : platanes, villas, coffee shops viraux et boutiques créateurs.",
       "highlights": "Wukang Mansion, Anfu Rd (Tagi, Harmay), 13DE MARZO, Apoli",
-      "polygon": [[121.4355, 31.2175], [121.4485, 31.2175], [121.4485, 31.2075], [121.4355, 31.2075], [121.4355, 31.2175]]
+      "polygon": [
+        [
+          121.430879,
+          31.219366
+        ],
+        [
+          121.443906,
+          31.219388
+        ],
+        [
+          121.443907,
+          31.209393
+        ],
+        [
+          121.43088,
+          31.20937
+        ],
+        [
+          121.430879,
+          31.219366
+        ]
+      ]
     },
     {
       "id": "sh-zone-lujiazui",
@@ -42,7 +105,28 @@
       "color": "#e11d48",
       "summary": "Les 3 gratte-ciel géants, Tour de la Perle, IFC Mall et Super Brand Mall (VASO), à 10 min de votre Yihotel.",
       "highlights": "Shanghai Tower, Tour de la Perle, IFC Mall, VASO",
-      "polygon": [[121.4978, 31.2416], [121.5082, 31.2416], [121.5082, 31.2328], [121.4978, 31.2328], [121.4978, 31.2416]]
+      "polygon": [
+        [
+          121.49336,
+          31.243607
+        ],
+        [
+          121.503797,
+          31.243638
+        ],
+        [
+          121.503798,
+          31.234842
+        ],
+        [
+          121.493361,
+          31.234811
+        ],
+        [
+          121.49336,
+          31.243607
+        ]
+      ]
     },
     {
       "id": "sh-zone-north-bund",
@@ -53,7 +137,28 @@
       "color": "#e11d48",
       "summary": "Promenade dégagée au bord de l'eau avec vue panoramique sur toute la skyline sans la foule du Bund.",
       "highlights": "North Bund Park, Xuyan Banquet North Bund, Paulaner Noël",
-      "polygon": [[121.4940, 31.2538], [121.5070, 31.2538], [121.5070, 31.2475], [121.4940, 31.2475], [121.4940, 31.2538]]
+      "polygon": [
+        [
+          121.489545,
+          31.25579
+        ],
+        [
+          121.502592,
+          31.255829
+        ],
+        [
+          121.502593,
+          31.249532
+        ],
+        [
+          121.489546,
+          31.249493
+        ],
+        [
+          121.489545,
+          31.25579
+        ]
+      ]
     },
     {
       "id": "sh-zone-expo-greenhouse",
@@ -64,7 +169,28 @@
       "color": "#e11d48",
       "summary": "Tout près de votre hôtel : immense serre en verre Greenhouse Garden (3 écosystèmes) et grand parc au bord du fleuve.",
       "highlights": "Shanghai Greenhouse Garden, Expo Culture Park",
-      "polygon": [[121.4820, 31.1885], [121.4965, 31.1885], [121.4965, 31.1780], [121.4820, 31.1780], [121.4820, 31.1885]]
+      "polygon": [
+        [
+          121.477508,
+          31.190486
+        ],
+        [
+          121.49206,
+          31.190528
+        ],
+        [
+          121.492061,
+          31.180034
+        ],
+        [
+          121.477509,
+          31.179991
+        ],
+        [
+          121.477508,
+          31.190486
+        ]
+      ]
     },
     {
       "id": "sh-zone-westbund-rink",
@@ -75,7 +201,28 @@
       "color": "#e11d48",
       "summary": "Front de fleuve ultra tendance avec la patinoire extérieure géante de 1 500 m² et chutes de neige toutes les heures.",
       "highlights": "Patinoire géante Gate M, promenade West Bund",
-      "polygon": [[121.4520, 31.1695], [121.4605, 31.1695], [121.4605, 31.1605], [121.4520, 31.1605], [121.4520, 31.1695]]
+      "polygon": [
+        [
+          121.447419,
+          31.171419
+        ],
+        [
+          121.455942,
+          31.171438
+        ],
+        [
+          121.455942,
+          31.162443
+        ],
+        [
+          121.44742,
+          31.162424
+        ],
+        [
+          121.447419,
+          31.171419
+        ]
+      ]
     },
     {
       "id": "sh-zone-zhujiajiao",
@@ -86,7 +233,28 @@
       "color": "#e11d48",
       "summary": "Coeur piéton de la ville d'eau : ponts de pierre, ruelles anciennes et promenade en barque sur les canaux.",
       "highlights": "Tour en barque, Pont Fangsheng, ruelles anciennes",
-      "polygon": [[121.0500, 31.1138], [121.0598, 31.1138], [121.0598, 31.1062], [121.0500, 31.1062], [121.0500, 31.1138]]
+      "polygon": [
+        [
+          121.045461,
+          31.11575
+        ],
+        [
+          121.055238,
+          31.115732
+        ],
+        [
+          121.055239,
+          31.108136
+        ],
+        [
+          121.045462,
+          31.108155
+        ],
+        [
+          121.045461,
+          31.11575
+        ]
+      ]
     },
     {
       "id": "sh-zone-nanjing-east",
@@ -97,7 +265,28 @@
       "color": "#7c3aed",
       "summary": "La grande rue piétonne commerçante entre People's Square et le Bund : No. 3 Warehouse (capsules), Nike 001 et Pop Mart.",
       "highlights": "No. 3 Warehouse, Nike 001, Pop Mart, Amir / Pinhuiwei",
-      "polygon": [[121.4720, 31.2385], [121.4872, 31.2385], [121.4872, 31.2336], [121.4720, 31.2336], [121.4720, 31.2385]]
+      "polygon": [
+        [
+          121.467471,
+          31.240434
+        ],
+        [
+          121.482722,
+          31.240477
+        ],
+        [
+          121.482723,
+          31.235579
+        ],
+        [
+          121.467471,
+          31.235536
+        ],
+        [
+          121.467471,
+          31.240434
+        ]
+      ]
     },
     {
       "id": "sh-zone-huaihai",
@@ -108,7 +297,28 @@
       "color": "#7c3aed",
       "summary": "L'axe shopping n°1 : plus grand Uniqlo du monde (5 étages), MUJI Flagship, IAPM Mall, Haus Nowhere, TX Huaihai et Bottega.",
       "highlights": "Uniqlo Global Flagship, MUJI, IAPM, Haus Nowhere, Bottega",
-      "polygon": [[121.4540, 31.2226], [121.4715, 31.2226], [121.4715, 31.2152], [121.4540, 31.2152], [121.4540, 31.2226]]
+      "polygon": [
+        [
+          121.449419,
+          31.224497
+        ],
+        [
+          121.466971,
+          31.22454
+        ],
+        [
+          121.466971,
+          31.217143
+        ],
+        [
+          121.44942,
+          31.217101
+        ],
+        [
+          121.449419,
+          31.224497
+        ]
+      ]
     },
     {
       "id": "sh-zone-xintiandi",
@@ -119,7 +329,28 @@
       "color": "#7c3aed",
       "summary": "Ruelles chic en briques grises, cafés design (Le Labo Café), Bottega Xintiandi, The Roof et échoppes de Tianzifang.",
       "highlights": "Xintiandi, Le Labo Café, Bottega, The Roof, Tianzifang",
-      "polygon": [[121.4685, 31.2215], [121.4785, 31.2215], [121.4785, 31.2095], [121.4685, 31.2095], [121.4685, 31.2215]]
+      "polygon": [
+        [
+          121.463961,
+          31.223433
+        ],
+        [
+          121.473994,
+          31.22346
+        ],
+        [
+          121.473995,
+          31.211465
+        ],
+        [
+          121.463962,
+          31.211438
+        ],
+        [
+          121.463961,
+          31.223433
+        ]
+      ]
     },
     {
       "id": "sh-zone-nanjing-west",
@@ -130,7 +361,28 @@
       "color": "#7c3aed",
       "summary": "Temple de Jing'an, LV « The Louis », Zhangyuan, HKRI Taikoo Hui, Starbucks Reserve, Kerry Centre et Super Zhuanzhuan.",
       "highlights": "Jing'an Temple, LV The Louis, Taikoo Hui, Kerry Centre",
-      "polygon": [[121.4455, 31.2320], [121.4630, 31.2320], [121.4630, 31.2228], [121.4455, 31.2228], [121.4455, 31.2320]]
+      "polygon": [
+        [
+          121.440898,
+          31.233876
+        ],
+        [
+          121.458444,
+          31.233914
+        ],
+        [
+          121.458444,
+          31.224718
+        ],
+        [
+          121.440899,
+          31.22468
+        ],
+        [
+          121.440898,
+          31.233876
+        ]
+      ]
     },
     {
       "id": "kr-zone-palaces-bukchon",
@@ -141,7 +393,28 @@
       "color": "#e11d48",
       "summary": "Palais royal principal et ruelles traditionnelles hanok de Bukchon (accès direct Ligne 3 depuis Sinsa).",
       "highlights": "Gyeongbokgung, Bukchon Hanok, Iftar Restaurant",
-      "polygon": [[126.9735, 37.5845], [126.9880, 37.5845], [126.9880, 37.5762], [126.9735, 37.5762], [126.9735, 37.5845]]
+      "polygon": [
+        [
+          126.9735,
+          37.5845
+        ],
+        [
+          126.988,
+          37.5845
+        ],
+        [
+          126.988,
+          37.5762
+        ],
+        [
+          126.9735,
+          37.5762
+        ],
+        [
+          126.9735,
+          37.5845
+        ]
+      ]
     },
     {
       "id": "kr-zone-ikseon-seosulla",
@@ -152,7 +425,28 @@
       "color": "#e11d48",
       "summary": "Petites ruelles hanok remplies de cafés (Mil Toast) et allée calme le long du mur UNESCO de Jongmyo.",
       "highlights": "Seosulla-gil, Ikseon-dong, Mil Toast House",
-      "polygon": [[126.9882, 37.5765], [126.9952, 37.5765], [126.9952, 37.5712], [126.9882, 37.5712], [126.9882, 37.5765]]
+      "polygon": [
+        [
+          126.9882,
+          37.5765
+        ],
+        [
+          126.9952,
+          37.5765
+        ],
+        [
+          126.9952,
+          37.5712
+        ],
+        [
+          126.9882,
+          37.5712
+        ],
+        [
+          126.9882,
+          37.5765
+        ]
+      ]
     },
     {
       "id": "kr-zone-gwanghwamun",
@@ -163,7 +457,28 @@
       "color": "#e11d48",
       "summary": "Marché de Noël de Gwanghwamun, festival des lanternes de Cheonggyecheon et patinoire Seoul Plaza à 1 000 ₩.",
       "highlights": "Patinoire 1 000 ₩, Lanternes Cheonggyecheon, Marché Noël",
-      "polygon": [[126.9752, 37.5720], [126.9855, 37.5720], [126.9855, 37.5648], [126.9752, 37.5648], [126.9752, 37.5720]]
+      "polygon": [
+        [
+          126.9752,
+          37.572
+        ],
+        [
+          126.9855,
+          37.572
+        ],
+        [
+          126.9855,
+          37.5648
+        ],
+        [
+          126.9752,
+          37.5648
+        ],
+        [
+          126.9752,
+          37.572
+        ]
+      ]
     },
     {
       "id": "kr-zone-itaewon",
@@ -174,7 +489,28 @@
       "color": "#e11d48",
       "summary": "Rue de la Mosquée Centrale de Séoul et concentration n°1 de restaurants halal coréens et internationaux.",
       "highlights": "Mosquée Centrale, Eid Halal, Alpedo, Baraka Cafe",
-      "polygon": [[126.9905, 37.5368], [126.9985, 37.5368], [126.9985, 37.5320], [126.9905, 37.5320], [126.9905, 37.5368]]
+      "polygon": [
+        [
+          126.9905,
+          37.5368
+        ],
+        [
+          126.9985,
+          37.5368
+        ],
+        [
+          126.9985,
+          37.532
+        ],
+        [
+          126.9905,
+          37.532
+        ],
+        [
+          126.9905,
+          37.5368
+        ]
+      ]
     },
     {
       "id": "kr-zone-myeongdong",
@@ -185,7 +521,28 @@
       "color": "#7c3aed",
       "summary": "Rues piétonnes shopping et skincare : Olive Young, Musinsa Standard, Uniqlo, Lotte (T-Money gratuite) et façade Shinsegae.",
       "highlights": "Olive Young, Musinsa, Uniqlo, Shinsegae Noël, BBQ Halal",
-      "polygon": [[126.9808, 37.5650], [126.9885, 37.5650], [126.9885, 37.5594], [126.9808, 37.5594], [126.9808, 37.5650]]
+      "polygon": [
+        [
+          126.9808,
+          37.565
+        ],
+        [
+          126.9885,
+          37.565
+        ],
+        [
+          126.9885,
+          37.5594
+        ],
+        [
+          126.9808,
+          37.5594
+        ],
+        [
+          126.9808,
+          37.565
+        ]
+      ]
     },
     {
       "id": "kr-zone-seongsu",
@@ -196,7 +553,28 @@
       "color": "#7c3aed",
       "summary": "Le coeur tendance de Seongsu : Olive Young N (5 étages), cafés viraux (Jayeondo, Super Matcha) et petites marques coréennes.",
       "highlights": "Olive Young N, Jayeondo Salt Bread, créateurs coréens",
-      "polygon": [[127.0502, 37.5465], [127.0608, 37.5465], [127.0608, 37.5408], [127.0502, 37.5408], [127.0502, 37.5465]]
+      "polygon": [
+        [
+          127.0502,
+          37.5465
+        ],
+        [
+          127.0608,
+          37.5465
+        ],
+        [
+          127.0608,
+          37.5408
+        ],
+        [
+          127.0502,
+          37.5408
+        ],
+        [
+          127.0502,
+          37.5465
+        ]
+      ]
     },
     {
       "id": "kr-zone-garosugil",
@@ -207,7 +585,28 @@
       "color": "#7c3aed",
       "summary": "Avenue shopping chic juste à côté de votre Hotel Tirol : Apple Store, Tamburins, Gentle Monster, Zara, Nike et cafés.",
       "highlights": "Garosu-gil, Tamburins, Gentle Monster, Apple Store",
-      "polygon": [[127.0202, 37.5238], [127.0265, 37.5238], [127.0265, 37.5168], [127.0202, 37.5168], [127.0202, 37.5238]]
+      "polygon": [
+        [
+          127.0202,
+          37.5238
+        ],
+        [
+          127.0265,
+          37.5238
+        ],
+        [
+          127.0265,
+          37.5168
+        ],
+        [
+          127.0202,
+          37.5168
+        ],
+        [
+          127.0202,
+          37.5238
+        ]
+      ]
     },
     {
       "id": "kr-zone-gangnam-station",
@@ -218,7 +617,28 @@
       "color": "#7c3aed",
       "summary": "Boulevard ultra commerçant à 2 arrêts de votre hôtel : Nike 3 étages, Uniqlo, Musinsa Standard, Zara, Apple et galerie souterraine.",
       "highlights": "Nike Gangnam, Musinsa Standard, Uniqlo, galerie souterraine",
-      "polygon": [[127.0242, 37.5036], [127.0308, 37.5036], [127.0308, 37.4962], [127.0242, 37.4962], [127.0242, 37.5036]]
+      "polygon": [
+        [
+          127.0242,
+          37.5036
+        ],
+        [
+          127.0308,
+          37.5036
+        ],
+        [
+          127.0308,
+          37.4962
+        ],
+        [
+          127.0242,
+          37.4962
+        ],
+        [
+          127.0242,
+          37.5036
+        ]
+      ]
     },
     {
       "id": "kr-zone-coex",
@@ -229,7 +649,28 @@
       "color": "#7c3aed",
       "summary": "Immense mall souterrain chauffé avec la bibliothèque géante Starfield Library, salle de prière et Terarosa Coffee.",
       "highlights": "Starfield Library, COEX Mall, Terarosa POSCO",
-      "polygon": [[127.0552, 37.5146], [127.0630, 37.5146], [127.0630, 37.5082], [127.0552, 37.5082], [127.0552, 37.5146]]
+      "polygon": [
+        [
+          127.0552,
+          37.5146
+        ],
+        [
+          127.063,
+          37.5146
+        ],
+        [
+          127.063,
+          37.5082
+        ],
+        [
+          127.0552,
+          37.5082
+        ],
+        [
+          127.0552,
+          37.5146
+        ]
+      ]
     },
     {
       "id": "kr-zone-hongdae",
@@ -240,7 +681,28 @@
       "color": "#7c3aed",
       "summary": "Zone piétonne jeune et vivante : AK& Hongdae, Nike Style, Musinsa Standard, friperies et restos coréens halal.",
       "highlights": "AK& Hongdae, Seoul-iya, Busanjib, streetwear",
-      "polygon": [[126.9200, 37.5590], [126.9288, 37.5590], [126.9288, 37.5522], [126.9200, 37.5522], [126.9200, 37.5590]]
+      "polygon": [
+        [
+          126.92,
+          37.559
+        ],
+        [
+          126.9288,
+          37.559
+        ],
+        [
+          126.9288,
+          37.5522
+        ],
+        [
+          126.92,
+          37.5522
+        ],
+        [
+          126.92,
+          37.559
+        ]
+      ]
     },
     {
       "id": "kr-zone-jamsil",
@@ -251,7 +713,28 @@
       "color": "#7c3aed",
       "summary": "Méga centre commercial au pied de la tour de 555 m : Uniqlo géant, Zara, COS, Nike, Apple et Olive Young.",
       "highlights": "Lotte World Mall, Seoul Sky 555 m, Uniqlo géant",
-      "polygon": [[127.0990, 37.5160], [127.1072, 37.5160], [127.1072, 37.5104], [127.0990, 37.5104], [127.0990, 37.5160]]
+      "polygon": [
+        [
+          127.099,
+          37.516
+        ],
+        [
+          127.1072,
+          37.516
+        ],
+        [
+          127.1072,
+          37.5104
+        ],
+        [
+          127.099,
+          37.5104
+        ],
+        [
+          127.099,
+          37.516
+        ]
+      ]
     }
   ]
 }

@@ -2765,6 +2765,13 @@ async function fetchAvailableModelsForKey(key, force = false) {
             return rank(b.id) - rank(a.id);
           });
       }
+    } else if (provider.id === 'zhipu') {
+      models = [
+        { id: 'glm-4.7-flash', label: 'GLM-4.7-Flash (Gratuit)' },
+        { id: 'glm-4.5-flash', label: 'GLM-4.5-Flash (Gratuit)' },
+        { id: 'glm-4-flash', label: 'GLM-4-Flash (Gratuit)' },
+        { id: 'glm-4.5', label: 'GLM-4.5' }
+      ];
     } else if (provider.id === 'openrouter') {
       const res = await fetch('https://openrouter.ai/api/v1/models', {
         signal: controller.signal
@@ -2792,12 +2799,15 @@ async function fetchAvailableModelsForKey(key, force = false) {
 
 function sanitizeAiKey(raw) {
   const s = String(raw || '').trim();
+  const zhipuMatch = s.match(/[0-9a-f]{32}\.[A-Za-z0-9_-]+/i);
+  if (zhipuMatch) return zhipuMatch[0];
   const match = s.match(/(?:AQ\.|AIza|sk-ant-|sk-or-|sk-proj-|sk-|gsk_)[A-Za-z0-9._-]+/);
   return match ? match[0] : s.replace(/\s+/g, '');
 }
 
 function detectAiProvider(key) {
   if (!key) return null;
+  if (/^[0-9a-f]{32}\.[A-Za-z0-9_-]+$/i.test(key)) return { id: 'zhipu', label: 'IA active' };
   if (key.startsWith('AQ.')) return { id: 'gemini-vertex', label: 'IA active' };
   if (key.startsWith('AIza')) return { id: 'gemini-studio', label: 'IA active' };
   if (key.startsWith('sk-ant-')) return { id: 'anthropic', label: 'IA active' };
@@ -3037,27 +3047,45 @@ function buildCityPlacesContext(userQuery) {
   const cityPlaces = getCityPlaces();
   const ref = getEffectiveUserCoords();
   const anchorPlace = findMentionedAnchorPlace(userQuery, cityPlaces);
-  const originCoords = anchorPlace ? anchorPlace.coords : ref.coords;
+  const activeZone = !anchorPlace && state.activeZoneId
+    ? getCityZones().find((z) => z.id === state.activeZoneId) || null
+    : null;
+  const zoneCenter = activeZone && Array.isArray(activeZone.polygon) && activeZone.polygon.length
+    ? [
+        activeZone.polygon.reduce((s, c) => s + c[0], 0) / activeZone.polygon.length,
+        activeZone.polygon.reduce((s, c) => s + c[1], 0) / activeZone.polygon.length
+      ]
+    : null;
+  const originCoords = anchorPlace ? anchorPlace.coords : zoneCenter || ref.coords;
   const reqMode = detectRequestedTravelMode(userQuery);
 
   // Send ALL places of the active city (strictly active city only, never the other city)
   const list = cityPlaces
-    .map((p) => ({ p, km: haversineKm(originCoords, p.coords) }))
+    .map((p) => ({ p, km: haversineKm(originCoords, p.coords), inActiveZone: activeZone ? pointInZone(p.coords, activeZone) : false }))
     .sort((a, b) => a.km - b.km);
 
-  const formatCompactLine = ({ p, km }) => {
+  const formatCompactLine = ({ p, km, inActiveZone }) => {
     const st = getPlaceOpenStatus(p);
     const openTxt = st ? st.label : 'Horaires variables';
     const distTxt = km < 1 ? `${Math.round(km * 1000)}m` : `${km.toFixed(1)}km`;
     const styles = Array.isArray(p.shopStyles) && p.shopStyles.length ? ` | ${p.shopStyles.join(',')}` : '';
     const must = p.mustDo ? ' | A_FAIRE' : '';
+    const zTag = inActiveZone ? ' | DANS_LA_ZONE' : '';
     const priceShort = getShortEurPrice(p.price || '');
-    return `- [[${p.id}]] ${p.name} | ${p.category} (${p.type}) | ${p.neighborhood || ''} | ${distTxt} | ${openTxt} (${p.hours || ''})${priceShort ? ` | ${priceShort}` : ''}${styles}${must}`;
+    return `- [[${p.id}]] ${p.name} | ${p.category} (${p.type}) | ${p.neighborhood || ''} | ${distTxt} | ${openTxt} (${p.hours || ''})${priceShort ? ` | ${priceShort}` : ''}${styles}${must}${zTag}`;
   };
 
   const lines = list.map(formatCompactLine);
   const reqCats = detectRequestedCategories(userQuery);
-  const candidates = (reqCats.size ? list.filter(({ p }) => reqCats.has(p.category)) : list).slice(0, 18);
+  let pool = reqCats.size ? list.filter(({ p }) => reqCats.has(p.category)) : list;
+  if (activeZone) {
+    const inZonePool = pool.filter((x) => x.inActiveZone);
+    if (inZonePool.length) pool = inZonePool;
+  } else if (state.nearbyMode && state.maxDistanceKm > 0 && !anchorPlace) {
+    const inRadiusPool = pool.filter((x) => x.km <= state.maxDistanceKm);
+    if (inRadiusPool.length) pool = inRadiusPool;
+  }
+  const candidates = pool.slice(0, 18);
 
   // Enrich the top candidates with REAL travel times (walk + real Dijkstra metro + Didi/Taxi + river check)
   const enrichedTop = candidates
@@ -3088,9 +3116,16 @@ function buildCityPlacesContext(userQuery) {
   const localTime = getCityLocalTimeStr(state.activeCity);
   const nearestSt = findNearestStations(originCoords, 1)[0];
   const metroNote = nearestSt ? `Station métro la plus proche : ${nearestSt.name} (${nearestSt.lines.join('/')}, ~${nearestSt.walkMin} min à pied).` : '';
+  const zoneFilterNote = activeZone
+    ? `ZONE SÉLECTIONNÉE SUR LA CARTE : ${activeZone.name}${activeZone.vibe ? ` (${activeZone.vibe})` : ''}. Priorise les lieux marqués DANS_LA_ZONE sauf si l'utilisateur cite un autre secteur.`
+    : state.nearbyMode && state.maxDistanceKm > 0 && !anchorPlace
+      ? `RAYON ACTIF : ${state.maxDistanceKm} km autour de la position (privilégie les lieux dans ce rayon).`
+      : '';
   const originDesc = anchorPlace
     ? `Point de référence détecté dans la question : ${anchorPlace.name} (${anchorPlace.neighborhood || ''}) [${anchorPlace.coords[1].toFixed(4)}, ${anchorPlace.coords[0].toFixed(4)}]. Tous les trajets ci-dessous sont calculés depuis CET endroit.`
-    : `Position actuelle : ${ref.label} [${ref.coords[1].toFixed(4)}, ${ref.coords[0].toFixed(4)}]. Tous les trajets ci-dessous sont calculés depuis cette position.`;
+    : activeZone
+      ? `Zone sélectionnée : ${activeZone.name}. Tous les trajets ci-dessous sont calculés depuis cette zone.`
+      : `Position actuelle : ${ref.label} [${ref.coords[1].toFixed(4)}, ${ref.coords[0].toFixed(4)}]. Tous les trajets ci-dessous sont calculés depuis cette position.`;
   const fxNote = state.activeCity === 'paris'
     ? 'Les prix sont directement en euros (€).'
     : `Taux de change du jour : 1 € = ${fxRates.CNY.toFixed(2)} ¥ = ${Math.round(fxRates.KRW)} ₩ (quand tu parles de prix, donne toujours le montant en monnaie locale ¥ ou ₩ suivi de sa correspondance en euros).`;
@@ -3099,6 +3134,7 @@ function buildCityPlacesContext(userQuery) {
     `Tu es l'assistant IA intégré à TravelApp pour un voyageur français actuellement à ${cityName}.`,
     `Heure locale actuelle : ${localTime}. ${fxNote}`,
     `${originDesc} ${metroNote}`,
+    ...(zoneFilterNote ? [zoneFilterNote] : []),
     'RÈGLES STRICTES :',
     '1. Propose UNIQUEMENT des lieux issus de la liste TravelApp ci-dessous (ne mentionne aucun lieu hors de cette liste et aucun lieu de l\'autre ville).',
     '2. Cite chaque lieu recommandé avec son identifiant exact entre doubles crochets sous la forme [[id]] (ex: [[amir-muslim]]). L\'appli remplacera [[id]] par son nom et affichera une carte cliquable.',
@@ -3402,12 +3438,13 @@ async function callGeminiWithHarness(userQuery, audioPayload = null, onTranscrip
     return { error: `Impossible de joindre l'IA : ${lastError || 'vérifiez votre clé IA.'}` };
   }
 
-  // 3. OpenAI / OpenRouter / Groq (OpenAI-compatible Chat Completions)
+  // 3. OpenAI / OpenRouter / Groq / Zhipu GLM (OpenAI-compatible Chat Completions)
   const compatDefaults = {
-    openai: { url: 'https://api.openai.com/v1/chat/completions', fallbacks: ['gpt-4.1-mini', 'gpt-4o-mini', 'gpt-4o'] },
-    openrouter: { url: 'https://openrouter.ai/api/v1/chat/completions', fallbacks: ['google/gemini-2.5-flash', 'anthropic/claude-sonnet-4', 'openai/gpt-4o-mini'] },
-    groq: { url: 'https://api.groq.com/openai/v1/chat/completions', fallbacks: ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'] }
-  }[provider.id] || { url: 'https://api.openai.com/v1/chat/completions', fallbacks: ['gpt-4.1-mini', 'gpt-4o-mini'] };
+    openai: { urls: ['https://api.openai.com/v1/chat/completions'], fallbacks: ['gpt-4.1-mini', 'gpt-4o-mini', 'gpt-4o'] },
+    openrouter: { urls: ['https://openrouter.ai/api/v1/chat/completions'], fallbacks: ['google/gemini-2.5-flash', 'anthropic/claude-sonnet-4', 'openai/gpt-4o-mini'] },
+    groq: { urls: ['https://api.groq.com/openai/v1/chat/completions'], fallbacks: ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'] },
+    zhipu: { urls: ['https://api.z.ai/api/paas/v4/chat/completions', 'https://open.bigmodel.cn/api/paas/v4/chat/completions'], fallbacks: ['glm-4.7-flash', 'glm-4.5-flash', 'glm-4-flash'] }
+  }[provider.id] || { urls: ['https://api.openai.com/v1/chat/completions'], fallbacks: ['gpt-4.1-mini', 'gpt-4o-mini'] };
 
   const compatModels = chosenModel !== 'auto'
     ? Array.from(new Set([chosenModel, ...compatDefaults.fallbacks]))
@@ -3422,46 +3459,48 @@ async function callGeminiWithHarness(userQuery, audioPayload = null, onTranscrip
     { role: 'user', content: effectiveQuery }
   ];
 
-  for (const model of compatModels) {
-    const isReasoningOai = provider.id === 'openai' && /^(o1|o3|o4|gpt-5)/i.test(model);
-    const payload = isReasoningOai
-      ? { model, max_completion_tokens: 1200, messages }
-      : { model, temperature: 0.15, max_tokens: 1200, messages };
+  for (const endpointUrl of compatDefaults.urls) {
+    for (const model of compatModels) {
+      const isReasoningOai = provider.id === 'openai' && /^(o1|o3|o4|gpt-5)/i.test(model);
+      const payload = isReasoningOai
+        ? { model, max_completion_tokens: 1200, messages }
+        : { model, temperature: 0.15, max_tokens: 1200, messages };
 
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 25000);
-    try {
-      const res = await fetch(compatDefaults.url, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${key}`
-        },
-        body: JSON.stringify(payload),
-        signal: controller.signal
-      });
-      clearTimeout(timer);
-      if (res.ok) {
-        const data = await res.json();
-        const text =
-          data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content
-            ? data.choices[0].message.content.trim()
-            : '';
-        if (text) return { text, engine: model, anchorPlace: activeAnchor, transcript: effectiveQuery !== userQuery ? effectiveQuery : null };
-        lastError = 'Réponse vide du modèle.';
-      } else {
-        let errMsg = `HTTP ${res.status}`;
-        try {
-          const errJson = await res.json();
-          if (errJson && errJson.error && errJson.error.message) {
-            errMsg = `HTTP ${res.status} (${errJson.error.message.slice(0, 220)})`;
-          }
-        } catch {}
-        lastError = errMsg;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 25000);
+      try {
+        const res = await fetch(endpointUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${key}`
+          },
+          body: JSON.stringify(payload),
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+        if (res.ok) {
+          const data = await res.json();
+          const text =
+            data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content
+              ? data.choices[0].message.content.trim()
+              : '';
+          if (text) return { text, engine: model, anchorPlace: activeAnchor, transcript: effectiveQuery !== userQuery ? effectiveQuery : null };
+          lastError = 'Réponse vide du modèle.';
+        } else {
+          let errMsg = `HTTP ${res.status}`;
+          try {
+            const errJson = await res.json();
+            if (errJson && errJson.error && errJson.error.message) {
+              errMsg = `HTTP ${res.status} (${errJson.error.message.slice(0, 220)})`;
+            }
+          } catch {}
+          lastError = errMsg;
+        }
+      } catch (err) {
+        clearTimeout(timer);
+        lastError = err && err.name === 'AbortError' ? 'Délai dépassé (25s).' : 'Erreur réseau API.';
       }
-    } catch (err) {
-      clearTimeout(timer);
-      lastError = err && err.name === 'AbortError' ? 'Délai dépassé (25s).' : 'Erreur réseau API.';
     }
   }
   return { error: `Impossible de joindre l'IA : ${lastError || 'vérifiez votre clé IA et votre connexion.'}` };
