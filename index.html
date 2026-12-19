@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=20261219aa" />
+  <link rel="stylesheet" href="./style.css?v=20261219ab" />
 </head>
 <body>
   <div id="app">
@@ -312,6 +312,25 @@
             <option value="auto">Auto (détection automatique)</option>
           </select>
         </div>
+        <div class="ai-backup-block">
+          <p class="ai-settings-note">
+            Clé de secours Chine (optionnelle) : si la clé principale est bloquée en Chine sans VPN, bascule auto ici.
+          </p>
+          <div class="ai-key-row">
+            <input id="ai-backup-key-input" type="password" placeholder="Clé de secours (OpenRouter, DeepSeek, Qwen...)" autocomplete="off" spellcheck="false" />
+            <button id="ai-backup-key-save" class="ai-save-btn">OK</button>
+          </div>
+          <div class="ai-model-row">
+            <label for="ai-backup-provider-select" class="ai-model-label">Secours</label>
+            <select id="ai-backup-provider-select" class="ai-model-select">
+              <option value="auto">Auto (OpenRouter / GLM / Gemini)</option>
+              <option value="deepseek">DeepSeek (Chine sans VPN)</option>
+              <option value="qwen">Alibaba Qwen (Chine sans VPN)</option>
+              <option value="siliconflow">SiliconFlow (Chine sans VPN)</option>
+              <option value="openrouter">OpenRouter (GLM gratuit)</option>
+            </select>
+          </div>
+        </div>
         <div class="ai-settings-links">
           <button id="ai-share-link-btn" class="text-btn">Copier le lien privé pour un ami</button>
           <button id="ai-key-delete" class="text-btn" style="color:#b91c1c;">Supprimer la clé</button>
@@ -349,6 +368,6 @@
   </div>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="./app.js?v=20261219aa"></script>
+  <script src="./app.js?v=20261219ab"></script>
 </body>
 </html>

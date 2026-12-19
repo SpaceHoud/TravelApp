@@ -2600,18 +2600,40 @@ const elAiInput = document.getElementById('ai-input');
 const elAiMicBtn = document.getElementById('ai-mic-btn');
 const elAiSendBtn = document.getElementById('ai-send-btn');
 const elAiModelSelect = document.getElementById('ai-model-select');
+const elAiBackupKeyInput = document.getElementById('ai-backup-key-input');
+const elAiBackupKeySave = document.getElementById('ai-backup-key-save');
+const elAiBackupProviderSelect = document.getElementById('ai-backup-provider-select');
 const elAiSuggestBtns = Array.from(document.querySelectorAll('.ai-suggest-btn'));
 const AI_MODEL_STORAGE = 'travelapp_ai_model';
+const AI_BACKUP_KEY_STORAGE = 'travelapp_ai_backup_key';
+const AI_BACKUP_PROVIDER_STORAGE = 'travelapp_ai_backup_provider';
 
 const aiState = {
   open: false,
   busy: false,
   returnOnDetailClose: false,
   activeBatchPlaces: [],
+  preferBackupInChina: false,
   history: [], // [{ role: 'user'|'model', text: string }]
   availableModels: [], // [{ id, label }]
   modelsLoadedForKey: ''
 };
+
+function getBackupAiKey() {
+  try {
+    return sanitizeAiKey(localStorage.getItem(AI_BACKUP_KEY_STORAGE) || '');
+  } catch {
+    return '';
+  }
+}
+
+function getBackupAiProvider() {
+  try {
+    return localStorage.getItem(AI_BACKUP_PROVIDER_STORAGE) || 'auto';
+  } catch {
+    return 'auto';
+  }
+}
 
 function getSelectedAiModel() {
   try {
@@ -2778,11 +2800,15 @@ async function fetchAvailableModelsForKey(key, force = false) {
       });
       if (res.ok) {
         const data = await res.json();
-        const topPrefixes = ['anthropic/claude', 'openai/gpt', 'openai/o3', 'openai/o4', 'google/gemini', 'deepseek/', 'meta-llama/'];
-        models = (data.data || [])
-          .filter((m) => m.id && topPrefixes.some((p) => m.id.startsWith(p)))
+        const freeModels = (data.data || [])
+          .filter((m) => m.id && m.id.endsWith(':free') && !m.id.startsWith('~'))
+          .map((m) => ({ id: m.id, label: `${m.name || m.id} (Gratuit)` }));
+        const topPrefixes = ['z-ai/glm', 'anthropic/claude', 'openai/gpt', 'google/gemini', 'deepseek/', 'qwen/'];
+        const paidModels = (data.data || [])
+          .filter((m) => m.id && !m.id.endsWith(':free') && topPrefixes.some((p) => m.id.startsWith(p)))
           .map((m) => ({ id: m.id, label: m.name ? `${m.name}` : m.id }))
-          .slice(0, 50);
+          .slice(0, 35);
+        models = [{ id: 'openrouter/free', label: 'OpenRouter Free Auto (Gratuit)' }, ...freeModels, ...paidModels];
       }
     }
   } catch {
@@ -2805,8 +2831,11 @@ function sanitizeAiKey(raw) {
   return match ? match[0] : s.replace(/\s+/g, '');
 }
 
-function detectAiProvider(key) {
+function detectAiProvider(key, forcedProvider = 'auto') {
   if (!key) return null;
+  if (forcedProvider && forcedProvider !== 'auto') {
+    return { id: forcedProvider, label: 'IA active' };
+  }
   if (/^[0-9a-f]{32}\.[A-Za-z0-9_-]+$/i.test(key)) return { id: 'zhipu', label: 'IA active' };
   if (key.startsWith('AQ.')) return { id: 'gemini-vertex', label: 'IA active' };
   if (key.startsWith('AIza')) return { id: 'gemini-studio', label: 'IA active' };
@@ -2829,26 +2858,49 @@ function resolveGeminiKeyFromHash() {
   try {
     const hash = window.location.hash || '';
     const m = hash.match(/(?:key|gemini)=([^&]+)/);
+    const mb = hash.match(/backup=([^&]+)/);
+    const mp = hash.match(/bprov=([^&]+)/);
+    let savedAny = false;
     if (m && m[1]) {
       const k = sanitizeAiKey(decodeURIComponent(m[1]));
       if (k) {
         localStorage.setItem(GEMINI_KEY_STORAGE, k);
-        history.replaceState(null, '', window.location.pathname + window.location.search);
-        showToast('Clé IA enregistrée sur cet appareil.', 3200);
+        savedAny = true;
       }
+    }
+    if (mb && mb[1]) {
+      const bk = sanitizeAiKey(decodeURIComponent(mb[1]));
+      if (bk) {
+        localStorage.setItem(AI_BACKUP_KEY_STORAGE, bk);
+        savedAny = true;
+      }
+    }
+    if (mp && mp[1]) {
+      localStorage.setItem(AI_BACKUP_PROVIDER_STORAGE, decodeURIComponent(mp[1]));
+    }
+    if (savedAny) {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+      showToast('Clé IA enregistrée sur cet appareil.', 3200);
     }
   } catch {}
 }
 
 function syncAiBadge() {
   const key = getGeminiKey();
-  const provider = detectAiProvider(key);
+  const backupKey = getBackupAiKey();
+  const provider = detectAiProvider(key) || detectAiProvider(backupKey, getBackupAiProvider());
   if (elAiEngineBadge) {
     elAiEngineBadge.textContent = provider ? provider.label : 'Clé requise';
     elAiEngineBadge.classList.toggle('gemini', Boolean(provider));
   }
   if (elAiKeyInput && document.activeElement !== elAiKeyInput) {
     elAiKeyInput.value = key;
+  }
+  if (elAiBackupKeyInput && document.activeElement !== elAiBackupKeyInput) {
+    elAiBackupKeyInput.value = backupKey;
+  }
+  if (elAiBackupProviderSelect) {
+    elAiBackupProviderSelect.value = getBackupAiProvider();
   }
 }
 
@@ -3216,10 +3268,51 @@ async function transcribeGeminiAudio(key, audioPayload) {
 }
 
 async function callGeminiWithHarness(userQuery, audioPayload = null, onTranscript = null) {
-  const key = getGeminiKey();
-  const provider = detectAiProvider(key);
-  if (!key || !provider) {
+  const primaryKey = getGeminiKey();
+  const backupKey = getBackupAiKey();
+  const backupForced = getBackupAiProvider();
+  if (!primaryKey && !backupKey) {
     return { error: 'Aucune clé IA enregistrée. Cliquez sur « Clé IA » en haut pour coller votre clé API.' };
+  }
+
+  // If primary failed earlier in China (geo-block / network), go straight to backup while in Shanghai
+  const useBackupFirst = Boolean(
+    backupKey &&
+    (!primaryKey || (state.activeCity === 'shanghai' && aiState.preferBackupInChina && !audioPayload))
+  );
+
+  const attemptOrder = useBackupFirst
+    ? [
+        { key: backupKey, forced: backupForced, isBackup: true },
+        ...(primaryKey ? [{ key: primaryKey, forced: 'auto', isBackup: false }] : [])
+      ]
+    : [
+        { key: primaryKey, forced: 'auto', isBackup: false },
+        ...(backupKey ? [{ key: backupKey, forced: backupForced, isBackup: true }] : [])
+      ];
+
+  let lastRes = null;
+  for (const slot of attemptOrder) {
+    const res = await callSingleProviderWithHarness(slot.key, slot.forced, slot.isBackup, userQuery, audioPayload, onTranscript);
+    if (res && res.text) {
+      if (!slot.isBackup && state.activeCity === 'shanghai') {
+        aiState.preferBackupInChina = false;
+      }
+      return res;
+    }
+    lastRes = res;
+    // If primary failed in Shanghai with network/timeout/geo-block and we have a backup key, remember for this session
+    if (!slot.isBackup && backupKey && state.activeCity === 'shanghai' && res && res.error && /location|réseau|Délai|400|403|429/i.test(res.error)) {
+      aiState.preferBackupInChina = true;
+    }
+  }
+  return lastRes || { error: 'Impossible de joindre l\'IA. Vérifiez votre clé IA et votre connexion.' };
+}
+
+async function callSingleProviderWithHarness(key, forcedProvider, isBackup, userQuery, audioPayload = null, onTranscript = null) {
+  const provider = detectAiProvider(key, forcedProvider);
+  if (!key || !provider) {
+    return { error: 'Clé IA manquante.' };
   }
 
   let effectiveQuery = userQuery || '';
@@ -3237,12 +3330,12 @@ async function callGeminiWithHarness(userQuery, audioPayload = null, onTranscrip
 
   const { systemPrompt, anchorPlace } = buildCityPlacesContext(effectiveQuery);
   const recentHistory = getCleanRecentHistory();
-  const chosenModel = getSelectedAiModel();
+  const chosenModel = isBackup ? 'auto' : getSelectedAiModel();
   let lastError = '';
 
   // Auto-detect live models from provider API when in Auto mode
   let detectedModels = [];
-  if (chosenModel === 'auto') {
+  if (chosenModel === 'auto' && !isBackup) {
     detectedModels = await fetchAvailableModelsForKey(key);
   }
 
@@ -3438,11 +3531,14 @@ async function callGeminiWithHarness(userQuery, audioPayload = null, onTranscrip
     return { error: `Impossible de joindre l'IA : ${lastError || 'vérifiez votre clé IA.'}` };
   }
 
-  // 3. OpenAI / OpenRouter / Groq / Zhipu GLM (OpenAI-compatible Chat Completions)
+  // 3. OpenAI / OpenRouter / Groq / DeepSeek / Alibaba Qwen / SiliconFlow / Zhipu GLM
   const compatDefaults = {
     openai: { urls: ['https://api.openai.com/v1/chat/completions'], fallbacks: ['gpt-4.1-mini', 'gpt-4o-mini', 'gpt-4o'] },
-    openrouter: { urls: ['https://openrouter.ai/api/v1/chat/completions'], fallbacks: ['google/gemini-2.5-flash', 'anthropic/claude-sonnet-4', 'openai/gpt-4o-mini'] },
+    openrouter: { urls: ['https://openrouter.ai/api/v1/chat/completions'], fallbacks: ['z-ai/glm-5.3:free', 'openrouter/free', 'google/gemini-2.5-flash'] },
     groq: { urls: ['https://api.groq.com/openai/v1/chat/completions'], fallbacks: ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'] },
+    deepseek: { urls: ['https://api.deepseek.com/chat/completions'], fallbacks: ['deepseek-chat'] },
+    qwen: { urls: ['https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions'], fallbacks: ['qwen-plus', 'qwen-turbo'] },
+    siliconflow: { urls: ['https://api.siliconflow.cn/v1/chat/completions'], fallbacks: ['Qwen/Qwen2.5-7B-Instruct', 'THUDM/glm-4-9b-chat', 'deepseek-ai/DeepSeek-V3'] },
     zhipu: { urls: ['https://api.z.ai/api/paas/v4/chat/completions', 'https://open.bigmodel.cn/api/paas/v4/chat/completions'], fallbacks: ['glm-4.7-flash', 'glm-4.5-flash', 'glm-4-flash'] }
   }[provider.id] || { urls: ['https://api.openai.com/v1/chat/completions'], fallbacks: ['gpt-4.1-mini', 'gpt-4o-mini'] };
 
@@ -3672,7 +3768,7 @@ async function handleAiSubmit(queryText) {
   const q = String(queryText || '').trim();
   if (!q || aiState.busy) return;
 
-  if (!getGeminiKey()) {
+  if (!getGeminiKey() && !getBackupAiKey()) {
     if (elAiSettingsBox) elAiSettingsBox.classList.remove('hidden');
     appendAiMessage('user', q);
     appendAiMessage('assistant', 'Aucune clé IA n\'est enregistrée sur cet appareil. Collez votre clé dans « Clé IA » juste au-dessus puis réessayez.');
@@ -3766,28 +3862,61 @@ if (elAiKeySave && elAiKeyInput) {
   });
 }
 
+if (elAiBackupKeySave && elAiBackupKeyInput) {
+  elAiBackupKeySave.addEventListener('click', () => {
+    const val = sanitizeAiKey(elAiBackupKeyInput.value);
+    if (!val) {
+      localStorage.removeItem(AI_BACKUP_KEY_STORAGE);
+      aiState.preferBackupInChina = false;
+      syncAiBadge();
+      showToast('Clé de secours effacée.', 2200);
+      return;
+    }
+    localStorage.setItem(AI_BACKUP_KEY_STORAGE, val);
+    syncAiBadge();
+    showToast('Clé de secours Chine enregistrée !', 2800);
+  });
+}
+
+if (elAiBackupProviderSelect) {
+  elAiBackupProviderSelect.addEventListener('change', () => {
+    localStorage.setItem(AI_BACKUP_PROVIDER_STORAGE, elAiBackupProviderSelect.value || 'auto');
+    showToast('Fournisseur de secours mis à jour.', 2000);
+  });
+}
+
 if (elAiKeyDelete) {
   elAiKeyDelete.addEventListener('click', () => {
     localStorage.removeItem(GEMINI_KEY_STORAGE);
+    localStorage.removeItem(AI_BACKUP_KEY_STORAGE);
+    localStorage.removeItem(AI_BACKUP_PROVIDER_STORAGE);
     setSelectedAiModel('auto');
     aiState.availableModels = [];
     aiState.modelsLoadedForKey = '';
+    aiState.preferBackupInChina = false;
     renderAiModelDropdown();
     if (elAiKeyInput) elAiKeyInput.value = '';
+    if (elAiBackupKeyInput) elAiBackupKeyInput.value = '';
     syncAiBadge();
-    showToast('Clé IA supprimée.', 2600);
+    showToast('Clés IA supprimées.', 2600);
   });
 }
 
 if (elAiShareLinkBtn) {
   elAiShareLinkBtn.addEventListener('click', async () => {
     const k = getGeminiKey();
-    if (!k) {
+    const bk = getBackupAiKey();
+    const bp = getBackupAiProvider();
+    if (!k && !bk) {
       showToast('Enregistrez d\'abord votre clé IA.', 2600);
       return;
     }
     const base = `${window.location.origin}${window.location.pathname}`;
-    const link = `${base}#key=${encodeURIComponent(k)}`;
+    const hashParts = [];
+    if (k) hashParts.push(`key=${encodeURIComponent(k)}`);
+    if (bk) hashParts.push(`backup=${encodeURIComponent(bk)}`);
+    if (bk && bp && bp !== 'auto') hashParts.push(`bprov=${encodeURIComponent(bp)}`);
+    const link = `${base}#${hashParts.join('&')}`;
     try {
       await navigator.clipboard.writeText(link);
       showToast('Lien privé copié ! Envoyez-le à votre ami par message.', 3500);
