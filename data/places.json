@@ -15,8 +15,8 @@
       "neighborhood": "Pudong (Lujiazui Riverside / Expo Park)",
       "address": "Building 8, No. 1888 Puming Road, Pudong New Area, Shanghai 200127",
       "coords": [
-        121.507639,
-        31.20795
+        121.505771,
+        31.209718
       ],
       "description": "Notre hôtel à Shanghai ! Super bien placé au bord du fleuve Huangpu côté Pudong, proche de Lujiazui, Expo Culture Park / Greenhouse Garden, YANG Space Spa et juste en face de teamLab Borderless.",
       "tags": [
@@ -125,8 +125,8 @@
       "neighborhood": "Huangpu (Centre)",
       "address": "70-2 Zhejiang Middle Road, Huangpu",
       "coords": [
-        121.47173,
-        31.235336
+        121.476245,
+        31.233388
       ],
       "description": "Restaurant chinois halal ultra recommandé (cité dans 4 TikToks : #30, #34, #46, #52) avec plats traditionnels musulmans chinois (~150 ¥/pers).",
       "tags": [
@@ -176,8 +176,8 @@
       "neighborhood": "Huangpu (Nanjing East Rd)",
       "address": "324 Nanjing East Road, Huangpu",
       "coords": [
-        121.478708,
-        31.238766
+        121.480441,
+        31.239583
       ],
       "description": "Cuisine halal du Nord-Ouest chinois en plein cœur de Nanjing East Road.",
       "tags": [
@@ -202,8 +202,8 @@
       "neighborhood": "Jing'an",
       "address": "774 Wuding Road, Jing'an (aussi 628 Changde Rd)",
       "coords": [
-        121.436957,
-        31.235089
+        121.441568,
+        31.233221
       ],
       "description": "Cuisine méditerranéenne halal très bien notée (~150-200 ¥/pers). Cité dans 3 TikToks (#34, #46, #66).",
       "tags": [
@@ -227,8 +227,8 @@
       "neighborhood": "Minhang (Hanguo Street)",
       "address": "1361 Wuzhong Road, Block 1, Floor 1, Room 111",
       "coords": [
-        121.372768,
-        31.178274
+        121.369597,
+        31.175431
       ],
       "description": "Burgers halal bœuf frais, poulet, poisson & snacks. Ouvert de 08h00 à 02h30 du matin !",
       "tags": [
@@ -383,8 +383,8 @@
       "neighborhood": "Pudong",
       "address": "889 Dongfang Road, Floor 4, Pudong",
       "coords": [
-        121.523266,
-        31.228701
+        121.523965,
+        31.225696
       ],
       "description": "Restaurant halal de cuisine fusion chinoise à Pudong.",
       "tags": [
@@ -461,8 +461,8 @@
       "neighborhood": "Huangpu (Nanjing Rd / Bund)",
       "address": "619 Jiujiang Road, 1F, Huangpu",
       "coords": [
-        121.474695,
-        31.236855
+        121.474473,
+        31.23662
       ],
       "description": "Bistro turc/halal super proche de Nanjing Road et du Bund.",
       "tags": [
@@ -638,8 +638,8 @@
       "neighborhood": "Pudong",
       "address": "1695 Zhangyang Road, Pudong",
       "coords": [
-        121.534701,
-        31.236626
+        121.536463,
+        31.237383
       ],
       "description": "Supermarché et épicerie spécialisée produits halal à Pudong (#65).",
       "tags": [
@@ -844,8 +844,8 @@
       "neighborhood": "The Bund / Yuyuan",
       "address": "27 Zhongshan East 1st Road, The Bund (aussi à Yuyuan)",
       "coords": [
-        121.485733,
-        31.244184
+        121.485344,
+        31.242372
       ],
       "description": "Célèbre adresse pour goûter les nouilles au crabe (spécialité de Shanghai) (#33).",
       "tags": [
@@ -948,8 +948,8 @@
       "neighborhood": "Huaihai Middle Rd",
       "address": "798-812 Huaihai Middle Road, Huangpu",
       "coords": [
-        121.456038,
-        31.221814
+        121.458216,
+        31.220299
       ],
       "description": "Café pâtisserie artistique et surréaliste à l'intérieur de Haus Nowhere / Gentle Monster (#66).",
       "tags": [
@@ -1203,8 +1203,8 @@
       "neighborhood": "The Bund",
       "address": "32 Zhongshan East 1st Road, Huangpu",
       "coords": [
-        121.485331,
-        31.246182
+        121.485454,
+        31.243569
       ],
       "description": "Célèbre grand sapin illuminé dans le lobby mythique du Peninsula (dès le 17 nov) (#5).",
       "tags": [
@@ -1488,8 +1488,8 @@
       "neighborhood": "Rockbund / Bund",
       "address": "Huqiu Road & Zhapu Road / South Suzhou Road",
       "coords": [
-        121.483023,
-        31.244776
+        121.483011,
+        31.245566
       ],
       "description": "Enchaînement de spots photo magiques (Rockbund, Huqiu Rd, 礼和洋行 derrière The Shanghai EDITION, Dongchangzhi Rd) (#64).",
       "tags": [
@@ -1642,8 +1642,8 @@
       "neighborhood": "Hongkou",
       "address": "611 Liyang Road / 10 Shajing Road, Hongkou",
       "coords": [
-        121.497474,
-        31.255914
+        121.487161,
+        31.256466
       ],
       "description": "Ancien abattoir à l'architecture brutaliste en labyrinthe de béton, reconverti en cafés, boutiques et spot photo unique (#14, #63).",
       "tags": [
@@ -2600,8 +2600,8 @@
       "neighborhood": "Xuhui (Hengshan Rd / Concession Française)",
       "address": "Room 8-01, 8F, No. 932 Hengshan Road, Xuhui",
       "coords": [
-        121.436191,
-        31.198484
+        121.434012,
+        31.196767
       ],
       "description": "Spa de luxe Art Déco : lits géants avec écrans cinéma, bain de pieds, massage 80 min, nettoyage d'oreilles (采耳), buffet food & boissons à volonté (nouilles, wontons, fruits, egg tarts), produits Maison Margiela (#21).",
       "tags": [
@@ -2781,8 +2781,8 @@
       "neighborhood": "Huangpu (Nanjing East Rd)",
       "address": "Shop 101-1B, 336 Middle Xizang Road, Huangpu",
       "coords": [
-        121.47028,
-        31.237743
+        121.470843,
+        31.235261
       ],
       "description": "Cuisine syrienne / levantine halal notée « 10 000/10 » dans le TikTok #25 : houmous, beyti kebab, grillades et thé offert.",
       "tags": [
@@ -2808,8 +2808,8 @@
       "neighborhood": "Huangpu (Nanjing Rd / Bund)",
       "address": "Room XK103, 1F, 158 Jiujiang Road, Huangpu",
       "coords": [
-        121.481117,
-        31.238773
+        121.484223,
+        31.239486
       ],
       "description": "Meilleur petit-déjeuner turc halal de Shanghai (9/10 à 100/10 avec Sultan) : menemen, fromages, miel, thé turc (#36).",
       "tags": [
@@ -2912,8 +2912,8 @@
       "neighborhood": "Xuhui (Xujiahui)",
       "address": "106 Nandan East Road, Xuhui District",
       "coords": [
-        121.437193,
-        31.194388
+        121.438403,
+        31.191865
       ],
       "description": "Célèbre chaîne halal du Xinjiang : brochettes d'agneau, riz pilaf, pain naan (#53).",
       "tags": [
@@ -3145,8 +3145,8 @@
       "neighborhood": "The Bund (Huangpu)",
       "address": "3F, Bund 22, 22 Zhongshan East 2nd Road, Huangpu",
       "coords": [
-        121.48678,
-        31.23355
+        121.489592,
+        31.232679
       ],
       "description": "Nouilles aux œufs de crabe avec vue directe sur le fleuve et Lujiazui (#41).",
       "tags": [
@@ -3377,8 +3377,8 @@
       "neighborhood": "Jing'an (Nanjing West Rd)",
       "address": "JC Plaza, 1225 Nanjing West Road, Jing'an",
       "coords": [
-        121.44992,
-        31.228496
+        121.450363,
+        31.229133
       ],
       "description": "Café minimaliste Maison Margiela connu pour ses gâteaux blancs architecturaux et cafés (#11).",
       "tags": [
@@ -3820,8 +3820,8 @@
       "neighborhood": "Xujiahui (Xuhui)",
       "address": "158 Puxi Road, Xuhui",
       "coords": [
-        121.43018,
-        31.194077
+        121.43152,
+        31.193002
       ],
       "description": "Grande cathédrale néogothique en briques rouges en plein Xujiahui (#1).",
       "tags": [
@@ -3873,8 +3873,8 @@
       "neighborhood": "Lujiazui (Pudong)",
       "address": "Intersection Huayuan Shiqiao Rd & Dongtai Rd (Lujiazui)",
       "coords": [
-        121.501791,
-        31.236436
+        121.502061,
+        31.23635
       ],
       "description": "L'angle photo viral en contre-plongée pour cadrer les 3 géants ensemble : Shanghai Tower, SWFC et Jin Mao (#22).",
       "tags": [
@@ -4112,8 +4112,8 @@
       "neighborhood": "Xuhui (Anfu Rd / Hunan Rd)",
       "address": "308 Anfu Road (+ To Summer 111 Hunan Rd), Xuhui",
       "coords": [
-        121.436791,
-        31.215277
+        121.435971,
+        31.215229
       ],
       "description": "Rue ultra stylée : Harmay (beauté/mini-formats), Tagi (accessoires & souvenirs mignons), To Summer 观夏 (parfums chinois à 111 Hunan Rd), New Theatre, EIOS, Monday Sleeping Club (#27, #41, #49).",
       "tags": [
@@ -4295,8 +4295,8 @@
       "neighborhood": "Minhang / Hongqiao",
       "address": "3721 Hongmei Road, Minhang",
       "coords": [
-        121.383157,
-        31.194658
+        121.379458,
+        31.193374
       ],
       "description": "Célèbre marché aux perles, bijoux et souvenirs (bien négocier) (#1).",
       "tags": [
@@ -4417,8 +4417,8 @@
       "neighborhood": "Jing'an (Métro Jing'an Temple)",
       "address": "Floors 1-2, Bldg 1, 1485 Beijing West Road, Jing'an",
       "coords": [
-        121.444206,
-        31.229384
+        121.444762,
+        31.229966
       ],
       "description": "Le célèbre banquet impérial « Palace Banquet » en plein centre de Shanghai : dîner impérial multi-services, projections immersives, spectacle théâtral en direct et option habillage/maquillage Hanfu. Réservation via Trip.com / Klook / GetYourGuide.",
       "tags": [
@@ -4444,8 +4444,8 @@
       "neighborhood": "North Bund (Raffles City · Métro Tilanqiao)",
       "address": "3F North Bund Raffles City, 999 East Daming Road, Hongkou",
       "coords": [
-        121.501789,
-        31.254627
+        121.502884,
+        31.254728
       ],
       "description": "Branche Xuyan sur le thème de la Route de la Soie / Dunhuang dans Raffles City North Bund : dîner + spectacle théâtral + costumes traditionnels, plus proche de ton hôtel que le flagship de Wenshui Rd !",
       "tags": [
@@ -4471,8 +4471,8 @@
       "neighborhood": "Putuo (Global Harbor · Ligne 4)",
       "address": "Global Harbor, 3300 Zhongshan North Road, Putuo",
       "coords": [
-        121.403649,
-        31.236334
+        121.407075,
+        31.23373
       ],
       "price": "~25-65 ¥ (~3-8 €)",
       "practical": "10h00-22h00 · Direct en métro Ligne 4 depuis ton hôtel (station Jinshajiang Rd)",
@@ -4633,8 +4633,8 @@
       "neighborhood": "Huangpu (Nanjing East Rd)",
       "address": "479 East Nanjing Road, Huangpu",
       "coords": [
-        121.477304,
-        31.238662
+        121.480426,
+        31.239576
       ],
       "price": "~70-120 ¥/pers (~9-15 €)",
       "practical": "10h30-22h00 · Directement sur Nanjing East Road",
@@ -4737,8 +4737,8 @@
       "neighborhood": "Putuo (proche Huxi Mosque)",
       "address": "285 Changshou Road, Putuo (près de Huxi Mosque)",
       "coords": [
-        121.43258,
-        31.243057
+        121.435178,
+        31.243716
       ],
       "price": "~15-50 ¥ (~2-6 €)",
       "practical": "Journée · Combiner avec la Mosquée Huxi & le marché halal du vendredi",
@@ -4867,8 +4867,8 @@
       "neighborhood": "Pudong (Jinqiao)",
       "address": "EKA Tianwu, 535 Jinqiao Road, Pudong New Area",
       "coords": [
-        121.557756,
-        31.267159
+        121.571493,
+        31.266359
       ],
       "price": "EKA gratuit · Banquet ~350-600 ¥",
       "practical": "Double spot Pudong : parc architectural shopping ultra esthétique + 4e adresse Banquet Impérial (Shuyanfu) !",
@@ -5142,8 +5142,8 @@
       "neighborhood": "Jing'an (Gare de Shanghai)",
       "address": "SC Plaza / 1688 Zhongxing Road, Jing'an",
       "coords": [
-        121.455433,
-        31.252398
+        121.448897,
+        31.254275
       ],
       "price": "~200 ¥ (~25 €) examen + lunettes",
       "practical": "09h30-19h00 · Test de vue sur place et lunettes prêtes en 20 minutes !",
@@ -7169,8 +7169,8 @@
       "neighborhood": "Huaihai Rd · Concession Française (Métro South Shaanxi Rd)",
       "address": "887 Huaihai Middle Road, Huangpu District, Shanghai",
       "coords": [
-        121.456238,
-        31.221214
+        121.456343,
+        31.219378
       ],
       "price": "Moins cher qu'en France · Tax Refund possible",
       "practical": "5 étages géants : atelier UTme! (t-shirts custom Shanghai), Uniqlo Coffee, fleurs, collections exclusives Asie · Ouvert 10h-22h.",
@@ -7202,8 +7202,8 @@
       "neighborhood": "Nanjing East Rd / People's Square",
       "address": "829 Nanjing East Road, Huangpu District, Shanghai",
       "coords": [
-        121.470882,
-        31.237045
+        121.480392,
+        31.239562
       ],
       "price": "Sneakers & textile exclusifs Chine",
       "practical": "À 3 min à pied de No. 3 Warehouse ! 4 étages, sneakers exclusives Asie, espace Jordan & studio Nike By You (personnalisation).",
@@ -7268,8 +7268,8 @@
       "neighborhood": "Huaihai Rd (à 3 min du grand Uniqlo)",
       "address": "755 Huaihai Middle Road, Huangpu District, Shanghai",
       "coords": [
-        121.459247,
-        31.222121
+        121.459506,
+        31.220732
       ],
       "price": "Prix bien plus doux qu'en Europe",
       "practical": "3 étages complets : vêtements, papeterie, déco, valises, snacks japonais, Café & Meal MUJI et librairie.",
@@ -7960,8 +7960,8 @@
       "neighborhood": "West Bund / Gate M Dream Center (bord du fleuve)",
       "address": "Theater Plaza, Gate M West Bund Dream Center, 2266 Longteng Ave, Xuhui, Shanghai",
       "coords": [
-        121.450928,
-        31.166129
+        121.45914,
+        31.165194
       ],
       "price": "~80-120 ¥/session (~10-15 €, patins inclus)",
       "practical": "Ouverte du 4 déc 2026 au 21 fév 2027, tous les jours 10h-21h. Métro Longyao Rd ou Yunjin Rd (Ligne 11). Chutes de neige artificielle toutes les heures face au fleuve Huangpu.",
