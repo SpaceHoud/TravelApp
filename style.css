@@ -775,23 +775,67 @@ input {
   }
 }
 
+.detail-ai-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding-right: 34px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.detail-ai-bar::-webkit-scrollbar {
+  display: none;
+}
+
 .detail-back-ai-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  margin-bottom: 10px;
-  padding: 5px 10px;
+  gap: 4px;
+  flex-shrink: 0;
+  padding: 5px 9px;
   border: 1px solid var(--border-strong);
   border-radius: var(--r-sm);
   background: var(--bg-subtle);
   color: var(--ink);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
 }
 
 .detail-back-ai-btn:hover {
   background: #ebebed;
+}
+
+.detail-ai-chip {
+  flex-shrink: 0;
+  max-width: 145px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 5px 9px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: #ffffff;
+  color: var(--ink-secondary);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.detail-ai-chip.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.ai-model-caption {
+  margin-top: 3px;
+  font-size: 10px;
+  color: #86868b;
+  letter-spacing: 0.01em;
 }
 
 .detail-close {
@@ -1399,11 +1443,12 @@ input {
     bottom: 0;
     width: 100%;
     max-width: none;
-    max-height: 64dvh;
+    max-height: 48dvh;
+    border-radius: var(--r-lg) var(--r-lg) 0 0;
     border-left: none;
     border-right: none;
     border-bottom: none;
-    padding-bottom: max(20px, calc(env(safe-area-inset-bottom) + 12px));
+    padding: 14px 16px max(18px, calc(env(safe-area-inset-bottom) + 10px));
   }
 
   .measure-panel {

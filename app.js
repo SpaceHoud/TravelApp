@@ -1537,11 +1537,17 @@ function selectPlace(place) {
   syncVisibleMarkers();
   renderList();
 
+  const isMobile = window.innerWidth <= 820;
   const targetZoom = place.category === 'daytrip' || place.category === 'airport' ? 12.2 : 15.6;
+  const flyPadding = isMobile
+    ? { top: 68, bottom: Math.round(window.innerHeight * 0.48), left: 20, right: 20 }
+    : { top: 60, bottom: 40, left: 370, right: aiState && aiState.open ? 450 : 40 };
+
   map.flyTo({
     center: place.coords,
     zoom: targetZoom,
-    pitch: state.is3D ? 58 : 0,
+    padding: flyPadding,
+    pitch: state.is3D ? 55 : 0,
     bearing: state.is3D ? -18 : 0,
     speed: 1.35,
     curve: 1.35,
@@ -1584,8 +1590,16 @@ function showDetailCard(place) {
 
   const copyText = place.localName || place.address || place.name;
 
+  const aiBatch = aiState && aiState.returnOnDetailClose && Array.isArray(aiState.activeBatchPlaces) ? aiState.activeBatchPlaces : [];
+  const aiBarHtml = aiState && aiState.returnOnDetailClose
+    ? `<div class="detail-ai-bar">
+        <button id="detail-back-ai-btn" class="detail-back-ai-btn">← Assistant</button>
+        ${aiBatch.map((p) => `<button class="detail-ai-chip ${p.id === place.id ? 'active' : ''}" data-ai-place-id="${escapeAttr(p.id)}">${escapeHtml(p.name)}</button>`).join('')}
+      </div>`
+    : '';
+
   elDetailBody.innerHTML = `
-    ${aiState && aiState.returnOnDetailClose ? `<button id="detail-back-ai-btn" class="detail-back-ai-btn">← Retour à l'Assistant</button>` : ''}
+    ${aiBarHtml}
     <div class="detail-kicker">
       <span class="detail-kicker-dot" style="background:${cat.color}"></span>
       <span>${escapeHtml(typeLabel)}${place.neighborhood ? ` / ${escapeHtml(place.neighborhood)}` : ''}</span>
@@ -1633,6 +1647,13 @@ function showDetailCard(place) {
       toggleAiPanel(true);
     });
   }
+  elDetailBody.querySelectorAll('.detail-ai-chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const pid = chip.getAttribute('data-ai-place-id');
+      const nextPlace = getCityPlaces().find((x) => x.id === pid);
+      if (nextPlace) selectPlace(nextPlace);
+    });
+  });
 
   const btnMe = document.getElementById('detail-from-me-btn');
   if (btnMe && state.userLocation) {
@@ -2547,6 +2568,7 @@ const aiState = {
   open: false,
   busy: false,
   returnOnDetailClose: false,
+  activeBatchPlaces: [],
   history: [], // [{ role: 'user'|'model', text: string }]
   availableModels: [], // [{ id, label }]
   modelsLoadedForKey: ''
@@ -2976,7 +2998,7 @@ async function callGeminiWithHarness(userQuery, audioPayload = null) {
         }
       });
       userParts.push({
-        text: 'Écoute cet audio en français et réponds directement à la demande en respectant strictement la liste TravelApp et les identifiants [[id]].'
+        text: 'Écoute cet audio en français. Commence OBLIGATOIREMENT ta réponse par une première ligne exactement au format "TRANSCRIPTION: <ce que l\'utilisateur a dit mot pour mot>", puis fais un saut de ligne et réponds directement à la demande en respectant strictement la liste TravelApp et les identifiants [[id]].'
       });
     } else {
       userParts.push({ text: userQuery });
@@ -3015,7 +3037,7 @@ async function callGeminiWithHarness(userQuery, audioPayload = null) {
           continue;
         }
         const data = await res.json();
-        const text =
+        const rawOut =
           data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts
             ? data.candidates[0].content.parts
                 .filter((p) => !p.thought && p.text)
@@ -3023,7 +3045,19 @@ async function callGeminiWithHarness(userQuery, audioPayload = null) {
                 .join('')
                 .trim()
             : '';
-        if (text) return { text, engine: 'IA', anchorPlace };
+        if (rawOut) {
+          let transcript = null;
+          let text = rawOut;
+          if (audioPayload && audioPayload.base64) {
+            const mTx = rawOut.match(/^TRANSCRIPTION\s*:\s*([^\n]+)\n+([\s\S]*)$/i);
+            if (mTx) {
+              transcript = mTx[1].trim().replace(/^["«]|["»]$/g, '');
+              text = mTx[2].trim();
+            }
+          }
+          const finalAnchor = transcript ? findMentionedAnchorPlace(transcript, getCityPlaces()) || anchorPlace : anchorPlace;
+          return { text: text || rawOut, engine: att.model, anchorPlace: finalAnchor, transcript };
+        }
         lastError = 'Réponse vide du modèle.';
       } catch (err) {
         clearTimeout(timer);
@@ -3112,7 +3146,7 @@ async function callGeminiWithHarness(userQuery, audioPayload = null) {
         }
         const data = await res.json();
         const text = Array.isArray(data.content) ? data.content.map((c) => c.text || '').join('').trim() : '';
-        if (text) return { text, engine: 'IA', anchorPlace: activeAnchor, transcript: effectiveQuery !== userQuery ? effectiveQuery : null };
+        if (text) return { text, engine: model, anchorPlace: activeAnchor, transcript: effectiveQuery !== userQuery ? effectiveQuery : null };
       } catch (err) {
         clearTimeout(timer);
         lastError = err && err.name === 'AbortError' ? 'Délai dépassé (25s).' : 'Erreur réseau API.';
@@ -3166,7 +3200,7 @@ async function callGeminiWithHarness(userQuery, audioPayload = null) {
           data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content
             ? data.choices[0].message.content.trim()
             : '';
-        if (text) return { text, engine: 'IA', anchorPlace: activeAnchor, transcript: effectiveQuery !== userQuery ? effectiveQuery : null };
+        if (text) return { text, engine: model, anchorPlace: activeAnchor, transcript: effectiveQuery !== userQuery ? effectiveQuery : null };
         lastError = 'Réponse vide du modèle.';
       } else {
         let errMsg = `HTTP ${res.status}`;
@@ -3219,6 +3253,13 @@ function appendAiMessage(role, rawText, engineLabel, anchorPlace = null) {
   bubble.textContent = displayText;
   wrapper.appendChild(bubble);
 
+  if (role === 'assistant' && engineLabel) {
+    const cap = document.createElement('div');
+    cap.className = 'ai-model-caption';
+    cap.textContent = `IA · ${engineLabel}`;
+    wrapper.appendChild(cap);
+  }
+
   if (role === 'assistant' && citedPlaces.length) {
     const cardsBox = document.createElement('div');
     cardsBox.className = 'ai-place-cards';
@@ -3242,9 +3283,11 @@ function appendAiMessage(role, rawText, engineLabel, anchorPlace = null) {
       card.addEventListener('click', () => {
         if (window.innerWidth <= 820) {
           aiState.returnOnDetailClose = true;
+          aiState.activeBatchPlaces = citedPlaces;
           toggleAiPanel(false);
         } else {
           aiState.returnOnDetailClose = false;
+          aiState.activeBatchPlaces = [];
         }
         selectPlace(place);
       });
