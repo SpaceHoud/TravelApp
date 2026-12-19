@@ -2753,8 +2753,9 @@ async function callGeminiWithHarness(userQuery, audioPayload = null) {
       : ['generativelanguage'];
     const attempts = [];
     for (const host of hosts) {
-      attempts.push({ host, model: 'gemini-2.5-flash', disableThinking: true });
-      attempts.push({ host, model: 'gemini-2.0-flash', disableThinking: false });
+      attempts.push({ host, model: 'gemini-3.5-flash-lite' });
+      attempts.push({ host, model: 'gemini-3.5-flash' });
+      attempts.push({ host, model: 'gemini-2.5-flash' });
     }
     const recentTurns = recentHistory.map((m) => ({
       role: m.role,
@@ -2781,14 +2782,10 @@ async function callGeminiWithHarness(userQuery, audioPayload = null) {
       const endpoint = att.host === 'aiplatform'
         ? `https://aiplatform.googleapis.com/v1/publishers/google/models/${att.model}:generateContent?key=${encodeURIComponent(key)}`
         : `https://generativelanguage.googleapis.com/v1beta/models/${att.model}:generateContent?key=${encodeURIComponent(key)}`;
-      const genCfg = { temperature: 0.4, maxOutputTokens: 1200 };
-      if (att.disableThinking) {
-        genCfg.thinkingConfig = { thinkingBudget: 0 };
-      }
       const body = {
         systemInstruction: { parts: [{ text: systemPrompt }] },
         contents: recentTurns,
-        generationConfig: genCfg
+        generationConfig: { temperature: 0.4, maxOutputTokens: 1600 }
       };
 
       const controller = new AbortController();
