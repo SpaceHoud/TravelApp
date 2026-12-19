@@ -1783,11 +1783,15 @@ async function renderRoute() {
   const isParisRoute = state.activeCity === 'paris';
   const amapMode = state.routeMode === 'walking' ? 'walk' : state.routeMode === 'driving' ? 'car' : 'bus';
   const externalMapLabel = isParisRoute ? 'Ouvrir dans Google Maps ↗' : isSeoulRoute ? 'Ouvrir dans Naver Map ↗' : 'Ouvrir dans Amap ↗';
+  const aGcj = !isParisRoute && !isSeoulRoute ? wgs84ToGcj02(a.coords[0], a.coords[1]) : a.coords;
+  const bGcj = !isParisRoute && !isSeoulRoute ? wgs84ToGcj02(b.coords[0], b.coords[1]) : b.coords;
+  const aAmapName = a.localName ? a.localName.split('·')[0].trim() : a.name;
+  const bAmapName = b.localName ? b.localName.split('·')[0].trim() : b.name;
   const externalMapUrl = isParisRoute
     ? `https://www.google.com/maps/dir/?api=1&origin=${a.coords[1]},${a.coords[0]}&destination=${b.coords[1]},${b.coords[0]}&travelmode=${state.routeMode === 'walking' ? 'walking' : state.routeMode === 'driving' ? 'driving' : 'transit'}`
     : isSeoulRoute
-      ? `https://map.naver.com/p/search/${encodeURIComponent(b.localName ? b.localName.split('·')[0].trim() : b.name)}`
-      : `https://uri.amap.com/navigation?from=${a.coords[0]},${a.coords[1]},${encodeURIComponent(a.name)}&to=${b.coords[0]},${b.coords[1]},${encodeURIComponent(b.name)}&mode=${amapMode}&callnative=1`;
+      ? `https://map.naver.com/p/search/${encodeURIComponent(bAmapName)}`
+      : `https://uri.amap.com/navigation?from=${aGcj[0].toFixed(6)},${aGcj[1].toFixed(6)},${encodeURIComponent(aAmapName)}&to=${bGcj[0].toFixed(6)},${bGcj[1].toFixed(6)},${encodeURIComponent(bAmapName)}&mode=${amapMode}&coordinate=gaode&callnative=1`;
 
   const endpointsHtml = `
     <div class="measure-endpoints">
@@ -1997,6 +2001,30 @@ function haversineKm([lng1, lat1], [lng2, lat2]) {
     Math.sin(dLat / 2) ** 2 +
     Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function wgs84ToGcj02(lng, lat) {
+  if (lng < 72.004 || lng > 137.8347 || lat < 0.8293 || lat > 55.8271) return [lng, lat];
+  const PI = Math.PI;
+  const a = 6378245.0;
+  const ee = 0.00669342162296594323;
+  const x = lng - 105.0;
+  const y = lat - 35.0;
+  let dLat = -100.0 + 2.0 * x + 3.0 * y + 0.2 * y * y + 0.1 * x * y + 0.2 * Math.sqrt(Math.abs(x));
+  dLat += ((20.0 * Math.sin(6.0 * x * PI) + 20.0 * Math.sin(2.0 * x * PI)) * 2.0) / 3.0;
+  dLat += ((20.0 * Math.sin(y * PI) + 40.0 * Math.sin((y / 3.0) * PI)) * 2.0) / 3.0;
+  dLat += ((160.0 * Math.sin((y / 12.0) * PI) + 320.0 * Math.sin((y * PI) / 30.0)) * 2.0) / 3.0;
+  let dLng = 300.0 + x + 2.0 * y + 0.1 * x * x + 0.1 * x * y + 0.1 * Math.sqrt(Math.abs(x));
+  dLng += ((20.0 * Math.sin(6.0 * x * PI) + 20.0 * Math.sin(2.0 * x * PI)) * 2.0) / 3.0;
+  dLng += ((20.0 * Math.sin(x * PI) + 40.0 * Math.sin((x / 3.0) * PI)) * 2.0) / 3.0;
+  dLng += ((150.0 * Math.sin((x / 12.0) * PI) + 300.0 * Math.sin((x / 30.0) * PI)) * 2.0) / 3.0;
+  const radLat = (lat / 180.0) * PI;
+  let magic = Math.sin(radLat);
+  magic = 1 - ee * magic * magic;
+  const sqrtMagic = Math.sqrt(magic);
+  dLat = (dLat * 180.0) / (((a * (1 - ee)) / (magic * sqrtMagic)) * PI);
+  dLng = (dLng * 180.0) / ((a / sqrtMagic) * Math.cos(radLat) * PI);
+  return [lng + dLng, lat + dLat];
 }
 
 function formatDuration(minutes) {
