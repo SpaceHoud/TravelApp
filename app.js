@@ -2960,9 +2960,9 @@ function detectRequestedCategories(userQuery) {
 
 function crossesHuangpuRiver(coordsA, coordsB) {
   if (state.activeCity !== 'shanghai') return false;
-  // Approximate Huangpu River centerline in central Shanghai (Bund / Lujiazui / Expo)
+  // Approximate Huangpu River centerline in WGS-84 (Bund / Lujiazui / Expo)
   const isPudong = ([lon, lat]) => {
-    const riverLon = lat >= 31.22 ? 121.4945 : 121.4945 - (31.22 - lat) * 0.45;
+    const riverLon = lat >= 31.22 ? 121.4900 : 121.4900 - (31.22 - lat) * 0.45;
     return lon > riverLon;
   };
   return isPudong(coordsA) !== isPudong(coordsB);

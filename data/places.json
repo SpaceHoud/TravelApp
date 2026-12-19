@@ -15,8 +15,8 @@
       "neighborhood": "Pudong (Lujiazui Riverside / Expo Park)",
       "address": "Building 8, No. 1888 Puming Road, Pudong New Area, Shanghai 200127",
       "coords": [
-        121.506,
-        31.208
+        121.50151,
+        31.20991
       ],
       "description": "Notre hôtel à Shanghai ! Super bien placé au bord du fleuve Huangpu côté Pudong, proche de Lujiazui, Expo Culture Park / Greenhouse Garden, YANG Space Spa et juste en face de teamLab Borderless.",
       "tags": [
@@ -42,8 +42,8 @@
       "neighborhood": "Minhang / Hongqiao (Métro L2 & L10)",
       "address": "2550 Hongqiao Road, Changning / Minhang District, Shanghai",
       "coords": [
-        121.3292,
-        31.1947
+        121.32102,
+        31.19452
       ],
       "description": "Ton aéroport d'arrivée à Shanghai après le vol Paris CDG → escale Pékin Capital (PEK T3) → Shanghai Hongqiao (SHA). Comme tu passes l'immigration à Pékin T3, ton arrivée à Hongqiao est un vol intérieur : sortie très rapide !",
       "tags": [
@@ -70,8 +70,8 @@
       "neighborhood": "Pudong (Maglev & Métro L2)",
       "address": "Terminal 1, Yingbin Expressway, Pudong New Area, Shanghai",
       "coords": [
-        121.8012,
-        31.151
+        121.79718,
+        31.15262
       ],
       "description": "Ton aéroport de départ depuis Shanghai (Terminal 1) pour ton vol vers Séoul Incheon (ICN T2). Depuis le Yihotel côté Pudong, c'est super fluide : Didi direct ou Maglev (8 min depuis Longyang Rd à 300 km/h !).",
       "tags": [
@@ -98,8 +98,8 @@
       "neighborhood": "Huangpu (Nanjing East Rd)",
       "address": "10F Baodaxiang, 288 Guangxi Road North, Huangpu",
       "coords": [
-        121.4785,
-        31.2361
+        121.473992,
+        31.238053
       ],
       "description": "Institution historique de cuisine musulmane chinoise : célèbre pour son hotpot et ses spécialités au mouton (~250 ¥/pers). Cité dans 3 TikToks (#34, #39, #46).",
       "tags": [
@@ -125,8 +125,8 @@
       "neighborhood": "Huangpu (Centre)",
       "address": "70-2 Zhejiang Middle Road, Huangpu",
       "coords": [
-        121.4806,
-        31.2336
+        121.47173,
+        31.235336
       ],
       "description": "Restaurant chinois halal ultra recommandé (cité dans 4 TikToks : #30, #34, #46, #52) avec plats traditionnels musulmans chinois (~150 ¥/pers).",
       "tags": [
@@ -151,8 +151,8 @@
       "neighborhood": "Xuhui (West Bund)",
       "address": "199 Longwen Road, Media Gang G Walk B1",
       "coords": [
-        121.4545,
-        31.1745
+        121.449925,
+        31.176422
       ],
       "description": "Deuxième grande adresse du restaurant halal Guanguanji (~150 ¥/pers).",
       "tags": [
@@ -176,8 +176,8 @@
       "neighborhood": "Huangpu (Nanjing East Rd)",
       "address": "324 Nanjing East Road, Huangpu",
       "coords": [
-        121.4832,
-        31.2368
+        121.478708,
+        31.238766
       ],
       "description": "Cuisine halal du Nord-Ouest chinois en plein cœur de Nanjing East Road.",
       "tags": [
@@ -202,8 +202,8 @@
       "neighborhood": "Jing'an",
       "address": "774 Wuding Road, Jing'an (aussi 628 Changde Rd)",
       "coords": [
-        121.4426,
-        31.2325
+        121.436957,
+        31.235089
       ],
       "description": "Cuisine méditerranéenne halal très bien notée (~150-200 ¥/pers). Cité dans 3 TikToks (#34, #46, #66).",
       "tags": [
@@ -227,8 +227,8 @@
       "neighborhood": "Minhang (Hanguo Street)",
       "address": "1361 Wuzhong Road, Block 1, Floor 1, Room 111",
       "coords": [
-        121.3774,
-        31.1764
+        121.372768,
+        31.178274
       ],
       "description": "Burgers halal bœuf frais, poulet, poisson & snacks. Ouvert de 08h00 à 02h30 du matin !",
       "tags": [
@@ -253,8 +253,8 @@
       "neighborhood": "Huangpu (Centre)",
       "address": "Secteur People's Square / Fengyang Rd",
       "coords": [
-        121.473,
-        31.2348
+        121.420229,
+        31.25017
       ],
       "description": "Nouilles tirées à la main au bœuf de Lanzhou halal : « paling recommended » (#23, #30, #63).",
       "tags": [
@@ -279,8 +279,8 @@
       "neighborhood": "Huangpu (Sinan Road)",
       "address": "30-32 Sinan Road, North Bldg 1F, Huangpu",
       "coords": [
-        121.4666,
-        31.2135
+        121.462056,
+        31.215431
       ],
       "description": "Baozi vapeur ultra moelleux (bœuf-ciboulette, bœuf-carotte, pomme de terre) dans un cadre super cosy sur Sinan Rd.",
       "tags": [
@@ -305,8 +305,8 @@
       "neighborhood": "Pudong",
       "address": "1F Block B, 665 Shangcheng Road (1885 Culture Center)",
       "coords": [
-        121.5198,
-        31.2314
+        121.513541,
+        31.233564
       ],
       "description": "Restaurant turc halal haut de gamme à Pudong (~250-350 ¥/pers).",
       "tags": [
@@ -331,8 +331,8 @@
       "neighborhood": "Huangpu (Bund)",
       "address": "2F Qianchen Building, 7 Yan'an East Road, Huangpu",
       "coords": [
-        121.4888,
-        31.2323
+        121.484328,
+        31.234284
       ],
       "description": "Restaurant marocain & lounge halal près du Bund (~350-600 ¥/pers).",
       "tags": [
@@ -357,8 +357,8 @@
       "neighborhood": "Changning",
       "address": "179 Moutai Road, Golden Rainbow Mall LG1, Shop 1505",
       "coords": [
-        121.4046,
-        31.2099
+        121.399951,
+        31.211745
       ],
       "description": "Cuisine pakistanaise certifiée halal dans le Golden Rainbow Mall.",
       "tags": [
@@ -383,8 +383,8 @@
       "neighborhood": "Pudong",
       "address": "889 Dongfang Road, Floor 4, Pudong",
       "coords": [
-        121.5276,
-        31.2266
+        121.523266,
+        31.228701
       ],
       "description": "Restaurant halal de cuisine fusion chinoise à Pudong.",
       "tags": [
@@ -409,8 +409,8 @@
       "neighborhood": "Jing'an (aussi Pudong)",
       "address": "310 Fengxian Road, Jing'an (autres branches à Pudong)",
       "coords": [
-        121.4542,
-        31.2318
+        121.425315,
+        31.205877
       ],
       "description": "Grillades et kebabs halal très pratiques, mentionné dans le guide halal du Bund (#30).",
       "tags": [
@@ -435,8 +435,8 @@
       "neighborhood": "Huangpu (People's Square)",
       "address": "686 Jiujiang Road, Huangpu (aussi 294 Wulumuqi Middle Rd)",
       "coords": [
-        121.4778,
-        31.2346
+        121.473134,
+        31.236108
       ],
       "description": "Falafels et cuisine libanaise halal en plein centre, proche de Nanjing Rd et du Bund.",
       "tags": [
@@ -461,8 +461,8 @@
       "neighborhood": "Huangpu (Nanjing Rd / Bund)",
       "address": "619 Jiujiang Road, 1F, Huangpu",
       "coords": [
-        121.4792,
-        31.2349
+        121.474695,
+        31.236855
       ],
       "description": "Bistro turc/halal super proche de Nanjing Road et du Bund.",
       "tags": [
@@ -487,8 +487,8 @@
       "neighborhood": "Huangpu (Dapuqiao)",
       "address": "581 Xiexu Road, Huangpu (aussi Expo Area Pudong)",
       "coords": [
-        121.4754,
-        31.2063
+        121.46799,
+        31.208634
       ],
       "description": "Célèbre fondue chinoise pékinoise (shuan rou) halal.",
       "tags": [
@@ -512,8 +512,8 @@
       "neighborhood": "Secteur The Bund",
       "address": "Proche The Bund, Huangpu",
       "coords": [
-        121.4864,
-        31.2356
+        121.48192,
+        31.237576
       ],
       "description": "Cuisine musulmane chinoise recommandée autour du Bund (#30).",
       "tags": [
@@ -537,8 +537,8 @@
       "neighborhood": "Secteur The Bund",
       "address": "Proche The Bund, Huangpu",
       "coords": [
-        121.4875,
-        31.2371
+        121.483023,
+        31.239078
       ],
       "description": "Adresse fruits de mer repérée dans le guide halal autour du Bund (#30).",
       "tags": [
@@ -562,8 +562,8 @@
       "neighborhood": "Huangpu (Nanjing West Rd)",
       "address": "445 Nanjing West Road, Huangpu",
       "coords": [
-        121.4666,
-        31.2322
+        121.462054,
+        31.234123
       ],
       "description": "Restaurant végétarien historique recommandé dans l'itinéraire halal 3 jours (#66) avec Ciguang et Secret Flavor.",
       "tags": [
@@ -587,8 +587,8 @@
       "neighborhood": "Putuo",
       "address": "District de Putuo (proche Global Harbor)",
       "coords": [
-        121.4015,
-        31.233
+        121.396848,
+        31.234834
       ],
       "description": "Option végétarienne halal-friendly citée dans le Jour 1 à Putuo (#66).",
       "tags": [
@@ -612,8 +612,8 @@
       "neighborhood": "Jing'an Nord",
       "address": "328 Linfen Road, Shanghai",
       "coords": [
-        121.448,
-        31.3095
+        121.427706,
+        31.305325
       ],
       "description": "Supermarché équipé d'un rayon Muslim Food / halal dédié (#65).",
       "tags": [
@@ -638,8 +638,8 @@
       "neighborhood": "Pudong",
       "address": "1695 Zhangyang Road, Pudong",
       "coords": [
-        121.539,
-        31.2345
+        121.534701,
+        31.236626
       ],
       "description": "Supermarché et épicerie spécialisée produits halal à Pudong (#65).",
       "tags": [
@@ -663,8 +663,8 @@
       "neighborhood": "Huangpu (Concession Française)",
       "address": "125 Nanchang Road, Huangpu",
       "coords": [
-        121.4678,
-        31.2179
+        121.463259,
+        31.219832
       ],
       "description": "Boucherie / épicerie halal très centrale (#65).",
       "tags": [
@@ -688,8 +688,8 @@
       "neighborhood": "Putuo",
       "address": "Wuwei Road, Putuo",
       "coords": [
-        121.3875,
-        31.272
+        121.38285,
+        31.273821
       ],
       "description": "Épicerie de produits alimentaires halal du Gansu (#65).",
       "tags": [
@@ -713,8 +713,8 @@
       "neighborhood": "Hongkou",
       "address": "Chezhan Road, Hongkou",
       "coords": [
-        121.481,
-        31.298
+        121.476496,
+        31.299934
       ],
       "description": "Magasin de produits halal dans le district de Hongkou (#65).",
       "tags": [
@@ -738,8 +738,8 @@
       "neighborhood": "Huangpu (People's Square)",
       "address": "4F New World City, 2-68 Nanjing West Road",
       "coords": [
-        121.4737,
-        31.2345
+        121.468882,
+        31.236823
       ],
       "description": "Restaurant au décor futuriste « 2077 » (plafonds miroirs, lumières néon), cuisine chinoise créative (#55, #62).",
       "tags": [
@@ -764,8 +764,8 @@
       "neighborhood": "Lujiazui (Pudong)",
       "address": "Shanghai Tower, 126 Dongtai Road, Pudong",
       "coords": [
-        121.5061,
-        31.2339
+        121.50169,
+        31.235936
       ],
       "description": "Décoration intérieure hors norme au cœur du J Hotel dans la Shanghai Tower (#54).",
       "tags": [
@@ -790,8 +790,8 @@
       "neighborhood": "North Bund (Hongkou)",
       "address": "5F Regent Shanghai on the Bund, 60 Huangpu Road, Hongkou",
       "coords": [
-        121.4936,
-        31.2463
+        121.489144,
+        31.248292
       ],
       "description": "Le fameux rooftop à vue panoramique directe sur la Perle de l'Orient, Shanghai Tower, SWFC et Jin Mao (#18, #51). ⚠️ Réservation obligatoire à l'avance !",
       "tags": [
@@ -817,8 +817,8 @@
       "neighborhood": "Jing'an Nord (Ligne 1 Wenshui Rd)",
       "address": "1F Galleria, 40 Wenshui Road, Jing'an District",
       "coords": [
-        121.451,
-        31.2945
+        121.446406,
+        31.29636
       ],
       "description": "Le flagship viral du banquet impérial immersif (thème dynastie Tang) : repas + spectacle théâtral + option costume Hanfu & maquillage (~350-600 ¥ le repas/spectacle, +~200 ¥ Hanfu/coiffure). Réservation sur Trip.com / Klook (arriver 1h30-2h avant si option costume) (#33).",
       "tags": [
@@ -844,8 +844,8 @@
       "neighborhood": "The Bund / Yuyuan",
       "address": "27 Zhongshan East 1st Road, The Bund (aussi à Yuyuan)",
       "coords": [
-        121.4902,
-        31.2422
+        121.485733,
+        31.244184
       ],
       "description": "Célèbre adresse pour goûter les nouilles au crabe (spécialité de Shanghai) (#33).",
       "tags": [
@@ -870,8 +870,8 @@
       "neighborhood": "Concession Française (Anfu Rd)",
       "address": "322 Anfu Road, Xuhui",
       "coords": [
-        121.4408,
-        31.2133
+        121.435523,
+        31.215094
       ],
       "description": "Le coffee shop le plus cute : chaque boisson (~3 à 5 €) arrive avec une mini peluche ours accrochée qu'on garde (#2).",
       "tags": [
@@ -896,8 +896,8 @@
       "neighborhood": "Concession Française (Xuhui)",
       "address": "462 Changle Road, East Bldg 1F, Xuhui",
       "coords": [
-        121.4539,
-        31.2194
+        121.453638,
+        31.222371
       ],
       "description": "Café-brunch cosy dans une cour où vit « Xiao Qi », un alpaga blanc adorable qui adore les carottes (#3).",
       "tags": [
@@ -922,8 +922,8 @@
       "neighborhood": "Concession Française",
       "address": "Centre de Shanghai (Concession Française)",
       "coords": [
-        121.4565,
-        31.2145
+        121.451927,
+        31.216407
       ],
       "description": "Salon de thé caché où l'on boit du thé entouré de lapins (#33).",
       "tags": [
@@ -948,8 +948,8 @@
       "neighborhood": "Huaihai Middle Rd",
       "address": "798-812 Huaihai Middle Road, Huangpu",
       "coords": [
-        121.4606,
-        31.2199
+        121.456038,
+        31.221814
       ],
       "description": "Café pâtisserie artistique et surréaliste à l'intérieur de Haus Nowhere / Gentle Monster (#66).",
       "tags": [
@@ -974,8 +974,8 @@
       "neighborhood": "Concession Française (Yongkang Rd)",
       "address": "Yongkang Road, Xuhui",
       "coords": [
-        121.4564,
-        31.2121
+        121.453763,
+        31.212958
       ],
       "description": "Étape du Coffee Walk dans la célèbre rue des cafés Yongkang Road (#19).",
       "tags": [
@@ -999,8 +999,8 @@
       "neighborhood": "Concession Française (Xuhui)",
       "address": "Xiangyang South Road, Xuhui",
       "coords": [
-        121.4568,
-        31.214
+        121.452228,
+        31.215908
       ],
       "description": "Coffee shop réputé du Coffee Walk sur Xiangyang South Road (#19).",
       "tags": [
@@ -1024,8 +1024,8 @@
       "neighborhood": "Concession Française",
       "address": "Concession Française, Xuhui",
       "coords": [
-        121.4512,
-        31.2136
+        121.446613,
+        31.215496
       ],
       "description": "Premières étapes du Coffee Walk à Shanghai (3½ → Honky Tonk Coffee) (#19).",
       "tags": [
@@ -1049,8 +1049,8 @@
       "neighborhood": "Concession Française",
       "address": "Xiangzhang Garden, Xuhui",
       "coords": [
-        121.4455,
-        31.2095
+        121.4409,
+        31.211386
       ],
       "description": "Magnifique café-jardin arboré, dernière étape du Coffee Walk (#19).",
       "tags": [
@@ -1075,8 +1075,8 @@
       "neighborhood": "Concession Française",
       "address": "Concession Française, Huangpu/Xuhui",
       "coords": [
-        121.464,
-        31.2155
+        121.459448,
+        31.217424
       ],
       "description": "Pause thé traditionnelle recommandée le Jour 3 dans la Concession Française (#66).",
       "tags": [
@@ -1100,8 +1100,8 @@
       "neighborhood": "North Bund",
       "address": "North Bund, Hongkou",
       "coords": [
-        121.4988,
-        31.2478
+        121.494363,
+        31.249807
       ],
       "description": "Cafés avec points de vue photo canon sur la skyline de Pudong (et spot caché à côté de Manner Coffee) (#64).",
       "tags": [
@@ -1126,8 +1126,8 @@
       "neighborhood": "Rockbund / The Bund",
       "address": "Yuanmingyuan Road, Rockbund",
       "coords": [
-        121.4882,
-        31.2435
+        121.483725,
+        31.245478
       ],
       "description": "Grand marché de Noël historique du Bund. Dates : 25 nov, 27 déc (#5).",
       "tags": [
@@ -1152,8 +1152,8 @@
       "neighborhood": "North Bund",
       "address": "North Bund, Hongkou",
       "coords": [
-        121.4995,
-        31.2485
+        121.492723,
+        31.249291
       ],
       "description": "Marché de Noël allemand face à la skyline de Pudong. Dates : 4-27 déc (#5).",
       "tags": [
@@ -1178,8 +1178,8 @@
       "neighborhood": "Hongqiao / Gubei",
       "address": "Zone internationale Hongqiao / Gubei",
       "coords": [
-        121.3948,
-        31.1985
+        121.390153,
+        31.200352
       ],
       "description": "Marché hivernal ambiance britannique. Dates : 23-27 déc (#5).",
       "tags": [
@@ -1203,8 +1203,8 @@
       "neighborhood": "The Bund",
       "address": "32 Zhongshan East 1st Road, Huangpu",
       "coords": [
-        121.4898,
-        31.2442
+        121.485331,
+        31.246182
       ],
       "description": "Célèbre grand sapin illuminé dans le lobby mythique du Peninsula (dès le 17 nov) (#5).",
       "tags": [
@@ -1229,8 +1229,8 @@
       "neighborhood": "Bund Sud",
       "address": "600 Zhongshan East 2nd Road, Huangpu",
       "coords": [
-        121.4968,
-        31.2278
+        121.492357,
+        31.22981
       ],
       "description": "Patinoire hivernale et animations de Noël au Bund Finance Center (#5).",
       "tags": [
@@ -1255,8 +1255,8 @@
       "neighborhood": "Jing'an",
       "address": "District de Jing'an",
       "coords": [
-        121.4485,
-        31.2255
+        121.443905,
+        31.227384
       ],
       "description": "Marché vintage & fête foraine rétro de Noël. Dates : 24-27 déc (#5).",
       "tags": [
@@ -1281,8 +1281,8 @@
       "neighborhood": "Huangpu (CapitaLand Crystal)",
       "address": "LuOne CapitaLand Crystal, 268 Xujiahui Rd",
       "coords": [
-        121.4748,
-        31.2116
+        121.470282,
+        31.213554
       ],
       "description": "Marché de Noël CapitaLand. Dates : 3-5 déc (#5).",
       "tags": [
@@ -1306,8 +1306,8 @@
       "neighborhood": "Xintiandi / Parc Fuxing",
       "address": "Parc Fuxing / Xintiandi, Huangpu",
       "coords": [
-        121.4694,
-        31.2188
+        121.44948,
+        31.22592
       ],
       "description": "Grand marché créateurs, design et food. Dates : 17-20 déc (#5).",
       "tags": [
@@ -1332,8 +1332,8 @@
       "neighborhood": "Concession Française (Hengshan Rd)",
       "address": "Hengshan Road, Xuhui",
       "coords": [
-        121.446,
-        31.203
+        121.441402,
+        31.20489
       ],
       "description": "Festival de street-food spécial Noël. Dates : 24-27 déc (#5).",
       "tags": [
@@ -1358,8 +1358,8 @@
       "neighborhood": "Putuo (Changfeng / Joy City)",
       "address": "Changfeng Park / Joy City, Putuo",
       "coords": [
-        121.3982,
-        31.2266
+        121.393549,
+        31.228437
       ],
       "description": "Marché hivernal sur le thème des animaux (27-29 nov) (#5).",
       "tags": [
@@ -1383,8 +1383,8 @@
       "neighborhood": "Centre Shanghai",
       "address": "Plusieurs lieux au centre de Shanghai",
       "coords": [
-        121.462,
-        31.225
+        121.457441,
+        31.226915
       ],
       "description": "Boulangeries artisanales & pâtisseries édition Noël : 19-20 déc, 24-27 déc, 1-3 jan (#5).",
       "tags": [
@@ -1409,8 +1409,8 @@
       "neighborhood": "Huangpu",
       "address": "Zhongshan East 1st Road, Huangpu",
       "coords": [
-        121.4903,
-        31.24
+        121.485833,
+        31.241985
       ],
       "description": "La promenade culte face à Pudong. Incontournable de nuit ! Astuces TikTok : croisière Huangpu (#12) ou ferry local à 2 ¥ (#6).",
       "tags": [
@@ -1436,8 +1436,8 @@
       "neighborhood": "Hongkou (North Bund)",
       "address": "Dongdaming Road, Hongkou",
       "coords": [
-        121.503,
-        31.2495
+        121.494316,
+        31.249346
       ],
       "description": "Vue incroyable sur la skyline avec beaucoup moins de foule que le Bund, idéal de jour et au golden hour (#6, #64).",
       "tags": [
@@ -1462,8 +1462,8 @@
       "neighborhood": "Bund / Hongkou",
       "address": "Intersection Zhongshan East 1st Rd & Suzhou Creek",
       "coords": [
-        121.4912,
-        31.2452
+        121.485744,
+        31.245307
       ],
       "description": "Pont métallique historique iconique pour les photos vers les tours de Pudong (#64).",
       "tags": [
@@ -1488,8 +1488,8 @@
       "neighborhood": "Rockbund / Bund",
       "address": "Huqiu Road & Zhapu Road / South Suzhou Road",
       "coords": [
-        121.4875,
-        31.2428
+        121.483023,
+        31.244776
       ],
       "description": "Enchaînement de spots photo magiques (Rockbund, Huqiu Rd, 礼和洋行 derrière The Shanghai EDITION, Dongchangzhi Rd) (#64).",
       "tags": [
@@ -1514,8 +1514,8 @@
       "neighborhood": "Hongkou (Suzhou Creek)",
       "address": "250 North Suzhou Road, Hongkou",
       "coords": [
-        121.4859,
-        31.2462
+        121.480755,
+        31.246407
       ],
       "description": "Superbe bâtiment historique et vue cadrée célèbre sur Lujiazui (#64).",
       "tags": [
@@ -1540,8 +1540,8 @@
       "neighborhood": "Hongkou (North Bund)",
       "address": "15 Huangpu Road, Hongkou",
       "coords": [
-        121.4918,
-        31.2468
+        121.486401,
+        31.246136
       ],
       "description": "Ancien Astor House Hotel, spot photo cité dans le top 12 Bund / North Bund (#64).",
       "tags": [
@@ -1565,8 +1565,8 @@
       "neighborhood": "Lujiazui (Pudong)",
       "address": "501 Yincheng Middle Road, Pudong",
       "coords": [
-        121.5057,
-        31.2335
+        121.501254,
+        31.23565
       ],
       "description": "Plus haute tour de Chine (632 m) au cœur du quartier futuriste de Lujiazui.",
       "tags": [
@@ -1591,8 +1591,8 @@
       "neighborhood": "Lujiazui (Pudong)",
       "address": "1 Century Avenue, Lujiazui, Pudong",
       "coords": [
-        121.4998,
-        31.2397
+        121.49526,
+        31.241946
       ],
       "description": "Le billet « Deux Boules » (199 ¥) suffit largement : plateforme 263m, passerelle en verre 259m, terrasse extérieure sans reflets 90m, show 78m gratuit et Musée d'Histoire de Shanghai au RDC !",
       "tags": [
@@ -1616,8 +1616,8 @@
       "neighborhood": "Vieille Ville (Huangpu)",
       "address": "218 Anren Street, Huangpu",
       "coords": [
-        121.4921,
-        31.2272
+        121.487975,
+        31.228927
       ],
       "description": "À voir absolument de nuit avec les lanternes ! Gratuit pour le bazar (astuce #6 : éviter d'y manger car 3× plus cher). Cité dans 9 TikToks.",
       "tags": [
@@ -1642,8 +1642,8 @@
       "neighborhood": "Hongkou",
       "address": "611 Liyang Road / 10 Shajing Road, Hongkou",
       "coords": [
-        121.5019,
-        31.2539
+        121.497474,
+        31.255914
       ],
       "description": "Ancien abattoir à l'architecture brutaliste en labyrinthe de béton, reconverti en cafés, boutiques et spot photo unique (#14, #63).",
       "tags": [
@@ -1668,8 +1668,8 @@
       "neighborhood": "Jing'an",
       "address": "1686 Nanjing West Road, Jing'an",
       "coords": [
-        121.4457,
-        31.2239
+        121.440792,
+        31.225215
       ],
       "description": "Spectaculaire temple doré entouré de gratte-ciel modernes (#48, #60).",
       "tags": [
@@ -1694,8 +1694,8 @@
       "neighborhood": "Xuhui",
       "address": "2853 Longhua Road, Xuhui",
       "coords": [
-        121.4513,
-        31.1727
+        121.44725,
+        31.176792
       ],
       "description": "Le plus ancien et plus grand complexe bouddhiste de Shanghai avec sa pagode (#62).",
       "tags": [
@@ -1720,8 +1720,8 @@
       "neighborhood": "Putuo",
       "address": "399 Lanxi Road, Putuo",
       "coords": [
-        121.4079,
-        31.2556
+        121.396505,
+        31.251936
       ],
       "description": "Temple historique hors des sentiers battus, recommandé dans la liste #14.",
       "tags": [
@@ -1745,8 +1745,8 @@
       "neighborhood": "Expo Culture Park (Pudong)",
       "address": "199 Jiming Road, Pudong",
       "coords": [
-        121.4806,
-        31.1815
+        121.470403,
+        31.18026
       ],
       "description": "3 écosystèmes sous dôme géant : Hall 1 Desert Mirage (cactus), Hall 2 Cloud Forest (skywalk 24m + bassin sous-marin), Hall 3 Misty Canyon (cascade & brume).",
       "tags": [
@@ -1771,8 +1771,8 @@
       "neighborhood": "Suzhou Creek (Centre)",
       "address": "Embarcadères Sihang / Bund Source",
       "coords": [
-        121.4718,
-        31.2442
+        121.46727,
+        31.246131
       ],
       "description": "Alternative plus intime et calme à la croisière du Bund, superbe de nuit (#33).",
       "tags": [
@@ -1797,8 +1797,8 @@
       "neighborhood": "Putuo",
       "address": "451 Daduhe Road, Putuo",
       "coords": [
-        121.3988,
-        31.2248
+        121.394751,
+        31.22714
       ],
       "description": "Grand parc urbain avec lac, recommandé dans l'itinéraire Putuo (#66).",
       "tags": [
@@ -1822,8 +1822,8 @@
       "neighborhood": "Songjiang (Ligne 9)",
       "address": "75 Gangbeng Alley, Songjiang",
       "coords": [
-        121.2226,
-        31.0079
+        121.222795,
+        31.007832
       ],
       "description": "La plus vieille mosquée de Shanghai ! Architecture style temple chinois avec cours et jardins ultra calmes + délicieux restos halal juste à côté (#13, #14).",
       "tags": [
@@ -1849,8 +1849,8 @@
       "neighborhood": "Huangpu (proche Yuyuan)",
       "address": "378 Fuyou Road, Huangpu",
       "coords": [
-        121.4842,
-        31.2298
+        121.484184,
+        31.229775
       ],
       "description": "Mosquée très pratique à deux pas du Jardin Yuyuan et du Bund (#30).",
       "tags": [
@@ -1875,8 +1875,8 @@
       "neighborhood": "Huangpu (Vieille Ville)",
       "address": "52 Xiaotaoyuan Street, Huangpu",
       "coords": [
-        121.4892,
-        31.2194
+        121.485055,
+        31.222664
       ],
       "description": "Grande mosquée historique de Shanghai dans la Vieille Ville (#30).",
       "tags": [
@@ -1900,8 +1900,8 @@
       "neighborhood": "Pudong (Ligne 11)",
       "address": "Chuansha New Town, Pudong",
       "coords": [
-        121.6579,
-        31.144
+        121.656283,
+        31.146252
       ],
       "description": "Journée entière incontournable : Zootopia, TRON, Pirates des Caraïbes + saison Noël / Snow World en décembre (sapin géant, neige artificielle, feux d'artifice) (#5, #40).",
       "tags": [
@@ -1927,8 +1927,8 @@
       "neighborhood": "Huangpu (Bord du fleuve)",
       "address": "Unit C-2, 100 Huayuangang Road, Huangpu",
       "coords": [
-        121.4988,
-        31.2016
+        121.493001,
+        31.203632
       ],
       "description": "Musée d'art numérique immersif magique, super activité en intérieur en décembre (#33).",
       "tags": [
@@ -1953,8 +1953,8 @@
       "neighborhood": "Lingang (Pudong)",
       "address": "380 Lingang Avenue, Pudong",
       "coords": [
-        121.9195,
-        30.9096
+        121.921812,
+        30.914519
       ],
       "description": "Le plus grand planétarium du monde à l'architecture futuriste (prévoir le trajet jusqu'à Lingang) (#42, #68).",
       "tags": [
@@ -1979,8 +1979,8 @@
       "neighborhood": "Jing'an",
       "address": "510 West Beijing Road, Jing'an",
       "coords": [
-        121.4622,
-        31.2367
+        121.4577,
+        31.236866
       ],
       "description": "Superbe musée d'histoire naturelle (dinosaures, architecture moderne), top par temps frais (#33, #42).",
       "tags": [
@@ -2005,8 +2005,8 @@
       "neighborhood": "Pudong (Century Ave)",
       "address": "2000 Century Avenue, Pudong",
       "coords": [
-        121.5425,
-        31.2192
+        121.536733,
+        31.220602
       ],
       "description": "Rouvert après sa grande rénovation : 10 galeries high-tech + le fameux cinéma Dôme 8K / écran géant au niveau B1 (expérience immersive 3D/dôme virale sur TikTok).",
       "tags": [
@@ -2031,8 +2031,8 @@
       "neighborhood": "Lujiazui (Pudong)",
       "address": "1388 Lujiazui Ring Road, Pudong",
       "coords": [
-        121.5017,
-        31.2408
+        121.497282,
+        31.242646
       ],
       "description": "Immense aquarium avec long tunnel sous-marin juste à côté de la Perle de l'Orient (#42).",
       "tags": [
@@ -2057,8 +2057,8 @@
       "neighborhood": "People's Square",
       "address": "201 Renmin Avenue, Huangpu",
       "coords": [
-        121.4756,
-        31.2286
+        121.471,
+        31.230158
       ],
       "description": "Grand musée d'art ancien chinois sur People's Square (#30, #66).",
       "tags": [
@@ -2083,8 +2083,8 @@
       "neighborhood": "Pudong Sud",
       "address": "178 Nanliu Highway, Pudong",
       "coords": [
-        121.7103,
-        31.0564
+        121.716636,
+        31.057382
       ],
       "description": "Grand parc zoologique / safari (pandas géants, etc.) (#60).",
       "tags": [
@@ -2109,8 +2109,8 @@
       "neighborhood": "Expo / Pudong",
       "address": "1750 Expo Avenue, Pudong",
       "coords": [
-        121.4855,
-        31.1852
+        121.481021,
+        31.187197
       ],
       "description": "Grand spectacle immersif d'acrobaties et d'histoire de Shanghai (#68).",
       "tags": [
@@ -2134,8 +2134,8 @@
       "neighborhood": "Jing'an (Nanjing West Rd)",
       "address": "789 Nanjing West Road (HKRI Taikoo Hui)",
       "coords": [
-        121.4626,
-        31.2297
+        121.458043,
+        31.231614
       ],
       "description": "Installation monumentale en forme de paquebot Louis Vuitton (#48).",
       "tags": [
@@ -2160,8 +2160,8 @@
       "neighborhood": "Xuhui",
       "address": "Wukang Road & Anfu Road, Xuhui",
       "coords": [
-        121.4375,
-        31.2063
+        121.434582,
+        31.207963
       ],
       "description": "Quartier le plus agréable à pied : platanes, Wukang Mansion, cafés stylés et boutiques indépendantes. Cité dans 6 TikToks.",
       "tags": [
@@ -2191,8 +2191,8 @@
       "neighborhood": "Huangpu (Dapuqiao)",
       "address": "Lane 210, Taikang Road, Huangpu",
       "coords": [
-        121.4691,
-        31.2089
+        121.464104,
+        31.21034
       ],
       "description": "Dédale de ruelles shikumen remplies de petites boutiques artisanales, souvenirs et cafés (à faire avec Xintiandi) (#14, #66).",
       "tags": [
@@ -2222,8 +2222,8 @@
       "neighborhood": "Huangpu",
       "address": "Lane 181, Taicang Road, Huangpu",
       "coords": [
-        121.4748,
-        31.2196
+        121.470437,
+        31.221931
       ],
       "description": "Quartier piéton chic dans d'anciennes maisons shikumen rénovées : boutiques, restos et ambiance soirée (#5, #14).",
       "tags": [
@@ -2253,8 +2253,8 @@
       "neighborhood": "Huangpu",
       "address": "Nanjing East Road, Huangpu",
       "coords": [
-        121.4795,
-        31.2363
+        121.47552,
+        31.23671
       ],
       "description": "Grande artère piétonne aux néons géants reliant People's Square au Bund, remplie de malls et restos (#30, #48, #63, #66, #71).",
       "tags": [
@@ -2284,8 +2284,8 @@
       "neighborhood": "Huaihai Middle Rd",
       "address": "798-812 Huaihai Middle Road, Huangpu",
       "coords": [
-        121.4609,
-        31.2202
+        121.457503,
+        31.220092
       ],
       "description": "Boutique-galerie surréaliste avec œuvres d'art géantes animées (entrée gratuite !). Abrite aussi Nudake Café (#6, #68).",
       "tags": [
@@ -2315,8 +2315,8 @@
       "neighborhood": "Pudong (Science & Tech Museum)",
       "address": "2002 Century Avenue (station métro Ligne 2)",
       "coords": [
-        121.5437,
-        31.2183
+        121.539416,
+        31.220445
       ],
       "description": "Grand marché souterrain pour souvenirs, vêtements, sacs et gadgets : super ambiance, négociation obligatoire (#6) !",
       "tags": [
@@ -2345,8 +2345,8 @@
       "neighborhood": "Putuo (Moganshan Rd)",
       "address": "600 Moganshan Road, Putuo",
       "coords": [
-        121.4409,
-        31.2509
+        121.440889,
+        31.250871
       ],
       "description": "Bâtiment-montagne couvert de 1000 arbres très impressionnant en photo (#48, #62). Avis #6 : intérieur un peu vide, pas prioritaire si peu de temps.",
       "tags": [
@@ -2375,8 +2375,8 @@
       "neighborhood": "Qingpu (Ligne 17)",
       "address": "Lane 123, Panding Road, Qingpu",
       "coords": [
-        121.315,
-        31.195
+        121.271561,
+        31.190999
       ],
       "description": "Superbe village d'eau moderne avec boutiques, restaurants et marché nocturne au bord de l'eau (#68).",
       "tags": [
@@ -2405,8 +2405,8 @@
       "neighborhood": "Putuo",
       "address": "3300 Zhongshan North Road, Putuo",
       "coords": [
-        121.4079,
-        31.2342
+        121.407075,
+        31.23373
       ],
       "description": "Immense centre commercial à l'architecture néoclassique impressionnante (#66).",
       "tags": [
@@ -2435,8 +2435,8 @@
       "neighborhood": "Lujiazui (Pudong)",
       "address": "168 Lujiazui West Road, Pudong",
       "coords": [
-        121.4995,
-        31.2367
+        121.494738,
+        31.23865
       ],
       "description": "Grand centre commercial géant au pied de la Perle de l'Orient (#71).",
       "tags": [
@@ -2466,8 +2466,8 @@
       "neighborhood": "Minhang (Ligne 9)",
       "address": "Qibao Ancient Town, Minhang",
       "coords": [
-        121.351,
-        31.1566
+        121.349693,
+        31.156227
       ],
       "description": "Vieille rue avec ponts et boutiques (~50 min en métro). Avis #6 : sympa mais pas prioritaire si séjour court.",
       "tags": [
@@ -2495,8 +2495,8 @@
       "neighborhood": "Pudong (proche Disneyland)",
       "address": "Chuansha, Pudong",
       "coords": [
-        121.698,
-        31.1965
+        121.69452,
+        31.19651
       ],
       "description": "Vieille cité authentique hors des sentiers battus, proche de Disneyland (#14).",
       "tags": [
@@ -2524,8 +2524,8 @@
       "neighborhood": "Pudong",
       "address": "57 Pudian Road, Pudong",
       "coords": [
-        121.5205,
-        31.2195
+        121.516143,
+        31.221584
       ],
       "description": "Expérience mythique de spa chinois 24h/24 (bains, détente, fruits, repos) recommandée dans le Top 5 (#40).",
       "tags": [
@@ -2550,8 +2550,8 @@
       "neighborhood": "Putuo",
       "address": "430 Caoyang Road, Putuo",
       "coords": [
-        121.4178,
-        31.2392
+        121.413154,
+        31.241036
       ],
       "description": "Grand centre de bains / sources chaudes et détente apprécié des locaux (#33).",
       "tags": [
@@ -2575,8 +2575,8 @@
       "neighborhood": "Xintiandi (Huangpu)",
       "address": "Madang Road, Xintiandi, Huangpu",
       "coords": [
-        121.4742,
-        31.2165
+        121.46968,
+        31.21845
       ],
       "description": "Salon de massage design au concept « jardin secret » ultra bien noté (#40).",
       "tags": [
@@ -2600,8 +2600,8 @@
       "neighborhood": "Xuhui (Hengshan Rd / Concession Française)",
       "address": "Room 8-01, 8F, No. 932 Hengshan Road, Xuhui",
       "coords": [
-        121.4408,
-        31.1966
+        121.436191,
+        31.198484
       ],
       "description": "Spa de luxe Art Déco : lits géants avec écrans cinéma, bain de pieds, massage 80 min, nettoyage d'oreilles (采耳), buffet food & boissons à volonté (nouilles, wontons, fruits, egg tarts), produits Maison Margiela (#21).",
       "tags": [
@@ -2627,8 +2627,8 @@
       "neighborhood": "Jiangsu (Alentours)",
       "address": "25-30 min en TGV depuis Shanghai",
       "coords": [
-        120.6258,
-        31.3204
+        120.621616,
+        31.322564
       ],
       "description": "Jardins classiques UNESCO, canaux anciens, ponts de pierre et vieilles rues (Pingjiang Rd). Cité dans 3 TikToks (#4, #10, #40).",
       "tags": [
@@ -2654,8 +2654,8 @@
       "neighborhood": "Qingpu (Ligne 17)",
       "address": "Zhujiajiao, Qingpu, Shanghai",
       "coords": [
-        121.0537,
-        31.1112
+        121.049214,
+        31.116346
       ],
       "description": "Village d'eau historique avec canaux et barques, accessible directement en métro ligne 17 (#37, #47).",
       "tags": [
@@ -2680,8 +2680,8 @@
       "neighborhood": "Kunshan (Alentours)",
       "address": "Qiandeng, Kunshan (proche Shanghai)",
       "coords": [
-        121.0075,
-        31.2698
+        121.000771,
+        31.267374
       ],
       "description": "Village d'eau ancien plus calme et authentique près de Shanghai (#14).",
       "tags": [
@@ -2705,8 +2705,8 @@
       "neighborhood": "Zhejiang (~45-60 min TGV)",
       "address": "West Lake, Hangzhou",
       "coords": [
-        120.1551,
-        30.2741
+        120.150406,
+        30.276429
       ],
       "description": "Célèbre pour son Lac de l'Ouest, ses plantations de thé et ses quartiers halal-friendly (#4, #67).",
       "tags": [
@@ -2731,8 +2731,8 @@
       "neighborhood": "Jiangsu (~45 min TGV)",
       "address": "Wuxi, Jiangsu",
       "coords": [
-        120.3119,
-        31.4912
+        120.307291,
+        31.493089
       ],
       "description": "Ville voisine au bord du lac Taihu recommandée comme escapade autour de Shanghai (#4).",
       "tags": [
@@ -2756,8 +2756,8 @@
       "neighborhood": "Zhejiang (Alentours)",
       "address": "Huzhou, Zhejiang",
       "coords": [
-        120.0868,
-        30.8943
+        120.081929,
+        30.896344
       ],
       "description": "Ville lacustre et villages d'eau (Nanxun) citée parmi les escapades autour de Shanghai (#4).",
       "tags": [
@@ -2781,8 +2781,8 @@
       "neighborhood": "Huangpu (Nanjing East Rd)",
       "address": "Shop 101-1B, 336 Middle Xizang Road, Huangpu",
       "coords": [
-        121.4748,
-        31.2358
+        121.47028,
+        31.237743
       ],
       "description": "Cuisine syrienne / levantine halal notée « 10 000/10 » dans le TikTok #25 : houmous, beyti kebab, grillades et thé offert.",
       "tags": [
@@ -2808,8 +2808,8 @@
       "neighborhood": "Huangpu (Nanjing Rd / Bund)",
       "address": "Room XK103, 1F, 158 Jiujiang Road, Huangpu",
       "coords": [
-        121.4856,
-        31.2368
+        121.481117,
+        31.238773
       ],
       "description": "Meilleur petit-déjeuner turc halal de Shanghai (9/10 à 100/10 avec Sultan) : menemen, fromages, miel, thé turc (#36).",
       "tags": [
@@ -2834,8 +2834,8 @@
       "neighborhood": "Pudong",
       "address": "346 Longhui Road, Pudong New Area",
       "coords": [
-        121.5645,
-        31.2015
+        121.560266,
+        31.203692
       ],
       "description": "Cuisine halal du Xinjiang à Pudong : agneau tendre, riz pilaf du Xinjiang (#53).",
       "tags": [
@@ -2860,8 +2860,8 @@
       "neighborhood": "Yangpu",
       "address": "1022 Anbo Road, Yangpu District",
       "coords": [
-        121.5225,
-        31.3005
+        121.518143,
+        31.302555
       ],
       "description": "Fondue pékinoise halal en marmite de cuivre avec agneau tranché frais (#53).",
       "tags": [
@@ -2886,8 +2886,8 @@
       "neighborhood": "Putuo",
       "address": "Room 102, 1F Kaiyue Bldg, 1580 Jiangning Road, Putuo",
       "coords": [
-        121.4385,
-        31.2485
+        121.433882,
+        31.250356
       ],
       "description": "Cuisine Hui du Ningxia halal réputée pour son agneau de Yanchi (#53).",
       "tags": [
@@ -2912,8 +2912,8 @@
       "neighborhood": "Xuhui (Xujiahui)",
       "address": "106 Nandan East Road, Xuhui District",
       "coords": [
-        121.4418,
-        31.1925
+        121.437193,
+        31.194388
       ],
       "description": "Célèbre chaîne halal du Xinjiang : brochettes d'agneau, riz pilaf, pain naan (#53).",
       "tags": [
@@ -2938,8 +2938,8 @@
       "neighborhood": "Yangpu",
       "address": "1625 Pingliang Road, Yangpu District",
       "coords": [
-        121.5315,
-        31.2695
+        121.527175,
+        31.271592
       ],
       "description": "Institution halal shanghaïenne célèbre pour ses raviolis poêlés au bœuf (beef potstickers & pan-fried buns) (#53).",
       "tags": [
@@ -2964,8 +2964,8 @@
       "neighborhood": "Yangpu (Wujiaochang)",
       "address": "Shop 1213/2210, 189 Zhengtong Road, Yangpu",
       "coords": [
-        121.5142,
-        31.3038
+        121.509814,
+        31.30583
       ],
       "description": "Cuisine arabe et moyen-orientale halal : grillades mixtes, bar grillé (#53).",
       "tags": [
@@ -2990,8 +2990,8 @@
       "neighborhood": "Huangpu (Centre)",
       "address": "Centre de Shanghai",
       "coords": [
-        121.4765,
-        31.2335
+        121.471986,
+        31.235449
       ],
       "description": "Brochettes d'agneau, riz pilaf Xinjiang et légumes sautés halal (#31).",
       "tags": [
@@ -3015,8 +3015,8 @@
       "neighborhood": "Xuhui (proche Tianzifang)",
       "address": "407 Zhaojiabang Road, Xuhui District",
       "coords": [
-        121.4548,
-        31.2008
+        121.453736,
+        31.203662
       ],
       "description": "Restaurant shanghaïen 1 étoile Michelin culte pour son riz aux œufs de crabe (Crab Roe Rice) et sa cuisine benbang (#24).",
       "tags": [
@@ -3041,8 +3041,8 @@
       "neighborhood": "The Bund (Huangpu)",
       "address": "17 Yan'an East Road, Huangpu (près du Bund)",
       "coords": [
-        121.4884,
-        31.2328
+        121.48659,
+        31.234574
       ],
       "description": "Sélectionné au Guide Michelin : cuisine ethnique du Yunnan dans un décor super atmosphérique à deux pas du Bund (#20, #24).",
       "tags": [
@@ -3067,8 +3067,8 @@
       "neighborhood": "Huangpu (People's Square / Nanjing Rd)",
       "address": "504 Tianjin Road, Huangpu District",
       "coords": [
-        121.4792,
-        31.2374
+        121.476989,
+        31.236257
       ],
       "description": "Bib Gourmand Michelin : l'une des meilleures adresses de Shanghai pour les xiao long bao (au crabe ou classiques). Cité dans 3 TikToks (#20, #24, #58).",
       "tags": [
@@ -3093,8 +3093,8 @@
       "neighborhood": "Huangpu (proche Bund)",
       "address": "136 Sichuan Middle Road, Huangpu",
       "coords": [
-        121.4865,
-        31.2335
+        121.484773,
+        31.236703
       ],
       "description": "Institution fondée en 1932, Bib Gourmand Michelin pour ses shengjianbao (brioches poêlées) : top au petit-déj (#24).",
       "tags": [
@@ -3119,8 +3119,8 @@
       "neighborhood": "Huangpu (Huaihai Rd)",
       "address": "14 Yandang Road, Huangpu",
       "coords": [
-        121.4694,
-        31.2215
+        121.465381,
+        31.222925
       ],
       "description": "Célèbre cantine locale réputée pour ses nouilles à la sauce sésame (麻酱面) (#16).",
       "tags": [
@@ -3145,8 +3145,8 @@
       "neighborhood": "The Bund (Huangpu)",
       "address": "3F, Bund 22, 22 Zhongshan East 2nd Road, Huangpu",
       "coords": [
-        121.4945,
-        31.2305
+        121.490049,
+        31.232502
       ],
       "description": "Nouilles aux œufs de crabe avec vue directe sur le fleuve et Lujiazui (#41).",
       "tags": [
@@ -3171,8 +3171,8 @@
       "neighborhood": "Huangpu (Nanjing Rd / partout)",
       "address": "97 Huanghe Road / Nanjing Road (multiples adresses)",
       "coords": [
-        121.4706,
-        31.2356
+        121.46781,
+        31.244784
       ],
       "description": "Les célèbres brioches poêlées juteuses au bouillon (shengjianbao) de Shanghai (#20, #41).",
       "tags": [
@@ -3197,8 +3197,8 @@
       "neighborhood": "Huangpu (Dashijie)",
       "address": "46 Yunnan South Road, Huangpu",
       "coords": [
-        121.481,
-        31.2275
+        121.465541,
+        31.22267
       ],
       "description": "Spécialité culte shanghaïenne : côtelette panée & gâteaux de riz (排骨年糕), nouilles à l'oignon vert et wontons (#49).",
       "tags": [
@@ -3223,8 +3223,8 @@
       "neighborhood": "Huangpu (People's Square)",
       "address": "90 Huanghe Road, Huangpu",
       "coords": [
-        121.4709,
-        31.2353
+        121.466475,
+        31.236277
       ],
       "description": "Institution des xiaolongbao frais faits minute (soupe + crabe) juste à côté de People's Square (#20).",
       "tags": [
@@ -3248,8 +3248,8 @@
       "neighborhood": "Yuyuan (Vieille Ville)",
       "address": "85 Yuyuan Road (Yuyuan Bazaar), Huangpu",
       "coords": [
-        121.4926,
-        31.2268
+        121.487102,
+        31.228534
       ],
       "description": "Maison historique des xiaolongbao au cœur du bazar de Yuyuan (#20).",
       "tags": [
@@ -3274,8 +3274,8 @@
       "neighborhood": "Concession Française (Xuhui)",
       "address": "41 Tianping Road, Xuhui",
       "coords": [
-        121.4378,
-        31.2022
+        121.453842,
+        31.218064
       ],
       "description": "Table culte de cuisine shanghaïenne traditionnelle (réservation conseillée) (#20).",
       "tags": [
@@ -3299,8 +3299,8 @@
       "neighborhood": "Huangpu (People's Square / Yunnan Rd)",
       "address": "Dingxing Rd / Yunnan South Rd / Centre Huangpu",
       "coords": [
-        121.4776,
-        31.2312
+        121.47309,
+        31.233153
       ],
       "description": "Pépites locales du guide #58 : Yangfang 333, Shu Cai Ji Sheng Jian, pâtisserie Luxihe Taosu (butter mochi puffs), Dingxing Road Jianbing et Shangtang Yunnan Xiaoguan.",
       "tags": [
@@ -3325,8 +3325,8 @@
       "neighborhood": "Huangpu (Julu Rd)",
       "address": "158 Julu Road, B1, Huangpu",
       "coords": [
-        121.4648,
-        31.2248
+        121.461768,
+        31.225204
       ],
       "description": "Grande cour souterraine remplie de bars, restaurants et clubs, spot incontournable de la vie nocturne shanghaïenne (#20).",
       "tags": [
@@ -3351,8 +3351,8 @@
       "neighborhood": "Xintiandi (Huangpu)",
       "address": "North Block Xintiandi, Lane 181 Taicang Road",
       "coords": [
-        121.4754,
-        31.2214
+        121.470883,
+        31.223351
       ],
       "description": "Superbe boutique + café façon bibliothèque dans une maison shikumen historique de Xintiandi (#11).",
       "tags": [
@@ -3377,8 +3377,8 @@
       "neighborhood": "Jing'an (Nanjing West Rd)",
       "address": "JC Plaza, 1225 Nanjing West Road, Jing'an",
       "coords": [
-        121.4545,
-        31.2266
+        121.44992,
+        31.228496
       ],
       "description": "Café minimaliste Maison Margiela connu pour ses gâteaux blancs architecturaux et cafés (#11).",
       "tags": [
@@ -3403,8 +3403,8 @@
       "neighborhood": "Concession Française / Centre",
       "address": "Secteur Anfu Rd / Huaihai Rd",
       "coords": [
-        121.4488,
-        31.2175
+        121.463858,
+        31.222744
       ],
       "description": "Célèbre pour ses boissons matcha avec latte art panda ultra mignon (#11, #41).",
       "tags": [
@@ -3429,8 +3429,8 @@
       "neighborhood": "Huangpu / Jing'an",
       "address": "Centre Shanghai (HKRI Taikoo Hui / Huaihai)",
       "coords": [
-        121.4618,
-        31.2282
+        121.45724,
+        31.230113
       ],
       "description": "Matcha glacé au nid d'abeille + tiramisu matcha (avec Affogato, Wabi Cafe, Chapter, Gathering et La Maison Rouge dans le top 11 cafés #11).",
       "tags": [
@@ -3455,8 +3455,8 @@
       "neighborhood": "Concession Française",
       "address": "Concession Française, Xuhui",
       "coords": [
-        121.4472,
-        31.2118
+        121.442604,
+        31.213688
       ],
       "description": "Coffee shop cosy recommandé dans 2 TikToks (#11, #15) pour ses lattes et son tiramisu.",
       "tags": [
@@ -3481,8 +3481,8 @@
       "neighborhood": "Xuhui (près de Wukang Mansion)",
       "address": "380 Xingguo Road, Xuhui",
       "coords": [
-        121.4342,
-        31.2096
+        121.429578,
+        31.211468
       ],
       "description": "Pâtisserie italienne virale décrite comme « pastry HEAVEN » à deux pas de Wukang Mansion (#56) !",
       "tags": [
@@ -3507,8 +3507,8 @@
       "neighborhood": "Concession Française (Wukang Rd)",
       "address": "Proche Wukang Road, Xuhui",
       "coords": [
-        121.4392,
-        31.2082
+        121.434587,
+        31.210076
       ],
       "description": "Célèbre pour ses cinnamon rolls géants près de Wukang Road (#16).",
       "tags": [
@@ -3533,8 +3533,8 @@
       "neighborhood": "The Bund / Rockbund",
       "address": "7F Shamei Building, 194 Beijing East Road, Huangpu",
       "coords": [
-        121.4864,
-        31.2405
+        121.481919,
+        31.242474
       ],
       "description": "Café perché au 7e étage avec grande fenêtre donnant sur les toits en briques rouges et la Perle de l'Orient (~68 ¥ café + gâteau) (#59).",
       "tags": [
@@ -3560,8 +3560,8 @@
       "neighborhood": "Nanjing Road / Partout",
       "address": "Nanjing East Road & grands malls de Shanghai",
       "coords": [
-        121.4812,
-        31.2361
+        121.476702,
+        31.238061
       ],
       "description": "Chaîne incontournable de thés au lait floraux au jasmin (« Must try Molly Tea!! ») (#49).",
       "tags": [
@@ -3586,8 +3586,8 @@
       "neighborhood": "Concession Française",
       "address": "Centre de Shanghai",
       "coords": [
-        121.4585,
-        31.2165
+        121.453932,
+        31.21841
       ],
       "description": "Maison de thé artisanale minimaliste recommandée dans les 7 pépites secrètes (#22).",
       "tags": [
@@ -3611,8 +3611,8 @@
       "neighborhood": "Lujiazui (Pudong)",
       "address": "2777 Binjiang Avenue, Pudong",
       "coords": [
-        121.495,
-        31.2375
+        121.491972,
+        31.240309
       ],
       "description": "Superbe musée d'art connu pour son immense baie vitrée encadrant le Bund illuminé la nuit (#15).",
       "tags": [
@@ -3638,8 +3638,8 @@
       "neighborhood": "Huangpu (Bord du fleuve)",
       "address": "678 Miaojiang Road, Huangpu",
       "coords": [
-        121.4847,
-        31.2025
+        121.493897,
+        31.203059
       ],
       "description": "Ancienne centrale électrique devenue musée d'art contemporain : GRATUIT sur réservation WeChat la veille (fermé lundi) (#43).",
       "tags": [
@@ -3664,8 +3664,8 @@
       "neighborhood": "Expo / Pudong (près de ton hôtel)",
       "address": "205 Shangnan Road, Pudong",
       "coords": [
-        121.4937,
-        31.1852
+        121.489926,
+        31.186484
       ],
       "description": "Monumental pavillon chinois rouge de l'Expo 2010 : entrée GRATUITE (réserver via WeChat la veille, fermé lundi) (#1, #43).",
       "tags": [
@@ -3690,8 +3690,8 @@
       "neighborhood": "Pudong (Century Ave)",
       "address": "1952 Century Avenue, Pudong",
       "coords": [
-        121.5347,
-        31.2219
+        121.534357,
+        31.222116
       ],
       "description": "Nouveau grand musée gratuit de Pudong (bronzes, céramiques, jades) (#1).",
       "tags": [
@@ -3716,8 +3716,8 @@
       "neighborhood": "Putuo (proche 1000 Trees)",
       "address": "50 Moganshan Road, Putuo",
       "coords": [
-        121.4486,
-        31.2428
+        121.444004,
+        31.244677
       ],
       "description": "Anciennes usines textiles transformées en galeries d'art contemporain gratuites et street art, juste à côté de 1000 Trees (#1).",
       "tags": [
@@ -3742,8 +3742,8 @@
       "neighborhood": "Rockbund / Bund",
       "address": "20 Huqiu Road, Huangpu",
       "coords": [
-        121.4872,
-        31.2425
+        121.48302,
+        31.243175
       ],
       "description": "Musée d'art contemporain dans un bâtiment Art Déco historique du quartier Rockbund (#1, #15).",
       "tags": [
@@ -3768,8 +3768,8 @@
       "neighborhood": "People's Square",
       "address": "100 Renmin Avenue, Huangpu",
       "coords": [
-        121.4768,
-        31.2312
+        121.470882,
+        31.233371
       ],
       "description": "Célèbre pour sa maquette géante de tout Shanghai et son architecture (#1).",
       "tags": [
@@ -3794,8 +3794,8 @@
       "neighborhood": "Putuo / Jing'an",
       "address": "170 Anyuan Road, Putuo",
       "coords": [
-        121.4406,
-        31.2431
+        121.439784,
+        31.243687
       ],
       "description": "Célèbre temple bouddhiste actif abritant deux statues de Bouddha en jade blanc (#1, #16).",
       "tags": [
@@ -3820,8 +3820,8 @@
       "neighborhood": "Xujiahui (Xuhui)",
       "address": "158 Puxi Road, Xuhui",
       "coords": [
-        121.4348,
-        31.1922
+        121.43018,
+        31.194077
       ],
       "description": "Grande cathédrale néogothique en briques rouges en plein Xujiahui (#1).",
       "tags": [
@@ -3846,8 +3846,8 @@
       "neighborhood": "The Bund / Lujiazui",
       "address": "Jinling East Road Ferry Pier, Huangpu",
       "coords": [
-        121.4922,
-        31.2336
+        121.48774,
+        31.235594
       ],
       "description": "Astuce géniale (#6, #7, #43) : la même vue skyline qu'une croisière à 120 ¥ pour seulement 2 yuans (0,25 €) au coucher du soleil !",
       "tags": [
@@ -3873,8 +3873,8 @@
       "neighborhood": "Lujiazui (Pudong)",
       "address": "Intersection Huayuan Shiqiao Rd & Dongtai Rd (Lujiazui)",
       "coords": [
-        121.5062,
-        31.2344
+        121.501791,
+        31.236436
       ],
       "description": "L'angle photo viral en contre-plongée pour cadrer les 3 géants ensemble : Shanghai Tower, SWFC et Jin Mao (#22).",
       "tags": [
@@ -3899,8 +3899,8 @@
       "neighborhood": "Pudong Riverside (Lujiazui)",
       "address": "Binjiang Avenue (face au Bund), Pudong",
       "coords": [
-        121.4944,
-        31.236
+        121.489948,
+        31.237999
       ],
       "description": "Promenade au bord de l'eau côté Pudong offrant une vue sublime sur le Bund illuminé de nuit (#22).",
       "tags": [
@@ -3925,8 +3925,8 @@
       "neighborhood": "The Bund Nord",
       "address": "500 Zhongshan East 1st Road, Huangpu",
       "coords": [
-        121.4911,
-        31.243
+        121.486342,
+        31.243693
       ],
       "description": "Top 3 des endroits à voir la nuit à Shanghai : vue dégagée sur la Perle de l'Orient et Pudong (#1, #44).",
       "tags": [
@@ -3951,8 +3951,8 @@
       "neighborhood": "Xuhui (West Bund)",
       "address": "Longteng Avenue, Xuhui",
       "coords": [
-        121.4628,
-        31.1685
+        121.461634,
+        31.161457
       ],
       "description": "Quartier culturel moderne au bord du Huangpu : musées, installations miroir, cafés et promenades (#59).",
       "tags": [
@@ -3977,8 +3977,8 @@
       "neighborhood": "Concession Française (Huangpu)",
       "address": "2 Gaolan Road, Huangpu",
       "coords": [
-        121.4694,
-        31.2179
+        121.464648,
+        31.218662
       ],
       "description": "Parc historique de style français très vivant le matin (tai-chi, danse). Voir aussi Century Park, Jing'an Sculpture Park et Gongqing Forest Park (#1).",
       "tags": [
@@ -4003,8 +4003,8 @@
       "neighborhood": "Pudong (Ligne 2)",
       "address": "1001 Jinxiu Road, Pudong",
       "coords": [
-        121.5536,
-        31.2152
+        121.548627,
+        31.218799
       ],
       "description": "Le plus grand parc urbain de Pudong avec lacs et forêts, entrée gratuite (#1).",
       "tags": [
@@ -4029,8 +4029,8 @@
       "neighborhood": "Pudong Nord",
       "address": "3 Lingqiao Gaoqiao, Pudong",
       "coords": [
-        121.5295,
-        31.3845
+        121.523976,
+        31.385959
       ],
       "description": "Grand parc forestier au confluent du Huangpu et du Yangtsé, connu pour ses champs d'herbes roses (#15).",
       "tags": [
@@ -4055,8 +4055,8 @@
       "neighborhood": "Songjiang (Ouest)",
       "address": "Sheshan, Songjiang District",
       "coords": [
-        121.1932,
-        31.0958
+        121.18873,
+        31.097838
       ],
       "description": "Colline boisée rare à Shanghai avec basilique catholique au sommet, entrée gratuite (#1).",
       "tags": [
@@ -4081,8 +4081,8 @@
       "neighborhood": "Huangpu (Huaihai Middle Rd)",
       "address": "798-988 Huaihai Middle Road, Huangpu",
       "coords": [
-        121.459,
-        31.2195
+        121.459833,
+        31.221847
       ],
       "description": "Concentration de boutiques chinoises et internationales tendance : Songmont (sacs cuir), PANE (sneakers rétro), DOCUMENTS & Peace Incense (parfums), Tamburins, ZARA 988 (#9, #27, #56).",
       "tags": [
@@ -4112,8 +4112,8 @@
       "neighborhood": "Xuhui (Anfu Rd / Hunan Rd)",
       "address": "308 Anfu Road (+ To Summer 111 Hunan Rd), Xuhui",
       "coords": [
-        121.4414,
-        31.2134
+        121.436791,
+        31.215277
       ],
       "description": "Rue ultra stylée : Harmay (beauté/mini-formats), Tagi (accessoires & souvenirs mignons), To Summer 观夏 (parfums chinois à 111 Hunan Rd), New Theatre, EIOS, Monday Sleeping Club (#27, #41, #49).",
       "tags": [
@@ -4144,8 +4144,8 @@
       "neighborhood": "Concession Française (Xuhui)",
       "address": "92 Yanqing Road, Xuhui",
       "coords": [
-        121.4508,
-        31.2162
+        121.446212,
+        31.218093
       ],
       "description": "Flagship de la marque lifestyle de Bai Jingting dans une villa vintage de Shanghai + café juste à côté ($20-100) (#27).",
       "tags": [
@@ -4174,8 +4174,8 @@
       "neighborhood": "Jing'an / Huangpu",
       "address": "Julu Road & Changle Road, Shanghai",
       "coords": [
-        121.4572,
-        31.2225
+        121.457169,
+        31.224928
       ],
       "description": "Julu Rd : boutiques tendance, cafés et bars (#9, #20). Changle Rd : streetwear et tailleurs historiques de Qipao sur mesure (#56).",
       "tags": [
@@ -4204,8 +4204,8 @@
       "neighborhood": "Jing'an / Xuhui",
       "address": "Yongyuan Road & Yuyuan Road, Jing'an",
       "coords": [
-        121.4418,
-        31.2224
+        121.434913,
+        31.222236
       ],
       "description": "Rues sous-cotées pleines de boutiques de créateurs locaux et cafés indépendants (#58).",
       "tags": [
@@ -4234,8 +4234,8 @@
       "neighborhood": "Jing'an / Hongkou (Métro Tiantong Rd)",
       "address": "Qipu Road (Métro Tiantong Rd L10/L12)",
       "coords": [
-        121.4733,
-        31.2464
+        121.468774,
+        31.248334
       ],
       "description": "Bon plan Qipao (#56) : marché de gros où l'on négocie au tiers du prix annoncé (~20 € le Qipao) !",
       "tags": [
@@ -4264,8 +4264,8 @@
       "neighborhood": "Huangpu (proche Bund Sud)",
       "address": "399 Lujiabang Road, Huangpu",
       "coords": [
-        121.4988,
-        31.2122
+        121.495194,
+        31.213775
       ],
       "description": "Marché culte pour faire faire un costume, manteau, chemise ou Qipao sur mesure en quelques jours (#1).",
       "tags": [
@@ -4295,8 +4295,8 @@
       "neighborhood": "Minhang / Hongqiao",
       "address": "3721 Hongmei Road, Minhang",
       "coords": [
-        121.3878,
-        31.1928
+        121.383157,
+        31.194658
       ],
       "description": "Célèbre marché aux perles, bijoux et souvenirs (bien négocier) (#1).",
       "tags": [
@@ -4325,8 +4325,8 @@
       "neighborhood": "Yuyuan / Vieille Ville",
       "address": "435 Renmin Road, Huangpu (près de Yuyuan)",
       "coords": [
-        121.4918,
-        31.2286
+        121.487339,
+        31.230595
       ],
       "description": "Boutique emblématique de crèmes mains vintage et souvenirs shanghaïens rétro (#44).",
       "tags": [
@@ -4356,8 +4356,8 @@
       "neighborhood": "Huangpu (Nanjing East Rd)",
       "address": "Nanjing East Road, Huangpu",
       "coords": [
-        121.4824,
-        31.2366
+        121.477906,
+        31.238564
       ],
       "description": "Flagship géant Pop Mart, Miniso Land, First Foodhall et exclusivités Chine (ex. vestes Adidas style col Tang) (#41, #49, #60).",
       "tags": [
@@ -4387,8 +4387,8 @@
       "neighborhood": "Yangpu (Wujiaochang)",
       "address": "Wujiaochang, Yangpu District",
       "coords": [
-        121.5146,
-        31.3012
+        121.510215,
+        31.303232
       ],
       "description": "Quartier étudiant animé et marché de nuit cité dans les spots nocturnes (#20).",
       "tags": [
@@ -4417,8 +4417,8 @@
       "neighborhood": "Jing'an (Métro Jing'an Temple)",
       "address": "Floors 1-2, Bldg 1, 1485 Beijing West Road, Jing'an",
       "coords": [
-        121.4488,
-        31.2275
+        121.444206,
+        31.229384
       ],
       "description": "Le célèbre banquet impérial « Palace Banquet » en plein centre de Shanghai : dîner impérial multi-services, projections immersives, spectacle théâtral en direct et option habillage/maquillage Hanfu. Réservation via Trip.com / Klook / GetYourGuide.",
       "tags": [
@@ -4444,8 +4444,8 @@
       "neighborhood": "North Bund (Raffles City · Métro Tilanqiao)",
       "address": "3F North Bund Raffles City, 999 East Daming Road, Hongkou",
       "coords": [
-        121.5062,
-        31.2526
+        121.501789,
+        31.254627
       ],
       "description": "Branche Xuyan sur le thème de la Route de la Soie / Dunhuang dans Raffles City North Bund : dîner + spectacle théâtral + costumes traditionnels, plus proche de ton hôtel que le flagship de Wenshui Rd !",
       "tags": [
@@ -4471,8 +4471,8 @@
       "neighborhood": "Putuo (Global Harbor · Ligne 4)",
       "address": "Global Harbor, 3300 Zhongshan North Road, Putuo",
       "coords": [
-        121.4083,
-        31.2345
+        121.403649,
+        31.236334
       ],
       "price": "~25-65 ¥ (~3-8 €)",
       "practical": "10h00-22h00 · Direct en métro Ligne 4 depuis ton hôtel (station Jinshajiang Rd)",
@@ -4498,8 +4498,8 @@
       "neighborhood": "Gangnam / Sinsa (Métro Sinsa L3 + DX)",
       "address": "64, Naruteo-ro, Seocho-gu, Seoul 06527",
       "coords": [
-        127.0189,
-        37.5143
+        127.017269,
+        37.515004
       ],
       "price": "Réservé",
       "practical": "À 3-5 min à pied de Sinsa Station (Sortie 4, Ligne 3 & Shinbundang) · Juste à côté de Garosu-gil !",
@@ -4580,8 +4580,8 @@
       "neighborhood": "Jing'an (Yuyuan Rd) / Huaihai Rd",
       "address": "Yuyuan Road (proche Jing'an Temple), Huaihai Middle Rd & JGC Mall",
       "coords": [
-        121.4425,
-        31.2248
+        121.44027,
+        31.22613
       ],
       "price": "~45-80 ¥ (~6-10 €)",
       "practical": "3 adresses à Shanghai (chercher « USTADONERCI Yousita » sur Amap) · Halal sans panneau visible",
@@ -4607,8 +4607,8 @@
       "neighborhood": "People's Square (Huangpu)",
       "address": "Central Plaza, Unit 103, 227 Huangpi North Road, Huangpu",
       "coords": [
-        121.4722,
-        31.2339
+        121.46672,
+        31.23142
       ],
       "price": "~100-160 ¥/pers (~13-20 €)",
       "practical": "11h00-22h00 · Juste à côté de People's Square",
@@ -4633,8 +4633,8 @@
       "neighborhood": "Huangpu (Nanjing East Rd)",
       "address": "479 East Nanjing Road, Huangpu",
       "coords": [
-        121.4818,
-        31.2367
+        121.477304,
+        31.238662
       ],
       "price": "~70-120 ¥/pers (~9-15 €)",
       "practical": "10h30-22h00 · Directement sur Nanjing East Road",
@@ -4659,8 +4659,8 @@
       "neighborhood": "Huangpu (People's Square / Nanjing Rd)",
       "address": "2F Tengfei Yuanchuang Bldg, 686 Jiujiang Road, Huangpu",
       "coords": [
-        121.4774,
-        31.2348
+        121.472889,
+        31.23675
       ],
       "price": "~110-170 ¥/pers (~14-22 €)",
       "practical": "11h00-22h30 · Dispose d'une salle de prière sur place",
@@ -4686,8 +4686,8 @@
       "neighborhood": "Huangpu (People's Square)",
       "address": "205 Zhejiang Middle Road, Huangpu",
       "coords": [
-        121.4796,
-        31.2356
+        121.475096,
+        31.237556
       ],
       "price": "~80-130 ¥/pers (~10-17 €)",
       "practical": "11h00-22h00 · Proche People's Square",
@@ -4711,8 +4711,8 @@
       "neighborhood": "Pudong (Chuansha · proche Disneyland)",
       "address": "5796 Chuansha Road, Chuansha 96 Plaza B1-2, Pudong",
       "coords": [
-        121.6968,
-        31.192
+        121.692467,
+        31.194083
       ],
       "price": "~60-100 ¥/pers (~8-13 €)",
       "practical": "10h30-21h00 · Parfait après une journée à Shanghai Disneyland !",
@@ -4737,8 +4737,8 @@
       "neighborhood": "Putuo (proche Huxi Mosque)",
       "address": "285 Changshou Road, Putuo (près de Huxi Mosque)",
       "coords": [
-        121.4372,
-        31.2412
+        121.43258,
+        31.243057
       ],
       "price": "~15-50 ¥ (~2-6 €)",
       "practical": "Journée · Combiner avec la Mosquée Huxi & le marché halal du vendredi",
@@ -4763,8 +4763,8 @@
       "neighborhood": "Multiples adresses (Shanghai)",
       "address": "Plusieurs adresses à Shanghai (chercher 西安建宏 sur Amap)",
       "coords": [
-        121.4665,
-        31.2298
+        121.461954,
+        31.231724
       ],
       "price": "~40-80 ¥/pers (~5-10 €)",
       "practical": "11h00-22h00 · Aussi présent à Suzhou & Hangzhou",
@@ -4789,8 +4789,8 @@
       "neighborhood": "Jiading (Anting : Ouest)",
       "address": "Room 109, 1080 Moyu South Road, Anting, Jiading",
       "coords": [
-        121.168,
-        31.2885
+        121.163463,
+        31.290397
       ],
       "price": "~35-60 ¥ (~5-8 €)",
       "practical": "10h00-22h00 · ⚠️ UNIQUEMENT la branche Jiading Anting est halal",
@@ -4815,8 +4815,8 @@
       "neighborhood": "Putuo / Jing'an",
       "address": "No. 3, Lane 1328 Changde Road, Putuo",
       "coords": [
-        121.4347,
-        31.2427
+        121.43007,
+        31.244436
       ],
       "description": "L'une des mosquées les plus actives de Shanghai : boutique bœuf/agneau devant l'entrée et grand marché street-food halal tous les vendredis !",
       "price": "Gratuit",
@@ -4841,8 +4841,8 @@
       "neighborhood": "Pudong (proche Lujiazui / ton hôtel)",
       "address": "375 Yuanshen Road, Pudong New Area",
       "coords": [
-        121.5288,
-        31.2379
+        121.528798,
+        31.237869
       ],
       "price": "Gratuit",
       "practical": "Ouverte aux prières quotidiennes · À ~15 min de ton hôtel Yihotel",
@@ -4867,8 +4867,8 @@
       "neighborhood": "Pudong (Jinqiao)",
       "address": "EKA Tianwu, 535 Jinqiao Road, Pudong New Area",
       "coords": [
-        121.562,
-        31.265
+        121.557756,
+        31.267159
       ],
       "price": "EKA gratuit · Banquet ~350-600 ¥",
       "practical": "Double spot Pudong : parc architectural shopping ultra esthétique + 4e adresse Banquet Impérial (Shuyanfu) !",
@@ -4894,8 +4894,8 @@
       "neighborhood": "Jing'an",
       "address": "487 Shimen Road No. 2, Jing'an",
       "coords": [
-        121.4602,
-        31.2361
+        121.455635,
+        31.238005
       ],
       "price": "~15-35 ¥ (~2-5 €)",
       "practical": "Matin · Petit-déj authentique de Shanghai",
@@ -4920,8 +4920,8 @@
       "neighborhood": "Huangpu (Nanjing Rd / partout)",
       "address": "Nanjing East Road / Multiples adresses à Shanghai",
       "coords": [
-        121.4808,
-        31.2355
+        121.470114,
+        31.237804
       ],
       "price": "~130-180 ¥/pers (~17-23 €)",
       "practical": "Ouvert très tard (souvent jusqu'à 03h-07h) · Service légendaire + spectacle nouilles",
@@ -4946,8 +4946,8 @@
       "neighborhood": "Huangpu (Madang Rd / Xintiandi)",
       "address": "458 Madang Road, Huangpu",
       "coords": [
-        121.4748,
-        31.2112
+        121.470434,
+        31.214162
       ],
       "price": "Gratuit",
       "practical": "10h00-22h00 · Décoration de Noël anges & perles géantes en décembre !",
@@ -4973,8 +4973,8 @@
       "neighborhood": "Shanghai (Parc AIRPARK)",
       "address": "Parc AIRPARK, Shanghai",
       "coords": [
-        121.423,
-        31.2245
+        121.418361,
+        31.226347
       ],
       "price": "~50-100 ¥ (~6-13 €)",
       "practical": "Ouvert jusqu'au 21 février 2027 · Neige toute la journée + coins photo + café caché",
@@ -5000,8 +5000,8 @@
       "neighborhood": "Jing'an / Disneytown / Xintiandi",
       "address": "Jing'an Kerry Centre (1515 Nanjing West Rd) + Disneytown + The Hub",
       "coords": [
-        121.4504,
-        31.2233
+        121.44581,
+        31.225189
       ],
       "price": "Gratuit",
       "practical": "Meilleur horaire : 17h00-18h30 en semaine (lumières allumées, moins de foule)",
@@ -5026,8 +5026,8 @@
       "neighborhood": "North Bund (Hongkou)",
       "address": "501 East Daming Road, Hongkou (North Bund)",
       "coords": [
-        121.4988,
-        31.2494
+        121.494363,
+        31.251407
       ],
       "price": "~120-180 ¥ (~15-23 €)",
       "practical": "Top au coucher de soleil & de nuit · Sans la foule du Bund",
@@ -5053,8 +5053,8 @@
       "neighborhood": "Concession Française (Xuhui)",
       "address": "Yongjia Road, Xuhui District",
       "coords": [
-        121.4535,
-        31.2098
+        121.448919,
+        31.211702
       ],
       "price": "Gratuit (balade)",
       "practical": "Matin ou après-midi tranquille · Platanes, vieilles villas & cafés en terrasse",
@@ -5079,8 +5079,8 @@
       "neighborhood": "Jing'an (Nanjing West Rd)",
       "address": "2066 Nanjing West Road, Jing'an",
       "coords": [
-        121.4422,
-        31.2244
+        121.437592,
+        31.226273
       ],
       "price": "Entrée gratuite · Luxe d'occasion",
       "practical": "10h00-22h00 · Louis Vuitton, Cartier, Dior, Gucci, Rolex, Apple d'occasion",
@@ -5110,8 +5110,8 @@
       "neighborhood": "Jing'an (Nanjing West Rd)",
       "address": "Maoming North Road / Weihai Road, Jing'an",
       "coords": [
-        121.4585,
-        31.2315
+        121.45692,
+        31.23021
       ],
       "price": "Gratuit (accès)",
       "practical": "10h00-22h00 · À 2 pas de LV The Louis & West Nanjing Rd",
@@ -5142,8 +5142,8 @@
       "neighborhood": "Jing'an (Gare de Shanghai)",
       "address": "SC Plaza / 1688 Zhongxing Road, Jing'an",
       "coords": [
-        121.46,
-        31.2505
+        121.455433,
+        31.252398
       ],
       "price": "~200 ¥ (~25 €) examen + lunettes",
       "practical": "09h30-19h00 · Test de vue sur place et lunettes prêtes en 20 minutes !",
@@ -5172,8 +5172,8 @@
       "neighborhood": "Hongdae (Métro Hongik Univ. Sortie 3)",
       "address": "2F, 212-22 Donggyo-ro, Mapo-gu, Seoul",
       "coords": [
-        126.9234,
-        37.5567
+        126.924391,
+        37.55927
       ],
       "price": "~15 000-25 000 ₩ (~10-17 €)",
       "practical": "Attention : fermé tous les vendredis ! Très populaire à Hongdae · Cuisine coréenne 100 % halal",
@@ -5198,8 +5198,8 @@
       "neighborhood": "Itaewon (proche Grande Mosquée)",
       "address": "15 Usadan-ro 10-gil, Yongsan-gu, Seoul",
       "coords": [
-        126.9968,
-        37.5335
+        126.996418,
+        37.533264
       ],
       "price": "~14 000-24 000 ₩ (~9-16 €)",
       "practical": "11h30-21h00 · Jajangmyeon, Bibimbap, Bulgogi & BBQ halal",
@@ -5225,8 +5225,8 @@
       "neighborhood": "Myeongdong (Jung-gu)",
       "address": "13-8 Toegye-ro 24-gil, Myeongdong, Jung-gu",
       "coords": [
-        126.9885,
-        37.5605
+        126.987669,
+        37.56037
       ],
       "price": "~25 000-45 000 ₩/pers (~17-30 €)",
       "practical": "11h30-22h00 · En plein cœur de Myeongdong",
@@ -5251,8 +5251,8 @@
       "neighborhood": "Gangnam (tout près de ton hôtel !)",
       "address": "9 Teheran-ro 16-gil, Gangnam-gu, Seoul",
       "coords": [
-        127.0332,
-        37.4988
+        127.033958,
+        37.498941
       ],
       "price": "~18 000-35 000 ₩ (~12-23 €)",
       "practical": "À ~10 min en métro/taxi de ton Hotel Tirol !",
@@ -5304,8 +5304,8 @@
       "neighborhood": "Hongdae (Mapo-gu)",
       "address": "Eoulmadang-ro, Mapo-gu, Seoul",
       "coords": [
-        126.9218,
-        37.5542
+        126.922475,
+        37.553686
       ],
       "price": "~15 000-28 000 ₩ (~10-19 €)",
       "practical": "11h30-22h00 · En plein Hongdae",
@@ -5409,8 +5409,8 @@
       "neighborhood": "Seongsu (Seongdong-gu)",
       "address": "221 Achasan-ro, Seongdong-gu, Seoul",
       "coords": [
-        127.0642,
-        37.5425
+        127.068026,
+        37.54087
       ],
       "price": "~10 000-16 000 ₩ (~7-11 €)",
       "practical": "Pratique pendant ta balade shopping & cafés à Seongsu",
@@ -5435,8 +5435,8 @@
       "neighborhood": "Sinchon (Seodaemun-gu)",
       "address": "38 Yonsei-ro 7an-gil, Seodaemun-gu, Seoul",
       "coords": [
-        126.9355,
-        37.5578
+        126.934715,
+        37.55832
       ],
       "price": "~11 000-16 000 ₩ (~7-11 €)",
       "practical": "11h00-14h30 & 16h30-20h30 · Très apprécié des étudiants & voyageurs musulmans",
@@ -5462,8 +5462,8 @@
       "neighborhood": "Sinchon (Seodaemun-gu)",
       "address": "31 Yonsei-ro 7an-gil (+ Sinchon Burger 53-21 Changcheon-dong)",
       "coords": [
-        126.9351,
-        37.5574
+        126.935054,
+        37.558045
       ],
       "price": "~9 000-15 000 ₩ (~6-10 €)",
       "practical": "Rapide & abordable près de Sinchon / Hongdae",
@@ -5489,8 +5489,8 @@
       "neighborhood": "Itaewon (Yongsan-gu)",
       "address": "176 Itaewon-ro / 34-19 & 132-8 Itaewon-dong, Yongsan-gu",
       "coords": [
-        126.9945,
-        37.5345
+        126.993426,
+        37.534268
       ],
       "price": "~10 000-25 000 ₩ (~7-17 €)",
       "practical": "Quartier n°1 halal de Séoul : 집밥김선생 (34-19), PB+ Pizza/Burger (132-8), Alpedo (baklavas), Lepak Laa, Resto Marocain !",
@@ -5568,8 +5568,8 @@
       "neighborhood": "Seoul Station (Yongsan-gu)",
       "address": "15 Mallijae-ro 40-gil, Yongsan-gu, Seoul",
       "coords": [
-        126.9688,
-        37.5542
+        126.968353,
+        37.554699
       ],
       "price": "~11 000-16 000 ₩ (~7-11 €)",
       "practical": "11h00-15h30 & 17h00-21h00 tous les jours · Parfait par grand froid en décembre !",
@@ -5595,8 +5595,8 @@
       "neighborhood": "Ewha / Sinchon (Sortie 3 Ewha Univ.)",
       "address": "56-110 Daehyeon-dong, Seodaemun-gu, Seoul",
       "coords": [
-        126.9458,
-        37.5582
+        126.945448,
+        37.558463
       ],
       "price": "~12 000-18 000 ₩ (~8-12 €)",
       "practical": "Métro Ewha Womans Univ. Sortie 3 → descendre les escaliers en face du Starbucks",
@@ -5621,8 +5621,8 @@
       "neighborhood": "Jongno 3-ga (Jongno-gu)",
       "address": "Ruelle BBQ de Jongno 3-ga, Jongno-gu, Seoul",
       "coords": [
-        126.9905,
-        37.5718
+        126.99089,
+        37.573001
       ],
       "price": "~18 000-28 000 ₩/pers (~12-19 €)",
       "practical": "Soirée · Ambiance pojangmacha / rue animée élue « quartier le plus cool du monde »",
@@ -5647,8 +5647,8 @@
       "neighborhood": "Euljiro / Chungmuro (Jung-gu)",
       "address": "1F, 30 Mareunnae-ro 2-gil, Jung-gu, Seoul",
       "coords": [
-        126.9924,
-        37.5642
+        126.991506,
+        37.56333
       ],
       "price": "~14 000-20 000 ₩ (~9-13 €)",
       "practical": "Midi & soir · Poulet sauté épicé au chou & fromage",
@@ -5673,8 +5673,8 @@
       "neighborhood": "Seongsu (Seongdong-gu)",
       "address": "22-1 Seongsu-dong 2-ga, Seongdong-gu, Seoul",
       "coords": [
-        127.0548,
-        37.5432
+        127.056678,
+        37.545243
       ],
       "price": "~10 000-16 000 ₩ (~7-11 €)",
       "practical": "Très populaire · Soupe de nouilles aux palourdes (sans porc)",
@@ -5699,8 +5699,8 @@
       "neighborhood": "Itaewon / Haebangchon (Yongsan-gu)",
       "address": "109 Bogwang-ro (+ byTOFU 10 Sowol-ro 20-gil), Yongsan-gu",
       "coords": [
-        126.9932,
-        37.5322
+        126.994474,
+        37.532454
       ],
       "price": "~15 000-25 000 ₩ (~10-17 €)",
       "practical": "100 % végétal / halal-friendly · Idéal pour goûter des classiques coréens sans porc",
@@ -5725,8 +5725,8 @@
       "neighborhood": "Jongno 5-ga (Jongno-gu)",
       "address": "88 Changgyeonggung-ro, Jongno-gu, Seoul",
       "coords": [
-        126.9996,
-        37.5701
+        127.00033,
+        37.57045
       ],
       "price": "Entrée gratuite · Plats 3 000-10 000 ₩ (~2-7 €)",
       "practical": "09h00-22h30 · Prévoir espèces · Bindaetteok, kalguksu (Andongjip), twisted donuts",
@@ -5751,8 +5751,8 @@
       "neighborhood": "Myeongdong (Jung-gu)",
       "address": "111 Chungmuro 2-ga, Jung-gu, Seoul",
       "coords": [
-        126.9854,
-        37.5634
+        126.986499,
+        37.562015
       ],
       "price": "Entrée gratuite · Stands ~4 000-10 000 ₩ (espèces !)",
       "practical": "17h00-23h00 · Plusieurs stands halal certifiés (brochettes agneau/poulet) + bonbon dalgona Squid Game · Prévoir espèces",
@@ -5778,8 +5778,8 @@
       "neighborhood": "Hoehyeon / Seoul Station",
       "address": "21 Namdaemunsijang 4-gil, Jung-gu, Seoul",
       "coords": [
-        126.9776,
-        37.5592
+        126.977654,
+        37.559186
       ],
       "price": "Entrée gratuite · Snacks ~2 000-8 000 ₩",
       "practical": "09h00-17h00 (fermé dimanche) · Hotteok, kalguksu & souvenirs pas chers",
@@ -5804,8 +5804,8 @@
       "neighborhood": "Gangnam (tout près de ton hôtel !)",
       "address": "1F POSCO Center, 440 Teheran-ro, Gangnam-gu",
       "coords": [
-        127.0566,
-        37.5065
+        127.056131,
+        37.505815
       ],
       "price": "~6 000-10 000 ₩ (~4-7 €)",
       "practical": "Lun-Ven 07h30-21h00 · Sam-Dim 08h30-21h00 · Super spot architecture à Gangnam",
@@ -5831,8 +5831,8 @@
       "neighborhood": "Seongsu (Seongdong-gu)",
       "address": "37-30 Yeonmujang-gil, Seongdong-gu, Seoul",
       "coords": [
-        127.0539,
-        37.5436
+        127.053922,
+        37.543648
       ],
       "price": "~4 000-6 500 ₩/donut (~3-4,5 €)",
       "practical": "Y aller tôt (file fréquente) · « Best donuts in Séoul »",
@@ -5857,8 +5857,8 @@
       "neighborhood": "Seongsu (Seongdong-gu)",
       "address": "1F, 56-1 Yeonmujang-gil, Seongdong-gu, Seoul",
       "coords": [
-        127.0556,
-        37.5442
+        127.055466,
+        37.542305
       ],
       "price": "12 000 ₩ le sachet de 4 (~8 €)",
       "practical": "09h00-22h00 · Halal-friendly (beurre & sel) · Juste à côté d'I'm Donut",
@@ -5884,8 +5884,8 @@
       "neighborhood": "Seongsu / Seoul Forest",
       "address": "668-90 Seongsu-dong 1-ga (+ Mitbord 1 Seongsuil-ro, Tenné 55 Ttukseom-ro 17ga-gil)",
       "coords": [
-        127.0442,
-        37.5466
+        127.042457,
+        37.547218
       ],
       "price": "~5 500-9 000 ₩ (~4-6 €)",
       "practical": "11h00-21h00 · Tous halal-friendly autour de Seoul Forest",
@@ -5911,8 +5911,8 @@
       "neighborhood": "Seoul Forest / Seongsu",
       "address": "44-13 Seoulsup 2-gil, Seongdong-gu, Seoul",
       "coords": [
-        127.0435,
-        37.5476
+        127.043282,
+        37.54611
       ],
       "price": "~18 000-24 000 ₩ (~12-16 €)",
       "practical": "Un peu cher pour Séoul mais hype 100 % méritée !",
@@ -5937,8 +5937,8 @@
       "neighborhood": "Ikseon-dong (Jongno 3-ga)",
       "address": "31 Donhwamun-ro 11da-gil, Jongno-gu, Seoul",
       "coords": [
-        126.9892,
-        37.5739
+        126.990285,
+        37.573676
       ],
       "price": "~12 000-18 000 ₩ (~8-12 €)",
       "practical": "08h00-22h00 · Y aller tôt le matin pour éviter la queue",
@@ -5964,8 +5964,8 @@
       "neighborhood": "Yeonhui-dong (proche Hongdae)",
       "address": "99 Yeonhui-ro 27-gil, Seodaemun-gu, Seoul",
       "coords": [
-        126.9315,
-        37.5718
+        126.932183,
+        37.570325
       ],
       "price": "~6 000-12 000 ₩ (~4-8 €)",
       "practical": "Ambiance super mignonne & calme dans le quartier Yeonhui-dong",
@@ -5990,8 +5990,8 @@
       "neighborhood": "Hongdae / Mangwon (Mapo-gu)",
       "address": "475-22 Seogyo-dong, Mapo-gu, Seoul",
       "coords": [
-        126.9125,
-        37.554
+        126.911701,
+        37.555434
       ],
       "price": "~5 500-8 000 ₩ (~4-5,5 €)",
       "practical": "L'un des rares cafés sans musique de Séoul pour souffler un coup",
@@ -6016,8 +6016,8 @@
       "neighborhood": "Haebangchon / Itaewon (Yongsan-gu)",
       "address": "2F, 2 Sinheung-ro 3ga-gil, Yongsan-gu, Seoul",
       "coords": [
-        126.9858,
-        37.5418
+        126.986272,
+        37.541298
       ],
       "price": "~7 000-12 000 ₩ (~5-8 €)",
       "practical": "Énormes parts de gâteaux 100 % végétaux & halal-friendly",
@@ -6095,8 +6095,8 @@
       "neighborhood": "Myeongdong / Partout",
       "address": "13 Myeongdong 9-gil, Jung-gu, Seoul",
       "coords": [
-        126.9845,
-        37.5646
+        126.98478,
+        37.564407
       ],
       "price": "~2 000-4 500 ₩ (~1,5-3 € !)",
       "practical": "Partout à Séoul · Énormes iced americanos & boissons pour 2 €",
@@ -6121,8 +6121,8 @@
       "neighborhood": "Jongno / Sajik (proche Gyeongbokgung)",
       "address": "Chercher « 7-eleven Jongno Sajik Branch » sur Naver Map",
       "coords": [
-        126.9682,
-        37.5762
+        126.964124,
+        37.573574
       ],
       "price": "Snacks ~2 000-5 000 ₩",
       "practical": "Ramen / boisson avec vue panoramique culte sur Séoul",
@@ -6229,8 +6229,8 @@
       "neighborhood": "Jongno-gu (Direct Ligne 3 depuis ton hôtel !)",
       "address": "161 Sajik-ro, Jongno-gu, Seoul",
       "coords": [
-        126.977,
-        37.5796
+        126.978379,
+        37.577875
       ],
       "price": "3 000 ₩ (~2 €) · GRATUIT en Hanbok !",
       "practical": "09h00-17h00 (fermé mardi) · Relève de la garde à 10h & 14h · Direct Ligne 3 depuis Sinsa",
@@ -6255,8 +6255,8 @@
       "neighborhood": "Anguk (Direct Ligne 3 depuis ton hôtel !)",
       "address": "99 Yulgok-ro, Jongno-gu, Seoul",
       "coords": [
-        126.991,
-        37.5794
+        126.990498,
+        37.578901
       ],
       "price": "3 000 ₩ palais · +5 000 ₩ Jardin Secret",
       "practical": "09h00-17h30 (fermé lundi) · Réserver la visite du Secret Garden",
@@ -6281,8 +6281,8 @@
       "neighborhood": "Anguk (Direct Ligne 3 depuis ton hôtel !)",
       "address": "37 Gyedong-gil, Jongno-gu, Seoul",
       "coords": [
-        126.9836,
-        37.5826
+        126.986445,
+        37.579172
       ],
       "price": "Gratuit",
       "practical": "Ouvert aux visiteurs 10h00-17h00 (quartier habité, respecter le calme)",
@@ -6335,8 +6335,8 @@
       "neighborhood": "Namsan / Myeongdong",
       "address": "105 Namsangongwon-gil, Yongsan-gu, Seoul",
       "coords": [
-        126.9882,
-        37.5512
+        126.987868,
+        37.551123
       ],
       "price": "Parc gratuit · Observatoire ~21 000 ₩ (~14 €) · Téléphérique ~15 000 ₩",
       "practical": "10h00-22h30 · Magique au coucher de soleil & de nuit",
@@ -6362,8 +6362,8 @@
       "neighborhood": "Jamsil (Songpa-gu · 15 min de Gangnam)",
       "address": "300 Olympic-ro, Songpa-gu, Seoul",
       "coords": [
-        127.1025,
-        37.5125
+        127.101909,
+        37.512926
       ],
       "price": "~29 000-31 000 ₩ (~20 €)",
       "practical": "10h30-22h00 · Plancher de verre vertigineux · Lotte World Mall au pied",
@@ -6415,8 +6415,8 @@
       "neighborhood": "Hyehwa / Dongdaemun",
       "address": "41 Naksan-gil, Jongno-gu, Seoul",
       "coords": [
-        127.0075,
-        37.5805
+        127.007609,
+        37.580534
       ],
       "price": "Gratuit",
       "practical": "24h/24 · Remparts illuminés super beaux au coucher du soleil et de nuit",
@@ -6442,8 +6442,8 @@
       "neighborhood": "Gangnam / Samseong (tout près de ton hôtel !)",
       "address": "513 Yeongdong-daero, Gangnam-gu, Seoul (COEX Mall)",
       "coords": [
-        127.0598,
-        37.5101
+        127.059159,
+        37.511824
       ],
       "price": "Gratuit",
       "practical": "10h30-22h00 · Sapin géant en décembre + salle de prière au 3F South · À 15 min de l'Hotel Tirol",
@@ -6474,8 +6474,8 @@
       "neighborhood": "Seongsu (Seongdong-gu)",
       "address": "273 Ttukseom-ro & 139 Gangbyeonbuk-ro, Seongdong-gu",
       "coords": [
-        127.0374,
-        37.5444
+        127.03751,
+        37.54441
       ],
       "price": "Gratuit",
       "practical": "Combiner avec les cafés & boutiques de Seongsu + passerelle piétonne Seongsu",
@@ -6501,8 +6501,8 @@
       "neighborhood": "Yeouido (Ligne 5/9)",
       "address": "330 Yeouidong-ro, Yeongdeungpo-gu, Seoul",
       "coords": [
-        126.9344,
-        37.5284
+        126.93297,
+        37.52773
       ],
       "price": "Gratuit · Location vélo ~3 000-5 000 ₩/h",
       "practical": "Top au coucher de soleil · Ramen machine en supérette au bord de l'eau !",
@@ -6528,8 +6528,8 @@
       "neighborhood": "Mapo-gu (proche Hongdae)",
       "address": "95 Haneulgongwon-ro, Mapo-gu, Seoul",
       "coords": [
-        126.8855,
-        37.5681
+        126.886017,
+        37.569166
       ],
       "price": "Gratuit",
       "practical": "Superbe vue sur le fleuve Han et les champs d'herbes argentées",
@@ -6554,8 +6554,8 @@
       "neighborhood": "Nord-Est de Séoul",
       "address": "Mont Buramsan (Nowon-gu) / Bukhansan National Park",
       "coords": [
-        127.0952,
-        37.6525
+        127.078924,
+        37.670098
       ],
       "price": "Gratuit",
       "practical": "Prévoir bonnes chaussures & vêtements chauds en décembre",
@@ -6608,8 +6608,8 @@
       "neighborhood": "Jonggak / Cheonggyecheon",
       "address": "B2 Youngpoong Bookstore, 41 Cheonggyecheon-ro, Jongno-gu",
       "coords": [
-        126.9822,
-        37.5697
+        126.982179,
+        37.569668
       ],
       "price": "~10 000-20 000 ₩ (~7-13 €)",
       "practical": "10h30-22h00 · Activité unique & abordable en intérieur",
@@ -6634,8 +6634,8 @@
       "neighborhood": "Itaewon (Yongsan-gu)",
       "address": "39 Usadan-ro 10-gil, Yongsan-gu, Seoul",
       "coords": [
-        126.9975,
-        37.5334
+        126.997563,
+        37.533444
       ],
       "price": "Gratuit",
       "practical": "Ouverte tous les jours · Cœur du quartier halal d'Itaewon",
@@ -6660,8 +6660,8 @@
       "neighborhood": "Seongsu / Konkuk (Gwangjin-gu)",
       "address": "11 Dongil-ro 56-gil, Gwangjin-gu, Seoul",
       "coords": [
-        127.0712,
-        37.5522
+        127.072695,
+        37.556168
       ],
       "price": "Gratuit",
       "practical": "Très pratique lors d'une journée à Seongsu / Konkuk",
@@ -6685,8 +6685,8 @@
       "neighborhood": "Sinchon / Hongdae",
       "address": "Secteur Sinchon, Seodaemun-gu, Seoul",
       "coords": [
-        126.9378,
-        37.5572
+        126.94238,
+        37.55985
       ],
       "price": "Gratuit",
       "practical": "Pratique pendant une journée à Hongdae / Sinchon",
@@ -6743,8 +6743,8 @@
       "neighborhood": "Seongsu (Ligne 2)",
       "address": "Yeonmujang-gil, Seongdong-gu, Seoul",
       "coords": [
-        127.0561,
-        37.5445
+        127.063437,
+        37.544244
       ],
       "price": "Gratuit (balade)",
       "practical": "11h00-21h00 · Prévoir une demi-journée complète (pop-ups, Dior Seongsu, Tamburins, cafés)",
@@ -6806,8 +6806,8 @@
       "neighborhood": "Mangwon (Mapo-gu) + Bukchon",
       "address": "39 Mangwon-ro 4-gil, Mapo-gu (aussi à Bukchon)",
       "coords": [
-        126.9038,
-        37.5546
+        126.902422,
+        37.554887
       ],
       "price": "Souvenirs ~5 000-35 000 ₩",
       "practical": "12h00-20h00 · Objets illustrés de Séoul, papeterie & souvenirs super originaux",
@@ -6836,8 +6836,8 @@
       "neighborhood": "Dongdaemun (Lignes 2, 4, 5)",
       "address": "281 Eulji-ro, Jung-gu, Seoul",
       "coords": [
-        127.0095,
-        37.5665
+        127.011386,
+        37.567671
       ],
       "price": "Gratuit (accès & extérieur)",
       "practical": "Illuminé la nuit (Seoul Light DDP en décembre !) + salle de prière dédiée",
@@ -6868,8 +6868,8 @@
       "neighborhood": "Anguk / Jongno (Direct Ligne 3 !)",
       "address": "Insadong-gil, Jongno-gu, Seoul",
       "coords": [
-        126.9858,
-        37.5742
+        126.985972,
+        37.574371
       ],
       "price": "Gratuit (balade)",
       "practical": "10h00-21h00 · Ssamziegil Mall, souvenirs artisanaux & thés traditionnels",
@@ -6899,8 +6899,8 @@
       "neighborhood": "Chuncheon (~1h30 de Séoul)",
       "address": "1 Namiseom-gil, Namsan-myeon, Chuncheon-si",
       "coords": [
-        127.5255,
-        37.7912
+        127.525924,
+        37.787248
       ],
       "price": "Entrée + ferry ~16 000 ₩ (~11 €)",
       "practical": "Journée · Allées d'arbres mythiques sous la neige + hotteok au Sonata Cafe",
@@ -6977,8 +6977,8 @@
       "neighborhood": "Sud de la Corée (KTX Seoul Station)",
       "address": "Busan, South Korea",
       "coords": [
-        129.0756,
-        35.1796
+        129.04228,
+        35.11507
       ],
       "price": "KTX ~59 800 ₩/trajet (~40 €)",
       "practical": "Idéal sur 2-3 jours · Village coloré Gamcheon, temple sur la mer, plages & Half Moon Meat halal",
@@ -7003,8 +7003,8 @@
       "neighborhood": "Gyeongsangbuk-do (~2h KTX)",
       "address": "Gyeongju-si, Gyeongsangbuk-do",
       "coords": [
-        129.2247,
-        35.8562
+        129.2184,
+        35.84379
       ],
       "price": "KTX ~49 300 ₩/trajet (~33 €)",
       "practical": "Temple Bulguksa UNESCO, observatoire Cheomseongdae, boutique Zero Space Gyeongju",
@@ -7029,8 +7029,8 @@
       "neighborhood": "Gangnam / Seonjeongneung (~12 min de l'Hotel Tirol)",
       "address": "B1, 524 Seolleung-ro, Gangnam-gu, Seoul",
       "coords": [
-        127.0445,
-        37.5067
+        127.048386,
+        37.506655
       ],
       "price": "~14 000-18 000 ₩ (~9-12 €) · Massages en extra",
       "practical": "Ouvert 24h/24 ! PARFAIT le matin de ton arrivée à 04h30 (vol KE894) après avoir déposé tes valises à l'Hotel Tirol pour te doucher, faire un sauna et dormir 2-3h avant le check-in !",
@@ -7057,8 +7057,8 @@
       "neighborhood": "Starfield Hanam (Est de Gangnam · ~40 min en taxi/métro)",
       "address": "3F, Starfield Hanam, 750 Misa-daero, Hanam-si, Gyeonggi-do",
       "coords": [
-        127.2239,
-        37.5455
+        127.22374,
+        37.545436
       ],
       "price": "~25 000 ₩ (~17 €) Jjimjil Spa (6h) · ~46 000 ₩ avec piscine",
       "practical": "L'un des plus beaux spas modernes de Corée (salle nuage, sauna sel de l'Himalaya, salle média 360°, vue panoramique). Réservable sur Klook.",
@@ -7085,8 +7085,8 @@
       "neighborhood": "Incheon (à 10 min de l'aéroport ICN)",
       "address": "186 Yeongjonghaeannam-ro 321beon-gil, Jung-gu, Incheon",
       "coords": [
-        126.4565,
-        37.4375
+        126.458135,
+        37.437209
       ],
       "price": "~50 000-65 000 ₩ (~34-44 €) pour 6h (réservable sur Klook)",
       "practical": "Ouvert 10h-21h · Spa aquatique de luxe (piscine à débordement chauffée extérieure en hiver, grottes LED, jjimjilbang chic). Navette gratuite depuis ICN T1/T2.",
@@ -7113,8 +7113,8 @@
       "neighborhood": "Gangwon-do (~1h15 depuis Séoul · Train ITX ou navette Klook)",
       "address": "688 Bukhangangbyeon-gil, Namsan-myeon, Chuncheon-si, Gangwon-do",
       "coords": [
-        127.5872,
-        37.8165
+        127.589238,
+        37.824348
       ],
       "price": "~60-90 € tout compris sur Klook (navette A/R + forfait + skis + combi)",
       "practical": "La station la plus proche et facile d'accès depuis Séoul (même en train ITX direct !). Idéale débutants/intermédiaires, combinable avec Nami Island.",
@@ -7141,8 +7141,8 @@
       "neighborhood": "Gangwon-do (~1h30 en navette depuis Gangnam / Hongdae)",
       "address": "262 Hanchigol-gil, Seo-myeon, Hongcheon-gun, Gangwon-do",
       "coords": [
-        127.6825,
-        37.6448
+        127.67553,
+        37.643584
       ],
       "price": "~70-100 € tout compris sur Klook (navette A/R + forfait + matériel + combi)",
       "practical": "Station plus grande et animée (Snowy Land pour la luge + 12 pistes + ski nocturne). Navettes directes depuis Gangnam/Myeongdong via Klook.",
@@ -7169,8 +7169,8 @@
       "neighborhood": "Huaihai Rd · Concession Française (Métro South Shaanxi Rd)",
       "address": "887 Huaihai Middle Road, Huangpu District, Shanghai",
       "coords": [
-        121.4608,
-        31.2193
+        121.456238,
+        31.221214
       ],
       "price": "Moins cher qu'en France · Tax Refund possible",
       "practical": "5 étages géants : atelier UTme! (t-shirts custom Shanghai), Uniqlo Coffee, fleurs, collections exclusives Asie · Ouvert 10h-22h.",
@@ -7202,8 +7202,8 @@
       "neighborhood": "Nanjing East Rd / People's Square",
       "address": "829 Nanjing East Road, Huangpu District, Shanghai",
       "coords": [
-        121.4754,
-        31.2351
+        121.470882,
+        31.237045
       ],
       "price": "Sneakers & textile exclusifs Chine",
       "practical": "À 3 min à pied de No. 3 Warehouse ! 4 étages, sneakers exclusives Asie, espace Jordan & studio Nike By You (personnalisation).",
@@ -7234,8 +7234,8 @@
       "neighborhood": "Huaihai Rd (Métro South Shaanxi Rd L1/10/12)",
       "address": "999 Huaihai Middle Road, Xuhui District, Shanghai",
       "coords": [
-        121.4586,
-        31.216
+        121.453389,
+        31.217565
       ],
       "price": "Accès libre · Marques internationales & luxe",
       "practical": "Collé au métro South Shaanxi Rd et à 3 min du grand Uniqlo : Apple Store, Zara, Muji, Lululemon, Salomon, Arc'teryx, Nike, Sephora, IMAX.",
@@ -7268,8 +7268,8 @@
       "neighborhood": "Huaihai Rd (à 3 min du grand Uniqlo)",
       "address": "755 Huaihai Middle Road, Huangpu District, Shanghai",
       "coords": [
-        121.4638,
-        31.2202
+        121.459247,
+        31.222121
       ],
       "price": "Prix bien plus doux qu'en Europe",
       "practical": "3 étages complets : vêtements, papeterie, déco, valises, snacks japonais, Café & Meal MUJI et librairie.",
@@ -7300,8 +7300,8 @@
       "neighborhood": "Huaihai Rd (proche Xintiandi)",
       "address": "523 Huaihai Middle Road, Huangpu District, Shanghai",
       "coords": [
-        121.4694,
-        31.2216
+        121.464212,
+        31.222511
       ],
       "price": "Streetwear, sneakers rares & pop-ups",
       "practical": "Le QG de la jeunesse stylée de Shanghai : boutiques streetwear chinoises/coréennes, sneakers limitées, expos design et cafés.",
@@ -7333,8 +7333,8 @@
       "neighborhood": "Lujiazui · Pudong (tout près de ton Yihotel !)",
       "address": "8 Century Avenue, Lujiazui, Pudong, Shanghai",
       "coords": [
-        121.5015,
-        31.2367
+        121.497951,
+        31.238201
       ],
       "price": "Luxe, Apple, Uniqlo, City'super",
       "practical": "Connecté au métro Lujiazui (L2/14), juste au pied de la Tour Perle : Apple Store sous son cylindre de verre géant, grandes marques, supermarché chic City'super.",
@@ -7366,8 +7366,8 @@
       "neighborhood": "Pudong Qiantan (~12 min de ton Yihotel !)",
       "address": "500 Dongyu Road, Pudong New Area, Shanghai",
       "coords": [
-        121.4796,
-        31.1536
+        121.476892,
+        31.154533
       ],
       "price": "Nike, Adidas, Zara, Muji, Lululemon, Pop Mart, Tsutaya",
       "practical": "Métro Oriental Sports Center (L6/8/11) ou 10-12 min en Didi depuis ton Yihotel ! Architecture superbe, librairie Tsutaya Books, piste de running sur le toit.",
@@ -7401,8 +7401,8 @@
       "neighborhood": "Nanjing West Rd (Métro Nanjing West Rd L2/12/13)",
       "address": "789 Nanjing West Road, Jing'an District, Shanghai",
       "coords": [
-        121.4604,
-        31.2302
+        121.458058,
+        31.232527
       ],
       "price": "Zara, Sephora, Nike, Dyson, Lululemon, Starbucks géant",
       "practical": "Juste en face de Zhangyuan et tout près du bateau LV « The Louis » ! Comprend aussi le gigantesque Starbucks Reserve Roastery.",
@@ -7435,8 +7435,8 @@
       "neighborhood": "Jing'an Temple (Métro L2/7/14)",
       "address": "1515 Nanjing West Road, Jing'an District, Shanghai",
       "coords": [
-        121.4488,
-        31.224
+        121.444592,
+        31.225871
       ],
       "price": "Uniqlo, Muji, Zara, Sephora, Lululemon, Abercrombie",
       "practical": "Juste en face du Temple de Jing'an : immense complexe commercial + célèbre marché/sapin de Noël en décembre.",
@@ -7470,8 +7470,8 @@
       "neighborhood": "Pudong (Métro Yuandong Ave L2 · proche PVG)",
       "address": "58 Zhuoyao Road, Pudong New Area, Shanghai",
       "coords": [
-        121.7478,
-        31.1984
+        121.760137,
+        31.197924
       ],
       "price": "Nike, Adidas, North Face, Coach, Prada, Moncler (-30% à -70%)",
       "practical": "Sur la Ligne 2 à 2 arrêts de l'aéroport Pudong PVG ! Navette gratuite depuis la station Yuandong Ave. Génial pour choper des sneakers & grandes marques en promo.",
@@ -7505,8 +7505,8 @@
       "neighborhood": "Yeouido (Métro Yeouinaru L5 / Yeouido L9)",
       "address": "108 Yeoui-daero, Yeongdeungpo-gu, Seoul",
       "coords": [
-        126.9284,
-        37.5259
+        126.929113,
+        37.525191
       ],
       "price": "Accès libre · Tax Refund sur place",
       "practical": "NE RATE PAS LE SOUS-SOL B2 (« Creative Ground ») : toutes les marques virales coréennes (Matin Kim, Marithé, Thisisneverthat, Peer, Nike, Adidas, pop-ups) + jardin intérieur géant au 5e étage !",
@@ -7539,8 +7539,8 @@
       "neighborhood": "Jamsil (Métro Jamsil L2/8)",
       "address": "300 Olympic-ro, Songpa-gu, Seoul",
       "coords": [
-        127.1043,
-        37.5137
+        127.101909,
+        37.512926
       ],
       "price": "Uniqlo géant, Zara, COS, H&M, Nike, Adidas, Apple, Olive Young",
       "practical": "L'un des plus grands malls d'Asie : Uniqlo géant, Zara, COS, Nike, Apple Store, London Bagel Museum, Blue Bottle, Aquarium et marché de Noël devant !",
@@ -7574,8 +7574,8 @@
       "neighborhood": "Express Bus Terminal (2 arrêts Ligne 3 depuis Sinsa !)",
       "address": "176 Sinbanpo-ro, Seocho-gu, Seoul",
       "coords": [
-        127.0044,
-        37.5048
+        127.002721,
+        37.503612
       ],
       "price": "Goto Mall : vêtements dès 10 000 ₩ (~7 €) · Shinsegae : luxe & mode",
       "practical": "À seulement 2 arrêts de métro (Ligne 3) de ton Hotel Tirol ! En haut : Shinsegae (le plus grand dept store de Séoul + Sweet Park). En bas : Goto Mall (600 boutiques ultra abordables au chaud !).",
@@ -7608,8 +7608,8 @@
       "neighborhood": "Sinsa / Gangnam (juste à côté de l'Hotel Tirol !)",
       "address": "Garosu-gil, Sinsa-dong, Gangnam-gu, Seoul",
       "coords": [
-        127.0228,
-        37.5205
+        127.024509,
+        37.523508
       ],
       "price": "Apple, Zara, Gentle Monster, Tamburins, Nike, Olive Young",
       "practical": "Literallement à 3-5 min à pied de ton Hotel Tirol ! Apple Store Garosu-gil, Tamburins, Gentle Monster, Zara, Musinsa, Olive Young, Alo Yoga, cafés design.",
@@ -7644,8 +7644,8 @@
       "neighborhood": "Gangnam (2 arrêts Shinbundang depuis ton hôtel !)",
       "address": "396 Gangnam-daero, Gangnam-gu, Seoul",
       "coords": [
-        127.0276,
-        37.4979
+        127.02775,
+        37.49782
       ],
       "price": "Uniqlo, Nike Flagship, Adidas, Zara, Musinsa Standard, Kakao Friends",
       "practical": "Tout regroupé sur le même boulevard : Nike Gangnam (3 étages), Uniqlo, Zara, Musinsa Standard, Apple Gangnam, Olive Young géant + galerie souterraine Gangnam pas chère.",
@@ -7680,8 +7680,8 @@
       "neighborhood": "Myeongdong (Direct Ligne 3 / Ligne 4)",
       "address": "43 Myeongdong-gil, Jung-gu, Seoul",
       "coords": [
-        126.9841,
-        37.5637
+        126.98562,
+        37.56148
       ],
       "price": "Basiques top qualité dès 15 000-40 000 ₩ · Détaxe immédiate",
       "practical": "Musinsa Standard est l'équivalent coréen d'Uniqlo (coupes oversize/propres incroyables à prix doux) : juste à côté d'Uniqlo, Nike Seoul (customisation), Zara, H&M et ABC-Mart (sneakers) !",
@@ -7714,8 +7714,8 @@
       "neighborhood": "Seongsu (Métro Seongsu Sortie 4)",
       "address": "13 Yeonmujang 7-gil, Seongdong-gu, Seoul",
       "coords": [
-        127.0543,
-        37.5439
+        127.054487,
+        37.544177
       ],
       "price": "Skincare / K-Beauty 2x moins cher qu'en France · Tax Refund",
       "practical": "Ouvert fin 2024 : 5 étages géants (skincare, parfums, analyse de peau, café, éditions limitées) + Musinsa Store Seongsu, Kith, Dior et Tamburins juste à côté ! Pense au passeport pour la détaxe.",
@@ -7747,8 +7747,8 @@
       "neighborhood": "Myeongdong (Centre)",
       "address": "53 Myeongdong-gil, Jung-gu, Seoul",
       "coords": [
-        126.9852,
-        37.5641
+        126.985176,
+        37.56409
       ],
       "price": "Détaxe immédiate en caisse dès 15 000 ₩ (avec passeport)",
       "practical": "Immense magasin sur 2 étages avec tout étiqueté en anglais, rayons best-sellers TikTok/K-Beauty et caisse Tax Free instantanée.",
@@ -7779,8 +7779,8 @@
       "neighborhood": "Hongdae (Métro Hongik Univ. Sortie 4/9)",
       "address": "188 Yanghwa-ro, Mapo-gu, Seoul",
       "coords": [
-        126.9255,
-        37.5572
+        126.926405,
+        37.557862
       ],
       "price": "Sneakers, streetwear, Animate/manga, Musinsa",
       "practical": "Collé à la station Hongik Univ. : AK& (boutiques tendance + Animate/manga/pop-culture) + Nike Style Hongdae + Musinsa Standard + ABC-Mart + Zara + friperies.",
@@ -7848,8 +7848,8 @@
       "neighborhood": "City Hall / Myeongdong (Métro City Hall L1/2, Sortie 5 ou 6)",
       "address": "12 Eulji-ro, Jung-gu, Seoul (Seoul Plaza, devant City Hall)",
       "coords": [
-        126.9779,
-        37.5657
+        126.978783,
+        37.565858
       ],
       "price": "1 000 ₩/heure (patins, casque et genouillères inclus)",
       "practical": "Ouverte du 18 déc au 9 fév. Dim-Jeu 10h-21h30, Ven-Sam et 31 déc jusqu'à 00h30. Gants obligatoires (~1 000 ₩ sur place). À 5 min à pied de Myeongdong.",
@@ -7877,8 +7877,8 @@
       "neighborhood": "Lujiazui / Super Brand Mall (proche Yihotel)",
       "address": "6/F, West Zone, Super Brand Mall, 168 Lujiazui West Rd, Pudong, Shanghai",
       "coords": [
-        121.4995,
-        31.2371
+        121.495066,
+        31.239114
       ],
       "price": "~140-220 ¥/pers (~18-28 €)",
       "practical": "Métro Lujiazui (L2, Sortie 1), 6e étage du Super Brand Mall. Super pratique à 10 min de votre hôtel, plein d'options pizzas/pâtes végétariennes et fruits de mer.",
@@ -7905,8 +7905,8 @@
       "neighborhood": "Concession Française / Huaihai Rd (K.Wah Centre)",
       "address": "1/F, K.Wah Centre, 108 Xiangyang North Rd, near Huaihai Zhong Rd, Xuhui, Shanghai",
       "coords": [
-        121.4547,
-        31.2194
+        121.451428,
+        31.218426
       ],
       "price": "~150-240 ¥/pers (~19-30 €)",
       "practical": "Branche flagship historique à 5 min d'IAPM Mall et du grand Uniqlo. Aussi une branche à Jing'an (457 Shaanxi North Rd). Très bonnes pizzas napolitaines (options végé / margherita / burrata).",
@@ -7933,8 +7933,8 @@
       "neighborhood": "Xintiandi (Huangpu)",
       "address": "Unit A-L105, 1/F, Xintiandi Galleria, 111 Ji'an Rd, Huangpu, Shanghai",
       "coords": [
-        121.4773,
-        31.2193
+        121.47141,
+        31.22162
       ],
       "price": "~150-240 ¥/pers (~19-30 €)",
       "practical": "Belle terrasse et salle moderne en plein Xintiandi, idéal après une balade dans le quartier ou vers Yu Garden.",
@@ -7960,8 +7960,8 @@
       "neighborhood": "West Bund / Gate M Dream Center (bord du fleuve)",
       "address": "Theater Plaza, Gate M West Bund Dream Center, 2266 Longteng Ave, Xuhui, Shanghai",
       "coords": [
-        121.4555,
-        31.1642
+        121.450928,
+        31.166129
       ],
       "price": "~80-120 ¥/session (~10-15 €, patins inclus)",
       "practical": "Ouverte du 4 déc 2026 au 21 fév 2027, tous les jours 10h-21h. Métro Longyao Rd ou Yunjin Rd (Ligne 11). Chutes de neige artificielle toutes les heures face au fleuve Huangpu.",
@@ -7988,8 +7988,8 @@
       "neighborhood": "Xintiandi (Huangpu)",
       "address": "No. 18, Lane 181 Taicang Road, Xintiandi, Huangpu District, Shanghai",
       "coords": [
-        121.4748,
-        31.2217
+        121.470281,
+        31.223649
       ],
       "hours": "11:30-22:30",
       "price": "~150-240 ¥/pers (~19-30 €)",
@@ -8016,8 +8016,8 @@
       "neighborhood": "Myeongdong (Jung-gu)",
       "address": "1F, 23-3 Myeongdong 4-gil, Jung-gu, Seoul 04536",
       "coords": [
-        126.9839,
-        37.5629
+        126.984044,
+        37.562722
       ],
       "price": "~22 000-55 000 ₩",
       "practical": "100 % Halal · Famille japonaise spécialiste du boeuf depuis 1962 · Burgers Wagyu et BBQ Wagyu très tendres",
@@ -8045,8 +8045,8 @@
       "neighborhood": "Seoul Forest / Seongsu (Seongdong-gu)",
       "address": "1F, 14-8 Seoulsup 2-gil, Seongdong-gu, Seoul",
       "coords": [
-        127.0419,
-        37.5476
+        127.040023,
+        37.547099
       ],
       "price": "~14 000-28 000 ₩",
       "practical": "À deux pas de Seoul Forest et Seongsu · Réputé pour son menemen et ses desserts turcs",
@@ -8074,8 +8074,8 @@
       "neighborhood": "Myeongdong (Métro Myeongdong Sortie 3)",
       "address": "23 Toegye-ro 20-gil, Jung-gu, Seoul",
       "coords": [
-        126.9863,
-        37.5602
+        126.985974,
+        37.559153
       ],
       "price": "~3 000-15 000 ₩",
       "practical": "Snacks coréens halal, ramens certifiés halal et produits du quotidien en plein Myeongdong",
@@ -8102,8 +8102,8 @@
       "neighborhood": "Imun-dong / Dongdaemun-gu",
       "address": "62 Cheonjangsan-ro 7-gil, Imun-dong, Dongdaemun-gu, Seoul",
       "coords": [
-        127.0589,
-        37.5966
+        127.054479,
+        37.598249
       ],
       "price": "~3 000-15 000 ₩",
       "practical": "Épicerie et produits certifiés halal dans l'est de Séoul",
@@ -8129,8 +8129,8 @@
       "neighborhood": "Seongsu-dong (Métro Seongsu L2, Sortie 2)",
       "address": "8 Achasan-ro 9-gil, Seongdong-gu, Seoul",
       "coords": [
-        127.0558,
-        37.5442
+        127.058125,
+        37.544732
       ],
       "price": "~5 000-12 000 ₩",
       "practical": "À 3 min à pied de Seongsu Station Sortie 2 · Ouvert tôt dès 8h",
@@ -8156,8 +8156,8 @@
       "neighborhood": "Ikseon-dong (Jongno 3-ga)",
       "address": "33-5 Supyo-ro 28-gil, Jongno-gu, Seoul",
       "coords": [
-        126.9899,
-        37.5742
+        126.990044,
+        37.573372
       ],
       "price": "~7 000-15 000 ₩",
       "practical": "Cour végétalisée avec rails de train au sol et tapis roulant de gâteaux",
@@ -8184,8 +8184,8 @@
       "neighborhood": "Ikseon-dong (Jongno 3-ga)",
       "address": "31-9 Donhwamun-ro 11na-gil, Jongno-gu, Seoul",
       "coords": [
-        126.9897,
-        37.5744
+        126.989784,
+        37.573881
       ],
       "price": "~7 000-16 000 ₩",
       "practical": "Entrée sur pierres au-dessus de l'eau entourée de bambous et lanternes",
@@ -8212,8 +8212,8 @@
       "neighborhood": "Seongsu-dong (Yeonmujang-gil)",
       "address": "1F, 38-2 Yeonmujang-gil, Seongdong-gu, Seoul",
       "coords": [
-        127.0548,
-        37.5436
+        127.053747,
+        37.542819
       ],
       "price": "~6 000-14 000 ₩",
       "practical": "Sur la rue principale Yeonmujang-gil · Célèbre pour ses brioches oursons et sa déco cosy",
@@ -8239,8 +8239,8 @@
       "neighborhood": "Hongdae (Mapo-gu)",
       "address": "20-12 Jandari-ro, Mapo-gu, Seoul",
       "coords": [
-        126.9219,
-        37.5546
+        126.921048,
+        37.551457
       ],
       "price": "~6 500-15 000 ₩",
       "practical": "Poutres en bois chaleureuses, cour intérieure et ambiance calme en plein Hongdae · Ouvert tard jusqu'à 23h",
@@ -8266,8 +8266,8 @@
       "neighborhood": "Gyeongridan / Itaewon (Yongsan-gu)",
       "address": "85 Sowol-ro 40-gil, Yongsan-gu, Seoul",
       "coords": [
-        126.9923,
-        37.5408
+        126.99367,
+        37.541792
       ],
       "price": "~7 000-16 000 ₩",
       "practical": "Il pleut en continu dans la cour de bambous toutes les 15 minutes · Très photogénique",
@@ -8294,8 +8294,8 @@
       "neighborhood": "Ikseon-dong (Jongno 3-ga)",
       "address": "1F, 21-6 Supyo-ro 28-gil, Jongno-gu, Seoul",
       "coords": [
-        126.9894,
-        37.5739
+        126.989834,
+        37.573206
       ],
       "price": "~6 500-14 000 ₩",
       "practical": "Architecture hanok traditionnelle et jardin paisible au coeur des ruelles d'Ikseon-dong",
@@ -8321,8 +8321,8 @@
       "neighborhood": "Euljiro / Dongdaemun (près de DDP)",
       "address": "245 Eulji-ro, Jung-gu, Seoul",
       "coords": [
-        127.0063,
-        37.5662
+        127.005043,
+        37.567259
       ],
       "price": "~5 000-13 000 ₩",
       "practical": "Ouvert très tôt dès 7h30 · Juste à côté de DDP Dongdaemun · Viennoiseries crowaffles",
@@ -8349,8 +8349,8 @@
       "neighborhood": "Eunpyeong Hanok Village (Nord de Séoul)",
       "address": "534 Yeonseo-ro, Jingwan-dong, Eunpyeong-gu, Seoul",
       "coords": [
-        126.9384,
-        37.6412
+        126.937943,
+        37.640972
       ],
       "price": "~7 000-16 000 ₩",
       "practical": "Fermé le lundi · Montez au 3e/4e étage pour la vue iconique sur tous les toits hanok et la montagne Bukhansan",
@@ -8378,8 +8378,8 @@
       "neighborhood": "Bukchon / Changdeokgung (Jongno-gu)",
       "address": "34 Changdeokgung 1-gil, Jongno-gu, Seoul",
       "coords": [
-        126.9885,
-        37.5777
+        126.987363,
+        37.579482
       ],
       "price": "~6 500-14 000 ₩",
       "practical": "Juste à côté du Palais Changdeokgung · Décor rouge artistique très original",
@@ -8462,8 +8462,8 @@
       "neighborhood": "Hannam-dong (Métro Hangangjin L6)",
       "address": "Itaewon-ro 54-gil, Yongsan-gu, Seoul",
       "coords": [
-        127.0018,
-        37.5364
+        127.00182,
+        37.53642
       ],
       "price": "Boutiques créateurs & marques coréennes",
       "practical": "Marques coréennes tendance (Mardi Mercredi, Emis, Marithe, Nonfiction, Rockfish) · À 10 min en taxi de votre hôtel Sinsa",
