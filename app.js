@@ -3046,8 +3046,9 @@ async function callGeminiWithHarness(userQuery, audioPayload = null, onTranscrip
       ? ['generativelanguage', 'aiplatform']
       : ['generativelanguage'];
     const fallbackModels = ['gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-flash-latest', 'gemini-3.5-flash', 'gemini-2.5-flash'];
+    // Always keep fast fallback models after a manually chosen model so a 429/503 quota never blocks you in the street!
     const candidateModels = chosenModel !== 'auto'
-      ? [chosenModel]
+      ? Array.from(new Set([chosenModel, ...fallbackModels]))
       : Array.from(new Set([...detectedModels.map((m) => m.id).slice(0, 5), ...fallbackModels]));
     const attempts = [];
     for (const host of hosts) {
@@ -3185,7 +3186,7 @@ async function callGeminiWithHarness(userQuery, audioPayload = null, onTranscrip
     msgs.push({ role: 'user', content: effectiveQuery });
     const fallbackClaude = ['claude-sonnet-4-6', 'claude-haiku-4-5-20251001', 'claude-opus-4-6', 'claude-3-5-haiku-latest'];
     const claudeModels = chosenModel !== 'auto'
-      ? [chosenModel]
+      ? Array.from(new Set([chosenModel, ...fallbackClaude]))
       : Array.from(new Set([...detectedModels.map((m) => m.id).slice(0, 4), ...fallbackClaude]));
     for (const model of claudeModels) {
       const controller = new AbortController();
@@ -3238,7 +3239,7 @@ async function callGeminiWithHarness(userQuery, audioPayload = null, onTranscrip
   }[provider.id] || { url: 'https://api.openai.com/v1/chat/completions', fallbacks: ['gpt-4.1-mini', 'gpt-4o-mini'] };
 
   const compatModels = chosenModel !== 'auto'
-    ? [chosenModel]
+    ? Array.from(new Set([chosenModel, ...compatDefaults.fallbacks]))
     : Array.from(new Set([...detectedModels.map((m) => m.id).slice(0, 3), ...compatDefaults.fallbacks]));
 
   const messages = [
