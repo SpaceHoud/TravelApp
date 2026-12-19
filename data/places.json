@@ -2091,7 +2091,11 @@
       "tiktokUrl": "https://www.tiktok.com/@yns.prk/photo/7692465883133873429",
       "price": "Gratuit (balade)",
       "practical": "Idéal matin ou fin d'aprem · Prévoir 2h-3h",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "creators"
+      ],
+      "topPick": true
     },
     {
       "id": "tianzifang",
@@ -2116,7 +2120,12 @@
       "tiktokUrl": "https://www.tiktok.com/@travel_with_zied/photo/7684272230708038934",
       "price": "Gratuit (accès)",
       "practical": "10h00-22h00 · Prévoir 1h30",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "creators",
+        "deals"
+      ],
+      "topPick": false
     },
     {
       "id": "xintiandi",
@@ -2141,7 +2150,12 @@
       "tiktokUrl": "https://www.tiktok.com/@travel_with_zied/photo/7684272230708038934",
       "price": "Gratuit (accès)",
       "practical": "10h00-23h00 · Top fin d'aprem & soirée",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "creators",
+        "brands"
+      ],
+      "topPick": true
     },
     {
       "id": "nanjing-road",
@@ -2166,7 +2180,12 @@
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7685939004734180626",
       "price": "Gratuit (accès)",
       "practical": "24h/24 (boutiques 10h-22h) · Prévoir 2h",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "basics",
+        "brands"
+      ],
+      "topPick": true
     },
     {
       "id": "gentle-monster-haus",
@@ -2191,7 +2210,12 @@
       "tiktokUrl": "https://www.tiktok.com/@marion.font/photo/7681103012709928225",
       "price": "Gratuit (entrée)",
       "practical": "10h00-22h00 · Prévoir 45 min",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "creators",
+        "brands"
+      ],
+      "topPick": true
     },
     {
       "id": "fake-market-ap-plaza",
@@ -2216,7 +2240,11 @@
       "tiktokUrl": "https://www.tiktok.com/@marion.font/photo/7681103012709928225",
       "price": "Entrée gratuite · Négocier -60 à -70%",
       "practical": "10h00-20h00 · Prévoir 1h30-2h",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "deals"
+      ],
+      "topPick": true
     },
     {
       "id": "1000-trees",
@@ -2241,7 +2269,11 @@
       "tiktokUrl": "https://www.tiktok.com/@marion.font/photo/7681103012709928225",
       "price": "Gratuit",
       "practical": "10h00-22h00 · 30 min photo extérieure / promenade Suzhou Creek",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "creators"
+      ],
+      "topPick": false
     },
     {
       "id": "panlong-tiandi",
@@ -2266,7 +2298,11 @@
       "tiktokUrl": "https://www.tiktok.com/@lina_china_privatetravel/photo/7699882217815756045",
       "price": "Gratuit (accès)",
       "practical": "10h00-22h00 · Super en fin d'aprem & soirée",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "creators"
+      ],
+      "topPick": false
     },
     {
       "id": "global-harbor-mall",
@@ -2290,7 +2326,12 @@
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7698562617186569480",
       "price": "Gratuit (accès)",
       "practical": "10h00-22h00 · Grand mall Putuo",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "basics",
+        "brands"
+      ],
+      "topPick": false
     },
     {
       "id": "super-brand-mall",
@@ -2315,7 +2356,12 @@
       "tiktokUrl": "https://www.tiktok.com/@1hourtravelguides_/photo/7704099385595972895",
       "price": "Gratuit (accès)",
       "practical": "10h00-22h00 · Lujiazui",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "basics",
+        "brands"
+      ],
+      "topPick": false
     },
     {
       "id": "qibao-old-street",
@@ -2339,7 +2385,11 @@
       "tiktokUrl": "https://www.tiktok.com/@marion.font/photo/7681103012709928225",
       "price": "Gratuit · Snacks ~10-30 ¥",
       "practical": "09h00-21h00 · ~50 min en métro L9",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "deals"
+      ],
+      "topPick": false
     },
     {
       "id": "chuansha-ancient-town",
@@ -2363,7 +2413,11 @@
       "tiktokUrl": "https://www.tiktok.com/@travel_with_zied/photo/7684272230708038934",
       "price": "Gratuit",
       "practical": "Journée · Proche Disneyland",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "deals"
+      ],
+      "topPick": false
     },
     {
       "id": "yang-space-spa",
@@ -3886,7 +3940,11 @@
       "tiktokUrl": "https://www.tiktok.com/@chinayouth_/photo/7698648895076748566",
       "price": "Budget boutiques ~100-2500 ¥",
       "practical": "10h00-22h00 · Songmont, PANE, DOCUMENTS, Tamburins",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "creators"
+      ],
+      "topPick": true
     },
     {
       "id": "harmay-anfu",
@@ -3912,7 +3970,12 @@
       "tiktokUrl": "https://www.tiktok.com/@chinayouth_/photo/7698648895076748566",
       "price": "Budget ~70-700 ¥ (~10-90 €)",
       "practical": "10h00-22h00 · Harmay, Tagi, To Summer, New Theatre",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "creators",
+        "deals"
+      ],
+      "topPick": true
     },
     {
       "id": "goodbai-yanqing",
@@ -3937,7 +4000,11 @@
       "tiktokUrl": "https://www.tiktok.com/@chinayouth_/photo/7698648895076748566",
       "price": "Budget ~150-700 ¥ (~20-90 €)",
       "practical": "11h00-21h00 · Villa Yanqing Rd",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "creators"
+      ],
+      "topPick": false
     },
     {
       "id": "julu-road",
@@ -3962,7 +4029,11 @@
       "tiktokUrl": "https://www.tiktok.com/@alicevoyageastices123/video/7709446370792344865",
       "price": "Gratuit (balade)",
       "practical": "11h00-23h00 · Boutiques, cafés & Qipaos Changle Rd",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "creators"
+      ],
+      "topPick": true
     },
     {
       "id": "yongyuan-yuyuan-lu",
@@ -3987,7 +4058,11 @@
       "tiktokUrl": "https://www.tiktok.com/@bl.sj/photo/7697870425463835922",
       "price": "Gratuit (balade)",
       "practical": "10h30-21h30 · Créateurs locaux",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "creators"
+      ],
+      "topPick": false
     },
     {
       "id": "qipu-road-market",
@@ -4012,7 +4087,11 @@
       "tiktokUrl": "https://www.tiktok.com/@franklyfahmida/photo/7704798755609972000",
       "price": "Qipao ~150 ¥ (~20 €) après négo",
       "practical": "08h00-17h30 · Négocier au tiers du prix annoncé",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "deals"
+      ],
+      "topPick": false
     },
     {
       "id": "south-bund-fabric-market",
@@ -4037,7 +4116,12 @@
       "tiktokUrl": "https://www.tiktok.com/@coraliedjelil/photo/7710936261980114208",
       "price": "Chemise ~200 ¥ · Costume/Manteau ~800-1500 ¥",
       "practical": "09h30-18h00 · Prévoir 2-4 jours pour confection + essayage",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "deals",
+        "creators"
+      ],
+      "topPick": true
     },
     {
       "id": "hongqiao-pearl-market",
@@ -4062,7 +4146,11 @@
       "tiktokUrl": "https://www.tiktok.com/@coraliedjelil/photo/7710936261980114208",
       "price": "Entrée gratuite · Négocier",
       "practical": "09h30-19h00 · Perles & souvenirs",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "deals"
+      ],
+      "topPick": false
     },
     {
       "id": "shanghai-woman-vintage-shop",
@@ -4087,7 +4175,12 @@
       "tiktokUrl": "https://www.tiktok.com/@iris_wallen241/photo/7701427691362290976",
       "price": "Souvenirs ~25-100 ¥ (~3-13 €)",
       "practical": "09h30-21h30 · Près de Yuyuan",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "creators",
+        "deals"
+      ],
+      "topPick": false
     },
     {
       "id": "popmart-miniso-nanjing",
@@ -4112,7 +4205,12 @@
       "tiktokUrl": "https://www.tiktok.com/@haley.tran_/photo/7688381979481361682",
       "price": "Figurines ~69 ¥ (~9 €)",
       "practical": "10h00-22h00 · Nanjing East Rd",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "brands",
+        "deals"
+      ],
+      "topPick": true
     },
     {
       "id": "wujiaochang-night-market",
@@ -4137,7 +4235,11 @@
       "tiktokUrl": "https://www.tiktok.com/@roadtoasiavibes/photo/7699369376868273440",
       "price": "Snacks ~15-50 ¥",
       "practical": "18h00-23h30 · Marché nocturne animé",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "deals"
+      ],
+      "topPick": false
     },
     {
       "id": "gongyan-palace-banquet",
@@ -4799,7 +4901,12 @@
       ],
       "day": "5",
       "tiktokUrl": "https://www.tiktok.com/@fred_zvoyage/video/7714681031449693473",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "brands",
+        "deals"
+      ],
+      "topPick": true
     },
     {
       "id": "zhangyuan-jingan",
@@ -4825,7 +4932,12 @@
       ],
       "day": "5",
       "tiktokUrl": "https://www.tiktok.com/@nessahuangg/video/7719071004554808584",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "creators",
+        "brands"
+      ],
+      "topPick": true
     },
     {
       "id": "sc-plaza-glasses",
@@ -4850,7 +4962,11 @@
       ],
       "day": "7",
       "tiktokUrl": "https://www.tiktok.com/@emfoodie_/video/7719271109283138849",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "deals"
+      ],
+      "topPick": true
     },
     {
       "id": "seoul-seouliya",
@@ -6098,7 +6214,12 @@
       ],
       "day": "1",
       "tiktokUrl": "https://www.tiktok.com/@capversailleurs__/photo/7708067521911442721",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "basics",
+        "brands"
+      ],
+      "topPick": true
     },
     {
       "id": "seoul-forest-ttukseom",
@@ -6352,7 +6473,12 @@
       ],
       "day": "3",
       "tiktokUrl": "https://www.tiktok.com/@queen_laeti_/photo/7711674981008117031",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "deals",
+        "brands"
+      ],
+      "topPick": true
     },
     {
       "id": "seoul-seongsu-district",
@@ -6378,7 +6504,11 @@
       ],
       "day": "4",
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7700919175761415442",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "creators"
+      ],
+      "topPick": true
     },
     {
       "id": "seoul-hongdae-street",
@@ -6404,7 +6534,12 @@
       ],
       "day": "5",
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7693002298867387655",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "creators",
+        "deals"
+      ],
+      "topPick": true
     },
     {
       "id": "seoul-zero-space-mangwon",
@@ -6429,7 +6564,11 @@
       ],
       "day": "5",
       "tiktokUrl": "https://www.tiktok.com/@yummines_/video/7705447219305958688",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "creators"
+      ],
+      "topPick": false
     },
     {
       "id": "seoul-ddp-dongdaemun",
@@ -6455,7 +6594,12 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7712291033211604232",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "creators",
+        "deals"
+      ],
+      "topPick": false
     },
     {
       "id": "seoul-insadong",
@@ -6480,7 +6624,12 @@
       ],
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7712291033211604232",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "creators",
+        "deals"
+      ],
+      "topPick": false
     },
     {
       "id": "seoul-nami-island",
@@ -6767,7 +6916,12 @@
       ],
       "day": "4",
       "tiktokUrl": "",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "basics",
+        "brands"
+      ],
+      "topPick": true
     },
     {
       "id": "sh-nike-house-of-innovation",
@@ -6794,7 +6948,11 @@
       ],
       "day": "2",
       "tiktokUrl": "",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "brands"
+      ],
+      "topPick": true
     },
     {
       "id": "sh-iapm-mall",
@@ -6822,7 +6980,12 @@
       ],
       "day": "4",
       "tiktokUrl": "",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "basics",
+        "brands"
+      ],
+      "topPick": true
     },
     {
       "id": "sh-muji-flagship-huaihai",
@@ -6849,7 +7012,11 @@
       ],
       "day": "4",
       "tiktokUrl": "",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "basics"
+      ],
+      "topPick": true
     },
     {
       "id": "sh-tx-huaihai",
@@ -6876,7 +7043,12 @@
       ],
       "day": "4",
       "tiktokUrl": "",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "creators",
+        "brands"
+      ],
+      "topPick": true
     },
     {
       "id": "sh-ifc-mall-lujiazui",
@@ -6904,7 +7076,11 @@
       ],
       "day": "0",
       "tiktokUrl": "",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "brands"
+      ],
+      "topPick": true
     },
     {
       "id": "sh-taikoo-li-qiantan",
@@ -6933,7 +7109,12 @@
       ],
       "day": "6",
       "tiktokUrl": "",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "basics",
+        "brands"
+      ],
+      "topPick": true
     },
     {
       "id": "sh-hkri-taikoo-hui",
@@ -6961,7 +7142,12 @@
       ],
       "day": "5",
       "tiktokUrl": "",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "basics",
+        "brands"
+      ],
+      "topPick": true
     },
     {
       "id": "sh-jingan-kerry-centre",
@@ -6990,7 +7176,12 @@
       ],
       "day": "4",
       "tiktokUrl": "",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "basics",
+        "brands"
+      ],
+      "topPick": true
     },
     {
       "id": "sh-florentia-village-outlet",
@@ -7019,7 +7210,12 @@
       ],
       "day": null,
       "tiktokUrl": "",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "brands",
+        "deals"
+      ],
+      "topPick": false
     },
     {
       "id": "seoul-the-hyundai",
@@ -7047,7 +7243,12 @@
       ],
       "day": "5",
       "tiktokUrl": "",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "creators",
+        "brands"
+      ],
+      "topPick": true
     },
     {
       "id": "seoul-lotte-world-mall",
@@ -7076,7 +7277,12 @@
       ],
       "day": "3",
       "tiktokUrl": "",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "basics",
+        "brands"
+      ],
+      "topPick": true
     },
     {
       "id": "seoul-shinsegae-goto-mall",
@@ -7104,7 +7310,12 @@
       ],
       "day": "1",
       "tiktokUrl": "",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "brands",
+        "deals"
+      ],
+      "topPick": true
     },
     {
       "id": "seoul-garosugil-sinsa",
@@ -7133,7 +7344,13 @@
       ],
       "day": "1",
       "tiktokUrl": "",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "basics",
+        "creators",
+        "brands"
+      ],
+      "topPick": true
     },
     {
       "id": "seoul-gangnam-station-shopping",
@@ -7162,7 +7379,13 @@
       ],
       "day": "1",
       "tiktokUrl": "",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "basics",
+        "brands",
+        "deals"
+      ],
+      "topPick": true
     },
     {
       "id": "seoul-musinsa-uniqlo-myeongdong",
@@ -7190,7 +7413,12 @@
       ],
       "day": "3",
       "tiktokUrl": "",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "basics",
+        "brands"
+      ],
+      "topPick": true
     },
     {
       "id": "seoul-olive-young-n-seongsu",
@@ -7217,7 +7445,12 @@
       ],
       "day": "4",
       "tiktokUrl": "",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "deals",
+        "creators"
+      ],
+      "topPick": true
     },
     {
       "id": "seoul-olive-young-myeongdong",
@@ -7244,7 +7477,11 @@
       ],
       "day": "3",
       "tiktokUrl": "",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "deals"
+      ],
+      "topPick": true
     },
     {
       "id": "seoul-ak-hongdae-nike-musinsa",
@@ -7272,7 +7509,13 @@
       ],
       "day": "5",
       "tiktokUrl": "",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "basics",
+        "creators",
+        "brands"
+      ],
+      "topPick": true
     },
     {
       "id": "seoul-hyundai-outlet-dongdaemun",
@@ -7300,7 +7543,12 @@
       ],
       "day": null,
       "tiktokUrl": "",
-      "mustDo": false
+      "mustDo": false,
+      "shopStyles": [
+        "brands",
+        "deals"
+      ],
+      "topPick": true
     },
     {
       "id": "seoul-plaza-ice-rink",

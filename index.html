@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=20261218k" />
+  <link rel="stylesheet" href="./style.css?v=20261218l" />
 </head>
 <body>
   <div id="app">
@@ -115,6 +115,16 @@
 
       <!-- Category Filters -->
       <div id="category-filters" class="category-filters" role="group" aria-label="Filtrer par catégorie"></div>
+
+      <!-- Shopping Sub-Filters (visible only when Shopping is active) -->
+      <div id="shop-subfilters" class="shop-subfilters hidden" role="group" aria-label="Style de shopping">
+        <button class="shop-sub-btn active" data-shop="all">Tout</button>
+        <button class="shop-sub-btn" data-shop="top">Top notés</button>
+        <button class="shop-sub-btn" data-shop="basics">Basiques / Uniqlo</button>
+        <button class="shop-sub-btn" data-shop="creators">Créateurs</button>
+        <button class="shop-sub-btn" data-shop="brands">Grands Malls</button>
+        <button class="shop-sub-btn" data-shop="deals">Bons plans / K-Beauty</button>
+      </div>
 
       <!-- List Stats -->
       <div class="list-meta">
@@ -237,6 +247,6 @@
   </div>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="./app.js?v=20261218k"></script>
+  <script src="./app.js?v=20261218l"></script>
 </body>
 </html>

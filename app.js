@@ -87,6 +87,7 @@ const state = {
   metro: null, // active city metro graph
   showMetro: true,
   activeCategory: 'all',
+  activeShopStyle: 'all', // 'all' | 'top' | 'basics' | 'creators' | 'brands' | 'deals'
   nearbyMode: false,
   nearbyTravelMode: 'walking', // 'walking' | 'metro' | 'driving'
   maxDistanceKm: 0, // 0 = no limit
@@ -130,6 +131,8 @@ const elNearbyTaxiLabel = document.getElementById('nearby-taxi-label');
 const elRadiusBtns = Array.from(document.querySelectorAll('.radius-btn'));
 const elLocateMe = document.getElementById('locate-me');
 const elCatFilters = document.getElementById('category-filters');
+const elShopSubfilters = document.getElementById('shop-subfilters');
+const elShopSubBtns = Array.from(document.querySelectorAll('.shop-sub-btn'));
 const elPlacesList = document.getElementById('places-list');
 const elResultsCount = document.getElementById('results-count');
 const elFitAll = document.getElementById('fit-all-btn');
@@ -1023,6 +1026,8 @@ function switchCity(cityId) {
   if (!CITY_CONFIG[cityId] || state.activeCity === cityId) return;
   state.activeCity = cityId;
   state.activeCategory = 'all';
+  state.activeShopStyle = 'all';
+  syncShopSubfilters();
   state.activeZoneId = null;
   state.hoveredZoneId = null;
   renderZoneCard(null, false);
@@ -1116,6 +1121,13 @@ function getFilteredPlaces() {
     if (!matchesCategoryFilter(p, state.activeCategory)) {
       return false;
     }
+    if (state.activeCategory === 'shopping' && state.activeShopStyle !== 'all') {
+      if (state.activeShopStyle === 'top') {
+        if (!p.topPick) return false;
+      } else if (!Array.isArray(p.shopStyles) || !p.shopStyles.includes(state.activeShopStyle)) {
+        return false;
+      }
+    }
     if (state.nearbyMode && state.userLocation && state.maxDistanceKm > 0) {
       const km = haversineKm(state.userLocation, p.coords);
       if (km > state.maxDistanceKm) return false;
@@ -1193,13 +1205,23 @@ function renderCategoryFilters() {
     btn.innerHTML = `<span class="cat-dot"></span><span>${cfg.label} (${count})</span>`;
     btn.addEventListener('click', () => {
       state.activeCategory = key;
+      if (key !== 'shopping') state.activeShopStyle = 'all';
       renderCategoryFilters();
+      syncShopSubfilters();
       updateNearbyBanner();
       syncVisibleMarkers();
       renderList();
     });
     elCatFilters.appendChild(btn);
   });
+  syncShopSubfilters();
+}
+
+function syncShopSubfilters() {
+  if (!elShopSubfilters) return;
+  const show = state.activeCategory === 'shopping';
+  elShopSubfilters.classList.toggle('hidden', !show);
+  elShopSubBtns.forEach((b) => b.classList.toggle('active', b.dataset.shop === state.activeShopStyle));
 }
 
 function renderMarkers() {
@@ -1270,6 +1292,7 @@ function renderList() {
         ${place.localName ? `<div class="place-local">${escapeHtml(place.localName)}</div>` : ''}
         <div class="place-sub">
           ${place.mustDo ? '<span class="mustdo-tag">À faire</span>' : ''}
+          ${place.topPick && state.activeCategory === 'shopping' ? '<span class="top-tag">Top</span>' : ''}
           <span class="place-meta-type">${escapeHtml(typeLabel)}</span>
           ${place.neighborhood ? `<span class="place-meta-sep">/</span><span>${escapeHtml(place.neighborhood)}</span>` : ''}
         </div>
@@ -1989,8 +2012,19 @@ if (elNearbyClose) elNearbyClose.addEventListener('click', stopNearbyMode);
 elNearbyChips.forEach((btn) => {
   btn.addEventListener('click', () => {
     state.activeCategory = btn.dataset.cat;
+    if (btn.dataset.cat !== 'shopping') state.activeShopStyle = 'all';
     renderCategoryFilters();
+    syncShopSubfilters();
     updateNearbyBanner();
+    syncVisibleMarkers();
+    renderList();
+  });
+});
+
+elShopSubBtns.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    state.activeShopStyle = btn.dataset.shop;
+    syncShopSubfilters();
     syncVisibleMarkers();
     renderList();
   });
