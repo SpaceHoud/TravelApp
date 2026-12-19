@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
   <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
-  <link rel="stylesheet" href="./style.css?v=20261218j" />
+  <link rel="stylesheet" href="./style.css?v=20261218k" />
 </head>
 <body>
   <div id="app">
@@ -83,6 +83,7 @@
         <div class="nearby-row-label">Type</div>
         <div class="nearby-quick-chips">
           <button class="nearby-chip active" data-cat="all">Tout</button>
+          <button class="nearby-chip" data-cat="mustdo">À faire</button>
           <button class="nearby-chip" data-cat="activities">Activités</button>
           <button class="nearby-chip" data-cat="cafe">Cafés</button>
           <button class="nearby-chip" data-cat="halal">Halal</button>
@@ -141,6 +142,14 @@
         </button>
         <button id="toggle-3d" class="ctrl-btn active" title="Vue 3D ou 2D" aria-label="3D">
           <span class="ctrl-text-icon">3D</span>
+        </button>
+        <button id="toggle-zones" class="ctrl-btn active" title="Afficher les quartiers à visiter en couleur" aria-label="Zones à visiter">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+          <span class="btn-label hide-sm">Zones</span>
         </button>
         <button id="toggle-metro" class="ctrl-btn active" title="Réseau métro" aria-label="Métro">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -216,11 +225,18 @@
       <div id="detail-body"></div>
     </div>
 
+    <!-- Zone Legend & Hover/Tap Info Card -->
+    <div id="zone-legend" class="zone-legend">
+      <span class="legend-item"><span class="legend-swatch" style="background:#e11d48"></span>Visites</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:#7c3aed"></span>Shopping &amp; Cafés</span>
+    </div>
+    <div id="zone-card" class="zone-card hidden" aria-live="polite"></div>
+
     <!-- Toast -->
     <div id="toast" class="toast hidden" role="status"></div>
   </div>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script src="./app.js?v=20261218j"></script>
+  <script src="./app.js?v=20261218k"></script>
 </body>
 </html>

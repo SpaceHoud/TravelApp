@@ -34,7 +34,8 @@ const MAP_STYLE_URL = 'https://tiles.openfreemap.org/styles/liberty';
 
 const CAT_ICONS = {
   all: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg>',
-  activities: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+  mustdo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>',
+  activities: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
   hotel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8"/><path d="M3 14h18"/><path d="M7 10V7h4v3"/></svg>',
   airport: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>',
   halal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg>',
@@ -53,6 +54,7 @@ const ACTIVITY_CATEGORIES = new Set(['sight', 'park', 'christmas', 'spa', 'daytr
 
 const CATEGORIES = {
   all: { label: 'Tous', color: '#0071e3' },
+  mustdo: { label: 'À faire', color: '#e11d48' },
   activities: { label: 'Activités', color: '#5856d6' },
   hotel: { label: 'Hôtel', color: '#1d1d1f' },
   airport: { label: 'Aéroport', color: '#0071e3' },
@@ -76,6 +78,10 @@ const ALWAYS_SHOW_LABEL_CATEGORIES = new Set(['hotel', 'airport', 'daytrip']);
 
 const state = {
   places: [],
+  zones: [],
+  showZones: true,
+  activeZoneId: null,
+  hoveredZoneId: null,
   activeCity: 'shanghai', // 'shanghai' | 'seoul'
   metros: { shanghai: null, seoul: null },
   metro: null, // active city metro graph
@@ -127,6 +133,9 @@ const elCatFilters = document.getElementById('category-filters');
 const elPlacesList = document.getElementById('places-list');
 const elResultsCount = document.getElementById('results-count');
 const elFitAll = document.getElementById('fit-all-btn');
+const elToggleZones = document.getElementById('toggle-zones');
+const elZoneLegend = document.getElementById('zone-legend');
+const elZoneCard = document.getElementById('zone-card');
 const elToggleMetro = document.getElementById('toggle-metro');
 const elToggle3D = document.getElementById('toggle-3d');
 const elResetView = document.getElementById('reset-view');
@@ -180,12 +189,299 @@ function enhance3DBuildings() {
 
 map.on('style.load', () => {
   enhance3DBuildings();
+  ensureZoneLayers();
   ensureMetroLayers();
   ensureRouteLayers();
+  syncZoneVisibility();
   syncMetroVisibility();
   syncRouteLayerData();
   syncZoomLabels();
 });
+
+// ==========================================================================
+// Interactive Neighborhood & Walking-Street Overlays (Red = Visits, Purple = Shopping/Cafes)
+// ==========================================================================
+
+function getCityZones() {
+  return state.zones.filter((z) => z.city === state.activeCity);
+}
+
+function getZoneGeoJSON() {
+  const zones = getCityZones();
+  const polyFeatures = zones.map((z) => {
+    const isHighlighted = z.id === state.hoveredZoneId || z.id === state.activeZoneId;
+    return {
+      type: 'Feature',
+      properties: {
+        id: z.id,
+        name: z.name,
+        kind: z.kind,
+        color: z.color,
+        highlighted: isHighlighted ? 1 : 0
+      },
+      geometry: {
+        type: 'Polygon',
+        coordinates: [z.polygon]
+      }
+    };
+  });
+
+  const labelFeatures = zones.map((z) => {
+    const pts = z.polygon.slice(0, -1);
+    const lng = pts.reduce((s, c) => s + c[0], 0) / pts.length;
+    const lat = pts.reduce((s, c) => s + c[1], 0) / pts.length;
+    return {
+      type: 'Feature',
+      properties: {
+        id: z.id,
+        name: z.name,
+        color: z.color
+      },
+      geometry: {
+        type: 'Point',
+        coordinates: [lng, lat]
+      }
+    };
+  });
+
+  return {
+    polygons: { type: 'FeatureCollection', features: polyFeatures },
+    labels: { type: 'FeatureCollection', features: labelFeatures }
+  };
+}
+
+function pointInZone(coords, zone) {
+  if (!zone || !zone.polygon) return false;
+  const [x, y] = coords;
+  // Slightly padded bounding box check for clean neighborhood matching (~250m tolerance)
+  const lons = zone.polygon.map((c) => c[0]);
+  const lats = zone.polygon.map((c) => c[1]);
+  const pad = 0.0025;
+  return (
+    x >= Math.min(...lons) - pad &&
+    x <= Math.max(...lons) + pad &&
+    y >= Math.min(...lats) - pad &&
+    y <= Math.max(...lats) + pad
+  );
+}
+
+function countPlacesInZone(zone) {
+  return getCityPlaces().filter((p) => pointInZone(p.coords, zone)).length;
+}
+
+function renderZoneCard(zone, isPinned) {
+  if (!elZoneCard) return;
+  if (!zone) {
+    elZoneCard.classList.add('hidden');
+    elZoneCard.innerHTML = '';
+    return;
+  }
+  const count = countPlacesInZone(zone);
+  const isFilteredHere = state.activeZoneId === zone.id;
+  elZoneCard.classList.remove('hidden');
+  elZoneCard.innerHTML = `
+    <div class="zone-card-head">
+      <div>
+        <div class="zone-card-kicker" style="color:${zone.color}">
+          <span class="legend-swatch" style="background:${zone.color}"></span>
+          <span>${escapeHtml(zone.kindLabel)}</span>
+        </div>
+        <div class="zone-card-title">${escapeHtml(zone.name)}</div>
+      </div>
+      ${isPinned ? `<button id="zone-card-close" class="icon-btn" aria-label="Fermer">✕</button>` : ''}
+    </div>
+    <p class="zone-card-summary">${escapeHtml(zone.summary)}</p>
+    <div class="zone-card-highlights"><strong>À ne pas manquer :</strong> ${escapeHtml(zone.highlights)}</div>
+    <div class="zone-card-actions">
+      <button id="zone-filter-btn" class="zone-card-btn">${isFilteredHere ? 'Afficher toute la ville' : `Voir les ${count} lieux de cette zone`}</button>
+      ${isFilteredHere ? '' : `<button id="zone-zoom-btn" class="zone-card-btn secondary">Zoomer</button>`}
+    </div>
+  `;
+
+  const closeBtn = document.getElementById('zone-card-close');
+  if (closeBtn) {
+    closeBtn.addEventListener('click', () => {
+      state.activeZoneId = null;
+      state.hoveredZoneId = null;
+      refreshZoneLayers();
+      renderZoneCard(null, false);
+      syncVisibleMarkers();
+      renderList();
+    });
+  }
+
+  const filterBtn = document.getElementById('zone-filter-btn');
+  if (filterBtn) {
+    filterBtn.addEventListener('click', () => {
+      if (state.activeZoneId === zone.id) {
+        state.activeZoneId = null;
+        renderZoneCard(null, false);
+      } else {
+        state.activeZoneId = zone.id;
+        state.activeCategory = 'all';
+        renderCategoryFilters();
+        updateNearbyBanner();
+        renderZoneCard(zone, true);
+        zoomToZone(zone);
+        if (window.innerWidth <= 820) {
+          elSidebar.classList.add('open');
+        }
+      }
+      refreshZoneLayers();
+      syncVisibleMarkers();
+      renderList();
+    });
+  }
+
+  const zoomBtn = document.getElementById('zone-zoom-btn');
+  if (zoomBtn) {
+    zoomBtn.addEventListener('click', () => zoomToZone(zone));
+  }
+}
+
+function zoomToZone(zone) {
+  const bounds = new maplibregl.LngLatBounds();
+  zone.polygon.forEach((c) => bounds.extend(c));
+  map.fitBounds(bounds, {
+    padding: {
+      top: 70,
+      bottom: 70,
+      left: window.innerWidth > 820 ? 420 : 30,
+      right: 60
+    },
+    maxZoom: 15.2,
+    pitch: state.is3D ? 50 : 0,
+    duration: 900
+  });
+}
+
+function refreshZoneLayers() {
+  const geo = getZoneGeoJSON();
+  const polySrc = map.getSource('zones-poly-src');
+  const lblSrc = map.getSource('zones-label-src');
+  if (polySrc) polySrc.setData(geo.polygons);
+  if (lblSrc) lblSrc.setData(geo.labels);
+}
+
+let zoneEventsBound = false;
+function ensureZoneLayers() {
+  const geo = getZoneGeoJSON();
+
+  if (!map.getSource('zones-poly-src')) {
+    map.addSource('zones-poly-src', { type: 'geojson', data: geo.polygons });
+  } else {
+    map.getSource('zones-poly-src').setData(geo.polygons);
+  }
+
+  if (!map.getSource('zones-label-src')) {
+    map.addSource('zones-label-src', { type: 'geojson', data: geo.labels });
+  } else {
+    map.getSource('zones-label-src').setData(geo.labels);
+  }
+
+  if (!map.getLayer('zones-fill')) {
+    map.addLayer({
+      id: 'zones-fill',
+      type: 'fill',
+      source: 'zones-poly-src',
+      paint: {
+        'fill-color': ['get', 'color'],
+        'fill-opacity': ['case', ['==', ['get', 'highlighted'], 1], 0.28, 0.13]
+      }
+    });
+  }
+
+  if (!map.getLayer('zones-outline')) {
+    map.addLayer({
+      id: 'zones-outline',
+      type: 'line',
+      source: 'zones-poly-src',
+      paint: {
+        'line-color': ['get', 'color'],
+        'line-width': ['case', ['==', ['get', 'highlighted'], 1], 2.8, 1.5],
+        'line-opacity': ['case', ['==', ['get', 'highlighted'], 1], 0.95, 0.62]
+      }
+    });
+  }
+
+  if (!map.getLayer('zones-label')) {
+    map.addLayer({
+      id: 'zones-label',
+      type: 'symbol',
+      source: 'zones-label-src',
+      minzoom: 10.5,
+      maxzoom: 15.6,
+      layout: {
+        'text-field': ['get', 'name'],
+        'text-size': 11,
+        'text-font': ['Noto Sans Bold'],
+        'text-max-width': 12,
+        'text-allow-overlap': false
+      },
+      paint: {
+        'text-color': ['get', 'color'],
+        'text-halo-color': 'rgba(255,255,255,0.95)',
+        'text-halo-width': 2
+      }
+    });
+  }
+
+  if (!zoneEventsBound) {
+    zoneEventsBound = true;
+    map.on('mousemove', 'zones-fill', (e) => {
+      if (state.measureMode || !state.showZones) return;
+      const feat = e.features && e.features[0];
+      if (!feat) return;
+      map.getCanvas().style.cursor = 'pointer';
+      const zid = feat.properties.id;
+      if (state.hoveredZoneId !== zid) {
+        state.hoveredZoneId = zid;
+        refreshZoneLayers();
+        if (!state.activeZoneId) {
+          const z = getCityZones().find((item) => item.id === zid);
+          renderZoneCard(z, false);
+        }
+      }
+    });
+
+    map.on('mouseleave', 'zones-fill', () => {
+      map.getCanvas().style.cursor = '';
+      if (state.hoveredZoneId !== null) {
+        state.hoveredZoneId = null;
+        refreshZoneLayers();
+        if (!state.activeZoneId) {
+          renderZoneCard(null, false);
+        }
+      }
+    });
+
+    map.on('click', 'zones-fill', (e) => {
+      if (state.measureMode || !state.showZones) return;
+      const feat = e.features && e.features[0];
+      if (!feat) return;
+      const z = getCityZones().find((item) => item.id === feat.properties.id);
+      if (!z) return;
+      state.hoveredZoneId = z.id;
+      refreshZoneLayers();
+      renderZoneCard(z, true);
+    });
+  }
+}
+
+function syncZoneVisibility() {
+  const vis = state.showZones ? 'visible' : 'none';
+  ['zones-fill', 'zones-outline', 'zones-label'].forEach((id) => {
+    if (map.getLayer(id)) {
+      map.setLayoutProperty(id, 'visibility', vis);
+    }
+  });
+  if (elZoneLegend) elZoneLegend.classList.toggle('hidden', !state.showZones);
+  if (!state.showZones) {
+    state.activeZoneId = null;
+    state.hoveredZoneId = null;
+    renderZoneCard(null, false);
+  }
+}
 
 // ==========================================================================
 // Shanghai Metro Network Layers & Graph
@@ -669,14 +965,20 @@ async function fetchOSRMRoute(profile, placeA, placeB) {
 
 async function loadAllData() {
   try {
-    const [placesRes, metroShRes, metroSlRes] = await Promise.all([
+    const [placesRes, zonesRes, metroShRes, metroSlRes] = await Promise.all([
       fetch('./data/places.json', { cache: 'no-store' }),
+      fetch('./data/zones.json', { cache: 'no-store' }),
       fetch('./data/metro.json', { cache: 'no-store' }),
       fetch('./data/metro_seoul.json', { cache: 'no-store' })
     ]);
     if (!placesRes.ok) throw new Error(`places.json HTTP ${placesRes.status}`);
     const placesData = await placesRes.json();
     state.places = Array.isArray(placesData.places) ? placesData.places : [];
+
+    if (zonesRes.ok) {
+      const zonesData = await zonesRes.json();
+      state.zones = Array.isArray(zonesData.zones) ? zonesData.zones : [];
+    }
 
     if (metroShRes.ok) {
       state.metros.shanghai = buildMetroGraph(await metroShRes.json());
@@ -687,7 +989,9 @@ async function loadAllData() {
     state.metro = state.metros[state.activeCity];
 
     if (map.isStyleLoaded()) {
+      ensureZoneLayers();
       ensureMetroLayers();
+      syncZoneVisibility();
       syncMetroVisibility();
     }
 
@@ -719,6 +1023,9 @@ function switchCity(cityId) {
   if (!CITY_CONFIG[cityId] || state.activeCity === cityId) return;
   state.activeCity = cityId;
   state.activeCategory = 'all';
+  state.activeZoneId = null;
+  state.hoveredZoneId = null;
+  renderZoneCard(null, false);
   state.searchQuery = '';
   state.selectedPlaceId = null;
   state.metro = state.metros[cityId];
@@ -741,7 +1048,9 @@ function switchCity(cityId) {
   if (state.stationPopup) state.stationPopup.remove();
 
   if (map.isStyleLoaded()) {
+    ensureZoneLayers();
     ensureMetroLayers();
+    syncZoneVisibility();
     syncMetroVisibility();
   }
 
@@ -764,6 +1073,7 @@ function getHotelPlace() {
 
 function matchesCategoryFilter(place, catKey) {
   if (catKey === 'all') return true;
+  if (catKey === 'mustdo') return Boolean(place.mustDo);
   if (catKey === 'activities') return ACTIVITY_CATEGORIES.has(place.category);
   return place.category === catKey;
 }
@@ -796,7 +1106,13 @@ function getNearbySortScore(place) {
 
 function getFilteredPlaces() {
   const q = state.searchQuery.trim().toLowerCase();
+  const activeZone = state.activeZoneId
+    ? getCityZones().find((z) => z.id === state.activeZoneId)
+    : null;
   const list = getCityPlaces().filter((p) => {
+    if (activeZone && !pointInZone(p.coords, activeZone)) {
+      return false;
+    }
     if (!matchesCategoryFilter(p, state.activeCategory)) {
       return false;
     }
@@ -858,11 +1174,14 @@ function renderCategoryFilters() {
   const cityPlaces = getCityPlaces();
   const counts = {};
   let activityCount = 0;
+  let mustDoCount = 0;
   for (const p of cityPlaces) {
     counts[p.category] = (counts[p.category] || 0) + 1;
     if (ACTIVITY_CATEGORIES.has(p.category)) activityCount++;
+    if (p.mustDo) mustDoCount++;
   }
   counts.activities = activityCount;
+  counts.mustdo = mustDoCount;
 
   elCatFilters.innerHTML = '';
   Object.entries(CATEGORIES).forEach(([key, cfg]) => {
@@ -950,6 +1269,7 @@ function renderList() {
         </div>
         ${place.localName ? `<div class="place-local">${escapeHtml(place.localName)}</div>` : ''}
         <div class="place-sub">
+          ${place.mustDo ? '<span class="mustdo-tag">À faire</span>' : ''}
           <span class="place-meta-type">${escapeHtml(typeLabel)}</span>
           ${place.neighborhood ? `<span class="place-meta-sep">/</span><span>${escapeHtml(place.neighborhood)}</span>` : ''}
         </div>
@@ -1427,6 +1747,16 @@ elSearch.addEventListener('input', (e) => {
 });
 
 elFitAll.addEventListener('click', fitAllVisible);
+
+if (elToggleZones) {
+  elToggleZones.addEventListener('click', () => {
+    state.showZones = !state.showZones;
+    elToggleZones.classList.toggle('active', state.showZones);
+    syncZoneVisibility();
+    syncVisibleMarkers();
+    renderList();
+  });
+}
 
 elToggleMetro.addEventListener('click', () => {
   state.showMetro = !state.showMetro;

@@ -28,7 +28,8 @@
       "day": null,
       "tiktokUrl": "",
       "price": "Réservé",
-      "practical": "Check-in / base Pudong · Métro Tangqiao (L4) à ~8-10 min"
+      "practical": "Check-in / base Pudong · Métro Tangqiao (L4) à ~8-10 min",
+      "mustDo": false
     },
     {
       "id": "sha-airport",
@@ -54,7 +55,8 @@
       "day": "0",
       "tiktokUrl": "",
       "price": "Métro L2/L10 ~5-6 ¥ (~0,70 €) · Didi vers Yihotel ~90-130 ¥ (~12-17 €)",
-      "practical": "Trajet vers Yihotel : Didi direct ~35-45 min (pratique avec valises) ou Métro L2 → Century Ave → L4 Tangqiao (~55 min)"
+      "practical": "Trajet vers Yihotel : Didi direct ~35-45 min (pratique avec valises) ou Métro L2 → Century Ave → L4 Tangqiao (~55 min)",
+      "mustDo": false
     },
     {
       "id": "pvg-airport",
@@ -80,7 +82,8 @@
       "day": "7",
       "tiktokUrl": "https://www.tiktok.com/@ukhotel_trip/photo/7698999445072923917",
       "price": "Maglev 40-50 ¥ (~5-6 €) · Didi depuis Yihotel ~110-150 ¥ (~14-19 €)",
-      "practical": "Prévoir d'arriver 3h avant (contrôle sortie + sécurité Chine) · Bien descendre au Terminal 1 (T1)"
+      "practical": "Prévoir d'arriver 3h avant (contrôle sortie + sécurité Chine) · Bien descendre au Terminal 1 (T1)",
+      "mustDo": false
     },
     {
       "id": "hong-chang-xing",
@@ -105,7 +108,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@bilel.japon/video/7687632535047769377",
       "price": "~250 ¥/pers (~32 €)",
-      "practical": "11h00-21h30 · Spécialité hotpot mouton"
+      "practical": "11h00-21h30 · Spécialité hotpot mouton",
+      "mustDo": false
     },
     {
       "id": "guanguanji-huangpu",
@@ -129,7 +133,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@bilel.japon/video/7696936789558250785",
       "price": "~120-150 ¥/pers (~15-19 €)",
-      "practical": "11h00-22h00 · Très populaire, arriver tôt le soir"
+      "practical": "11h00-22h00 · Très populaire, arriver tôt le soir",
+      "mustDo": false
     },
     {
       "id": "guanguanji-mediagang",
@@ -152,7 +157,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7706837192819199250",
       "price": "~120-150 ¥/pers (~15-19 €)",
-      "practical": "11h00-22h00 · Centre commercial Media Gang B1"
+      "practical": "11h00-22h00 · Centre commercial Media Gang B1",
+      "mustDo": false
     },
     {
       "id": "pinhuiwei-muslim",
@@ -176,7 +182,8 @@
       "day": "2",
       "tiktokUrl": "https://www.tiktok.com/@bilel.japon/video/7692468480578293024",
       "price": "~80-120 ¥/pers (~10-15 €)",
-      "practical": "10h30-22h00 · Central sur Nanjing East Rd"
+      "practical": "10h30-22h00 · Central sur Nanjing East Rd",
+      "mustDo": false
     },
     {
       "id": "ali-lando",
@@ -199,7 +206,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7706837192819199250",
       "price": "~150-200 ¥/pers (~19-26 €)",
-      "practical": "11h30-22h00 · Cuisine méditerranéenne halal"
+      "practical": "11h30-22h00 · Cuisine méditerranéenne halal",
+      "mustDo": false
     },
     {
       "id": "qudamah-burger",
@@ -223,7 +231,8 @@
       "day": "5",
       "tiktokUrl": "https://www.tiktok.com/@halal.chopsticks/photo/7688789231912652064",
       "price": "~40-70 ¥/pers (~5-9 €)",
-      "practical": "08h00-02h30 · Parfait pour manger tard"
+      "practical": "08h00-02h30 · Parfait pour manger tard",
+      "mustDo": false
     },
     {
       "id": "souleiman-lanzhou",
@@ -247,7 +256,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@khayr1nn7/photo/7700116135634799892",
       "price": "~25-45 ¥/pers (~3-6 €)",
-      "practical": "Service rapide toute la journée"
+      "practical": "Service rapide toute la journée",
+      "mustDo": false
     },
     {
       "id": "lanzhenzhen-baozhi",
@@ -271,7 +281,8 @@
       "day": "4",
       "tiktokUrl": "https://www.tiktok.com/@khayr1nn7/photo/7700116135634799892",
       "price": "~20-40 ¥/pers (~3-5 €)",
-      "practical": "Petit-déj / déjeuner rapide sur Sinan Rd"
+      "practical": "Petit-déj / déjeuner rapide sur Sinan Rd",
+      "mustDo": false
     },
     {
       "id": "efes-restaurant",
@@ -295,7 +306,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7706837192819199250",
       "price": "~250-350 ¥/pers (~32-45 €)",
-      "practical": "11h30-22h30 · Cadre chic à Pudong"
+      "practical": "11h30-22h30 · Cadre chic à Pudong",
+      "mustDo": false
     },
     {
       "id": "tajine-morocco",
@@ -319,7 +331,8 @@
       "day": "2",
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7706837192819199250",
       "price": "~350-600 ¥/pers (~45-77 €)",
-      "practical": "Soirée / lounge chic près du Bund · Réservation conseillée"
+      "practical": "Soirée / lounge chic près du Bund · Réservation conseillée",
+      "mustDo": false
     },
     {
       "id": "khan-baba-pakistan",
@@ -343,7 +356,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7700165095397084434",
       "price": "~100-160 ¥/pers (~13-20 €)",
-      "practical": "11h00-22h00 · Golden Rainbow Mall LG1"
+      "practical": "11h00-22h00 · Golden Rainbow Mall LG1",
+      "mustDo": false
     },
     {
       "id": "yanlange-muslim",
@@ -367,7 +381,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7700165095397084434",
       "price": "~120-180 ¥/pers (~15-23 €)",
-      "practical": "11h00-21h30 · Pudong"
+      "practical": "11h00-21h30 · Pudong",
+      "mustDo": false
     },
     {
       "id": "brothers-kebab",
@@ -391,7 +406,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7697064537949818120",
       "price": "~50-90 ¥/pers (~6-12 €)",
-      "practical": "11h00-23h00 · Rapide & pratique"
+      "practical": "11h00-23h00 · Rapide & pratique",
+      "mustDo": false
     },
     {
       "id": "eli-falafel",
@@ -415,7 +431,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7697064537949818120",
       "price": "~60-110 ¥/pers (~8-14 €)",
-      "practical": "11h00-22h30 · Proche People's Square / Bund"
+      "practical": "11h00-22h30 · Proche People's Square / Bund",
+      "mustDo": false
     },
     {
       "id": "sumanya-bistro",
@@ -439,7 +456,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7697064537949818120",
       "price": "~90-150 ¥/pers (~12-19 €)",
-      "practical": "11h00-22h00 · À deux pas de Nanjing Rd"
+      "practical": "11h00-22h00 · À deux pas de Nanjing Rd",
+      "mustDo": false
     },
     {
       "id": "nanmen-hotpot",
@@ -462,7 +480,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7697064537949818120",
       "price": "~140-200 ¥/pers (~18-26 €)",
-      "practical": "11h00-22h00 · Hotpot pékinois halal"
+      "practical": "11h00-22h00 · Hotpot pékinois halal",
+      "mustDo": false
     },
     {
       "id": "muslim-maliya",
@@ -485,7 +504,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7697064537949818120",
       "price": "~80-130 ¥/pers (~10-17 €)",
-      "practical": "Midi & soir · Secteur Bund"
+      "practical": "Midi & soir · Secteur Bund",
+      "mustDo": false
     },
     {
       "id": "mingmen-shengyang-seafood",
@@ -508,7 +528,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7697064537949818120",
       "price": "~150-250 ¥/pers (~19-32 €)",
-      "practical": "Midi & soir · Secteur Bund"
+      "practical": "Midi & soir · Secteur Bund",
+      "mustDo": false
     },
     {
       "id": "godly-vegetarian",
@@ -531,7 +552,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7698562617186569480",
       "price": "~80-140 ¥/pers (~10-18 €)",
-      "practical": "11h00-21h00 · Cuisine végétarienne historique"
+      "practical": "11h00-21h00 · Cuisine végétarienne historique",
+      "mustDo": false
     },
     {
       "id": "rusu-yisheng",
@@ -554,7 +576,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7698562617186569480",
       "price": "~60-110 ¥/pers (~8-14 €)",
-      "practical": "11h00-20h30 · Végétarien Putuo"
+      "practical": "11h00-20h30 · Végétarien Putuo",
+      "mustDo": false
     },
     {
       "id": "ngs-supermarket-halal",
@@ -578,7 +601,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7702005153494306066",
       "price": "Courses ~10-100 ¥",
-      "practical": "Supermarché · Rayon halal dédié"
+      "practical": "Supermarché · Rayon halal dédié",
+      "mustDo": false
     },
     {
       "id": "tianshan-ke-supermarket",
@@ -601,7 +625,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7702005153494306066",
       "price": "Courses ~10-100 ¥",
-      "practical": "Épicerie halal · Pudong"
+      "practical": "Épicerie halal · Pudong",
+      "mustDo": false
     },
     {
       "id": "pasha-butchery",
@@ -624,7 +649,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7702005153494306066",
       "price": "Courses ~30-150 ¥",
-      "practical": "Boucherie / charcuterie halal · Concession Française"
+      "practical": "Boucherie / charcuterie halal · Concession Française",
+      "mustDo": false
     },
     {
       "id": "gansu-shengzeyuan-halal",
@@ -647,7 +673,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7702005153494306066",
       "price": "Courses ~15-80 ¥",
-      "practical": "Épicerie halal · Putuo"
+      "practical": "Épicerie halal · Putuo",
+      "mustDo": false
     },
     {
       "id": "muslim-food-franchise",
@@ -670,7 +697,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7702005153494306066",
       "price": "Courses ~15-80 ¥",
-      "practical": "Épicerie halal · Hongkou"
+      "practical": "Épicerie halal · Hongkou",
+      "mustDo": false
     },
     {
       "id": "no3-warehouse",
@@ -694,7 +722,8 @@
       "day": "2",
       "tiktokUrl": "https://www.tiktok.com/@georgeandcris/video/7699188432756575502",
       "price": "~180 ¥/pers (~23 €)",
-      "practical": "11h00-21h30 · File d'attente possible (prendre ticket tôt)"
+      "practical": "11h00-21h30 · File d'attente possible (prendre ticket tôt)",
+      "mustDo": true
     },
     {
       "id": "jinyan-jhotel",
@@ -718,7 +747,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@charles_n_tonic/video/7691884262571674900",
       "price": "~600-1200 ¥/pers (~75-155 €)",
-      "practical": "Gastronomique luxe dans Shanghai Tower · Réservation obligatoire"
+      "practical": "Gastronomique luxe dans Shanghai Tower · Réservation obligatoire",
+      "mustDo": false
     },
     {
       "id": "regent-bund-rooftop",
@@ -743,7 +773,8 @@
       "day": "2",
       "tiktokUrl": "https://www.tiktok.com/@monsieur.chocolatine/video/7689741357195283745",
       "price": "~120-250 ¥/conso (~15-32 €)",
-      "practical": "17h30-00h30 · ⚠️ Réservation obligatoire pour la terrasse vue Bund"
+      "practical": "17h30-00h30 · ⚠️ Réservation obligatoire pour la terrasse vue Bund",
+      "mustDo": false
     },
     {
       "id": "imperial-banquet",
@@ -768,7 +799,8 @@
       "day": "3",
       "tiktokUrl": "https://www.tiktok.com/@isabella.brown082/photo/7700664648705510678",
       "price": "350-600 ¥ (~45-77 €) · +~200 ¥ Hanfu",
-      "practical": "Déj ~11h50 / Dîner ~18h50 · Réservation Trip.com · Arriver 1h30-2h avant si costume"
+      "practical": "Déj ~11h50 / Dîner ~18h50 · Réservation Trip.com · Arriver 1h30-2h avant si costume",
+      "mustDo": true
     },
     {
       "id": "ji-chang-xing",
@@ -792,7 +824,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@isabella.brown082/photo/7700664648705510678",
       "price": "~60-110 ¥/pers (~8-14 €)",
-      "practical": "10h30-21h30 · Spécialité nouilles aux œufs de crabe"
+      "practical": "10h30-21h30 · Spécialité nouilles aux œufs de crabe",
+      "mustDo": false
     },
     {
       "id": "13de-marzo-cafe",
@@ -816,7 +849,8 @@
       "day": "4",
       "tiktokUrl": "https://www.tiktok.com/@sandencuisine/video/7703979192479665440",
       "price": "~25-40 ¥ (~3-5 €) peluche incluse",
-      "practical": "10h00-21h00 · Petite file fréquente l'après-midi"
+      "practical": "10h00-21h00 · Petite file fréquente l'après-midi",
+      "mustDo": false
     },
     {
       "id": "la-cour-cafe",
@@ -840,7 +874,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@kate.camera.roll/photo/7710215148467801357",
       "price": "~60-150 ¥ (~8-19 €)",
-      "practical": "10h00-20h00 · Voir l'alpaga Xiao Qi en journée"
+      "practical": "10h00-20h00 · Voir l'alpaga Xiao Qi en journée",
+      "mustDo": false
     },
     {
       "id": "tu-yue-house",
@@ -864,7 +899,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@isabella.brown082/photo/7700664648705510678",
       "price": "~60-100 ¥ (~8-13 €)",
-      "practical": "Après-midi · Salon de thé avec lapins"
+      "practical": "Après-midi · Salon de thé avec lapins",
+      "mustDo": false
     },
     {
       "id": "nudake-cafe",
@@ -888,7 +924,8 @@
       "day": "4",
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7698562617186569480",
       "price": "~45-90 ¥ (~6-12 €)",
-      "practical": "10h00-22h00 · Dans Haus Nowhere"
+      "practical": "10h00-22h00 · Dans Haus Nowhere",
+      "mustDo": false
     },
     {
       "id": "cubic-3-coffee",
@@ -911,7 +948,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@realchinatravell/photo/7686447271474416927",
       "price": "~30-45 ¥ (~4-6 €)",
-      "practical": "08h30-19h00 · Yongkang Rd"
+      "practical": "08h30-19h00 · Yongkang Rd",
+      "mustDo": false
     },
     {
       "id": "metal-hands-coffee",
@@ -934,7 +972,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@realchinatravell/photo/7686447271474416927",
       "price": "~35-50 ¥ (~5-6 €)",
-      "practical": "09h00-19h00 · Xiangyang South Rd"
+      "practical": "09h00-19h00 · Xiangyang South Rd",
+      "mustDo": false
     },
     {
       "id": "honky-tonk-coffee",
@@ -957,7 +996,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@realchinatravell/photo/7686447271474416927",
       "price": "~30-50 ¥ (~4-6 €)",
-      "practical": "09h00-19h00 · Coffee Walk Concession Française"
+      "practical": "09h00-19h00 · Coffee Walk Concession Française",
+      "mustDo": false
     },
     {
       "id": "yichi-garden",
@@ -981,7 +1021,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@realchinatravell/photo/7686447271474416927",
       "price": "~50-100 ¥ (~6-13 €)",
-      "practical": "10h00-21h00 · Grand café-jardin"
+      "practical": "10h00-21h00 · Grand café-jardin",
+      "mustDo": false
     },
     {
       "id": "guxiu-time-tea",
@@ -1004,7 +1045,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7698562617186569480",
       "price": "~60-120 ¥ (~8-15 €)",
-      "practical": "Après-midi · Pause thé traditionnelle"
+      "practical": "Après-midi · Pause thé traditionnelle",
+      "mustDo": false
     },
     {
       "id": "flower-coffee-bar",
@@ -1028,7 +1070,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@minghan1004/photo/7692427120416443669",
       "price": "~30-55 ¥ (~4-7 €)",
-      "practical": "Journée & golden hour · Vue skyline North Bund"
+      "practical": "Journée & golden hour · Vue skyline North Bund",
+      "mustDo": false
     },
     {
       "id": "xmas-rockbund",
@@ -1052,7 +1095,8 @@
       "day": "3",
       "tiktokUrl": "https://www.tiktok.com/@little.journey.tr3/photo/7709446864810118432",
       "price": "~30-40 ¥ entrée (~4-5 €)",
-      "practical": "25 nov, 27 déc · Mer-Dim (vérifier créneaux soir)"
+      "practical": "25 nov, 27 déc · Mer-Dim (vérifier créneaux soir)",
+      "mustDo": false
     },
     {
       "id": "xmas-paulaner-northbund",
@@ -1076,7 +1120,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@little.journey.tr3/photo/7709446864810118432",
       "price": "~30-50 ¥ entrée (~4-6 €)",
-      "practical": "4-27 déc · Fin d'après-midi & soir face à la skyline"
+      "practical": "4-27 déc · Fin d'après-midi & soir face à la skyline",
+      "mustDo": false
     },
     {
       "id": "xmas-british-gubei",
@@ -1099,7 +1144,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@little.journey.tr3/photo/7709446864810118432",
       "price": "Gratuit, ~30 ¥",
-      "practical": "23-27 déc · Zone internationale Hongqiao/Gubei"
+      "practical": "23-27 déc · Zone internationale Hongqiao/Gubei",
+      "mustDo": false
     },
     {
       "id": "xmas-peninsula-tree",
@@ -1123,7 +1169,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@little.journey.tr3/photo/7709446864810118432",
       "price": "Gratuit",
-      "practical": "Dès le 17 nov · Lobby The Peninsula Shanghai"
+      "practical": "Dès le 17 nov · Lobby The Peninsula Shanghai",
+      "mustDo": false
     },
     {
       "id": "xmas-bfc-rink",
@@ -1147,7 +1194,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@little.journey.tr3/photo/7709446864810118432",
       "price": "~60-100 ¥ patinoire (~8-13 €)",
-      "practical": "Décembre · Bund Finance Center"
+      "practical": "Décembre · Bund Finance Center",
+      "mustDo": true
     },
     {
       "id": "xmas-guyue-vintage",
@@ -1171,7 +1219,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@little.journey.tr3/photo/7709446864810118432",
       "price": "~20-40 ¥",
-      "practical": "24-27 déc · District de Jing'an"
+      "practical": "24-27 déc · District de Jing'an",
+      "mustDo": false
     },
     {
       "id": "xmas-capitaland-dimple",
@@ -1194,7 +1243,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@little.journey.tr3/photo/7709446864810118432",
       "price": "Gratuit",
-      "practical": "3-5 déc · CapitaLand Crystal"
+      "practical": "3-5 déc · CapitaLand Crystal",
+      "mustDo": false
     },
     {
       "id": "xmas-common-rare-fanji",
@@ -1218,7 +1268,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@little.journey.tr3/photo/7709446864810118432",
       "price": "~30-50 ¥",
-      "practical": "17-20 déc · Xintiandi / Parc Fuxing"
+      "practical": "17-20 déc · Xintiandi / Parc Fuxing",
+      "mustDo": false
     },
     {
       "id": "xmas-onss-tacos",
@@ -1242,7 +1293,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@little.journey.tr3/photo/7709446864810118432",
       "price": "~30-50 ¥ + stands",
-      "practical": "24-27 déc · Hengshan Rd"
+      "practical": "24-27 déc · Hengshan Rd",
+      "mustDo": false
     },
     {
       "id": "xmas-taboji-changfeng",
@@ -1265,7 +1317,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@little.journey.tr3/photo/7709446864810118432",
       "price": "~20-40 ¥",
-      "practical": "27-29 nov · Changfeng / Joy City"
+      "practical": "27-29 nov · Changfeng / Joy City",
+      "mustDo": false
     },
     {
       "id": "xmas-bakery-fest",
@@ -1289,7 +1342,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@little.journey.tr3/photo/7709446864810118432",
       "price": "~20-40 ¥ + stands",
-      "practical": "19-20 déc, 24-27 déc, 1-3 jan"
+      "practical": "19-20 déc, 24-27 déc, 1-3 jan",
+      "mustDo": false
     },
     {
       "id": "the-bund",
@@ -1314,7 +1368,8 @@
       "day": "2",
       "tiktokUrl": "https://www.tiktok.com/@air_voyages/video/7699972141646630177",
       "price": "Gratuit · Croisière ~120 ¥",
-      "practical": "24h/24 · Prévoir 1h30-2h · Illuminations 18h-22h/23h"
+      "practical": "24h/24 · Prévoir 1h30-2h · Illuminations 18h-22h/23h",
+      "mustDo": false
     },
     {
       "id": "north-bund-park",
@@ -1338,7 +1393,8 @@
       "day": "2",
       "tiktokUrl": "https://www.tiktok.com/@minghan1004/photo/7692427120416443669",
       "price": "Gratuit",
-      "practical": "24h/24 · Top au golden hour & de nuit (moins de monde)"
+      "practical": "24h/24 · Top au golden hour & de nuit (moins de monde)",
+      "mustDo": false
     },
     {
       "id": "waibaidu-bridge",
@@ -1362,7 +1418,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@minghan1004/photo/7692427120416443669",
       "price": "Gratuit",
-      "practical": "24h/24 · Spot photo 20-30 min"
+      "practical": "24h/24 · Spot photo 20-30 min",
+      "mustDo": false
     },
     {
       "id": "huqiu-rockbund-photo",
@@ -1386,7 +1443,8 @@
       "day": "3",
       "tiktokUrl": "https://www.tiktok.com/@minghan1004/photo/7692427120416443669",
       "price": "Gratuit",
-      "practical": "24h/24 · Balade photo ~1h au golden hour"
+      "practical": "24h/24 · Balade photo ~1h au golden hour",
+      "mustDo": false
     },
     {
       "id": "shanghai-postal-museum",
@@ -1410,7 +1468,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@minghan1004/photo/7692427120416443669",
       "price": "Gratuit",
-      "practical": "Mer/Jeu/Sam/Dim 09h00-17h00 · Photo iconique depuis l'entrée"
+      "practical": "Mer/Jeu/Sam/Dim 09h00-17h00 · Photo iconique depuis l'entrée",
+      "mustDo": false
     },
     {
       "id": "china-securities-museum",
@@ -1433,7 +1492,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@minghan1004/photo/7692427120416443669",
       "price": "Gratuit (sur résa)",
-      "practical": "Mar-Dim · Extérieur libre 24h/24"
+      "practical": "Mar-Dim · Extérieur libre 24h/24",
+      "mustDo": false
     },
     {
       "id": "shanghai-tower",
@@ -1457,7 +1517,8 @@
       "day": "6",
       "tiktokUrl": "https://www.tiktok.com/@1hourtravelguides_/photo/7704099385595972895",
       "price": "180 ¥ observatoire (~23 €) · Extérieur gratuit",
-      "practical": "08h30-21h30 · 118e étage · Prévoir 1h30"
+      "practical": "08h30-21h30 · 118e étage · Prévoir 1h30",
+      "mustDo": false
     },
     {
       "id": "oriental-pearl",
@@ -1480,7 +1541,8 @@
       "day": "6",
       "tiktokUrl": "https://www.tiktok.com/@traveltoqin/video/7694967374176374023",
       "price": "199 ¥ « Deux Boules » (~25 €) · Resto tournant 378 ¥",
-      "practical": "09h00-21h00 · Arriver à 16h00 pile (jour + coucher de soleil + nuit, 2h-2h30) · Métro Lujiazui L2/L14"
+      "practical": "09h00-21h00 · Arriver à 16h00 pile (jour + coucher de soleil + nuit, 2h-2h30) · Métro Lujiazui L2/L14",
+      "mustDo": false
     },
     {
       "id": "yu-garden",
@@ -1504,7 +1566,8 @@
       "day": "3",
       "tiktokUrl": "https://www.tiktok.com/@miss.gayane/photo/7705366604019748129",
       "price": "40 ¥ jardin (~5 €) · Bazar gratuit",
-      "practical": "Jardin 09h00-16h30 · Show lumineux toutes les heures 19h30-22h"
+      "practical": "Jardin 09h00-16h30 · Show lumineux toutes les heures 19h30-22h",
+      "mustDo": false
     },
     {
       "id": "1933-old-millfun",
@@ -1528,7 +1591,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@travel_with_zied/photo/7684272230708038934",
       "price": "Gratuit",
-      "practical": "09h00-22h00 · Prévoir 1h-1h30"
+      "practical": "09h00-22h00 · Prévoir 1h-1h30",
+      "mustDo": false
     },
     {
       "id": "jingan-temple",
@@ -1552,7 +1616,8 @@
       "day": "4",
       "tiktokUrl": "https://www.tiktok.com/@traveltoqin/video/7694967374176374023",
       "price": "50 ¥ (~6,5 €)",
-      "practical": "07h30-17h00 · Prévoir 1h-1h30"
+      "practical": "07h30-17h00 · Prévoir 1h-1h30",
+      "mustDo": false
     },
     {
       "id": "longhua-temple",
@@ -1576,7 +1641,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@kaisa.travel.euro/video/7704371344363834646",
       "price": "Gratuit (encens offert)",
-      "practical": "07h00-16h30 · Prévoir 1h-1h30"
+      "practical": "07h00-16h30 · Prévoir 1h-1h30",
+      "mustDo": false
     },
     {
       "id": "zhenru-temple",
@@ -1599,7 +1665,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@travel_with_zied/photo/7684272230708038934",
       "price": "10 ¥ (~1,3 €)",
-      "practical": "06h00-16h00 · Temple calme hors circuits"
+      "practical": "06h00-16h00 · Temple calme hors circuits",
+      "mustDo": false
     },
     {
       "id": "shanghai-greenhouse-garden",
@@ -1623,7 +1690,8 @@
       "day": "6",
       "tiktokUrl": "https://www.tiktok.com/@lina_china_privatetravel/photo/7699882217815756045",
       "price": "98-100 ¥ (~13 €)",
-      "practical": "09h00-21h00 (dernière entrée 20h30, fermé lundi) · ~3h · Métro Houtan (L7, 10 min à pied)"
+      "practical": "09h00-21h00 (dernière entrée 20h30, fermé lundi) · ~3h · Métro Houtan (L7, 10 min à pied)",
+      "mustDo": false
     },
     {
       "id": "suzhou-creek-cruise",
@@ -1647,7 +1715,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@isabella.brown082/photo/7700664648705510678",
       "price": "60-100 ¥ (~8-13 €)",
-      "practical": "Croisière ~30-60 min · Superbe à la tombée de la nuit"
+      "practical": "Croisière ~30-60 min · Superbe à la tombée de la nuit",
+      "mustDo": false
     },
     {
       "id": "changfeng-park",
@@ -1670,7 +1739,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7698562617186569480",
       "price": "Gratuit",
-      "practical": "05h00-21h30 · Balade lac"
+      "practical": "05h00-21h30 · Balade lac",
+      "mustDo": false
     },
     {
       "id": "songjiang-mosque",
@@ -1695,7 +1765,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@travel_with_zied/video/7679013795137654018",
       "price": "Gratuit",
-      "practical": "08h00-16h30 · Prévoir 1h (+ repas halal à côté)"
+      "practical": "08h00-16h30 · Prévoir 1h (+ repas halal à côté)",
+      "mustDo": false
     },
     {
       "id": "fuyou-road-mosque",
@@ -1719,7 +1790,8 @@
       "day": "3",
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7697064537949818120",
       "price": "Gratuit",
-      "practical": "Ouverte aux heures de prière · Proche Yuyuan"
+      "practical": "Ouverte aux heures de prière · Proche Yuyuan",
+      "mustDo": false
     },
     {
       "id": "xiaotaoyuan-mosque",
@@ -1742,7 +1814,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7697064537949818120",
       "price": "Gratuit",
-      "practical": "Ouverte aux heures de prière · Vieille Ville"
+      "practical": "Ouverte aux heures de prière · Vieille Ville",
+      "mustDo": false
     },
     {
       "id": "shanghai-disneyland",
@@ -1767,7 +1840,8 @@
       "day": "1",
       "tiktokUrl": "https://www.tiktok.com/@little.journey.tr3/photo/7709446864810118432",
       "price": "~475-719 ¥ (~60-92 € selon jour)",
-      "practical": "08h30-21h30 · Journée entière · Appli Shanghai Disney Resort obligatoire"
+      "practical": "08h30-21h30 · Journée entière · Appli Shanghai Disney Resort obligatoire",
+      "mustDo": false
     },
     {
       "id": "teamlab-borderless",
@@ -1791,7 +1865,8 @@
       "day": "6",
       "tiktokUrl": "https://www.tiktok.com/@isabella.brown082/photo/7700664648705510678",
       "price": "~229-249 ¥ (~29-32 €)",
-      "practical": "10h30-20h30 (fermé lun) · Prévoir 2h-2h30 · Réserver à l'avance"
+      "practical": "10h30-20h30 (fermé lun) · Prévoir 2h-2h30 · Réserver à l'avance",
+      "mustDo": false
     },
     {
       "id": "shanghai-astronomy-museum",
@@ -1815,7 +1890,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@little.journey.tr3/photo/7694961522820304161",
       "price": "30 ¥ (~4 €)",
-      "practical": "Mar-Dim 09h30-16h00 · Réservation WeChat/Trip.com 3 jours avant · Demi-journée"
+      "practical": "Mar-Dim 09h30-16h00 · Réservation WeChat/Trip.com 3 jours avant · Demi-journée",
+      "mustDo": false
     },
     {
       "id": "shanghai-natural-history",
@@ -1839,7 +1915,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@little.journey.tr3/photo/7694961522820304161",
       "price": "30 ¥ (~4 €)",
-      "practical": "Mar-Dim 09h00-17h00 · Prévoir 2h-3h"
+      "practical": "Mar-Dim 09h00-17h00 · Prévoir 2h-3h",
+      "mustDo": false
     },
     {
       "id": "shanghai-science-museum",
@@ -1863,7 +1940,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@little.journey.tr3/photo/7694961522820304161",
       "price": "45 ¥ (~6 €)",
-      "practical": "Mar-Dim 09h00-17h00 · Vérifier réouverture expo"
+      "practical": "Mar-Dim 09h00-17h00 · Vérifier réouverture expo",
+      "mustDo": false
     },
     {
       "id": "shanghai-ocean-aquarium",
@@ -1887,7 +1965,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@little.journey.tr3/photo/7694961522820304161",
       "price": "160 ¥ (~20 €)",
-      "practical": "09h00-18h00 · Prévoir 1h30-2h"
+      "practical": "09h00-18h00 · Prévoir 1h30-2h",
+      "mustDo": false
     },
     {
       "id": "shanghai-museum",
@@ -1911,7 +1990,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7697064537949818120",
       "price": "Gratuit (sur résa)",
-      "practical": "Mar-Dim 09h00-17h00 (fermé lun) · Réserver sur WeChat avec passeport"
+      "practical": "Mar-Dim 09h00-17h00 (fermé lun) · Réserver sur WeChat avec passeport",
+      "mustDo": false
     },
     {
       "id": "shanghai-wild-animal-park",
@@ -1935,7 +2015,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@lina_china_privatetravel/photo/7700226750290218253",
       "price": "165 ¥ (~21 €)",
-      "practical": "09h00-17h00 · Demi-journée / journée"
+      "practical": "09h00-17h00 · Demi-journée / journée",
+      "mustDo": false
     },
     {
       "id": "shanghai-romance-show",
@@ -1958,7 +2039,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@lina_china_privatetravel/photo/7699882217815756045",
       "price": "~260-340 ¥ (~33-44 €)",
-      "practical": "Spectacle 1h + parc immersif · Réserver sur Trip.com"
+      "practical": "Spectacle 1h + parc immersif · Réserver sur Trip.com",
+      "mustDo": false
     },
     {
       "id": "lv-the-louis",
@@ -1982,7 +2064,8 @@
       "day": "2",
       "tiktokUrl": "https://www.tiktok.com/@traveltoqin/video/7694967374176374023",
       "price": "Gratuit (sur résa)",
-      "practical": "10h00-22h00 · Réserver créneau gratuit via mini-programme LV WeChat"
+      "practical": "10h00-22h00 · Réserver créneau gratuit via mini-programme LV WeChat",
+      "mustDo": false
     },
     {
       "id": "french-concession-wukang",
@@ -2007,7 +2090,8 @@
       "day": "4",
       "tiktokUrl": "https://www.tiktok.com/@yns.prk/photo/7692465883133873429",
       "price": "Gratuit (balade)",
-      "practical": "Idéal matin ou fin d'aprem · Prévoir 2h-3h"
+      "practical": "Idéal matin ou fin d'aprem · Prévoir 2h-3h",
+      "mustDo": false
     },
     {
       "id": "tianzifang",
@@ -2031,7 +2115,8 @@
       "day": "5",
       "tiktokUrl": "https://www.tiktok.com/@travel_with_zied/photo/7684272230708038934",
       "price": "Gratuit (accès)",
-      "practical": "10h00-22h00 · Prévoir 1h30"
+      "practical": "10h00-22h00 · Prévoir 1h30",
+      "mustDo": false
     },
     {
       "id": "xintiandi",
@@ -2055,7 +2140,8 @@
       "day": "5",
       "tiktokUrl": "https://www.tiktok.com/@travel_with_zied/photo/7684272230708038934",
       "price": "Gratuit (accès)",
-      "practical": "10h00-23h00 · Top fin d'aprem & soirée"
+      "practical": "10h00-23h00 · Top fin d'aprem & soirée",
+      "mustDo": false
     },
     {
       "id": "nanjing-road",
@@ -2079,7 +2165,8 @@
       "day": "2",
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7685939004734180626",
       "price": "Gratuit (accès)",
-      "practical": "24h/24 (boutiques 10h-22h) · Prévoir 2h"
+      "practical": "24h/24 (boutiques 10h-22h) · Prévoir 2h",
+      "mustDo": false
     },
     {
       "id": "gentle-monster-haus",
@@ -2103,7 +2190,8 @@
       "day": "4",
       "tiktokUrl": "https://www.tiktok.com/@marion.font/photo/7681103012709928225",
       "price": "Gratuit (entrée)",
-      "practical": "10h00-22h00 · Prévoir 45 min"
+      "practical": "10h00-22h00 · Prévoir 45 min",
+      "mustDo": false
     },
     {
       "id": "fake-market-ap-plaza",
@@ -2127,7 +2215,8 @@
       "day": "7",
       "tiktokUrl": "https://www.tiktok.com/@marion.font/photo/7681103012709928225",
       "price": "Entrée gratuite · Négocier -60 à -70%",
-      "practical": "10h00-20h00 · Prévoir 1h30-2h"
+      "practical": "10h00-20h00 · Prévoir 1h30-2h",
+      "mustDo": false
     },
     {
       "id": "1000-trees",
@@ -2151,7 +2240,8 @@
       "day": "6",
       "tiktokUrl": "https://www.tiktok.com/@marion.font/photo/7681103012709928225",
       "price": "Gratuit",
-      "practical": "10h00-22h00 · 30 min photo extérieure / promenade Suzhou Creek"
+      "practical": "10h00-22h00 · 30 min photo extérieure / promenade Suzhou Creek",
+      "mustDo": false
     },
     {
       "id": "panlong-tiandi",
@@ -2175,7 +2265,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@lina_china_privatetravel/photo/7699882217815756045",
       "price": "Gratuit (accès)",
-      "practical": "10h00-22h00 · Super en fin d'aprem & soirée"
+      "practical": "10h00-22h00 · Super en fin d'aprem & soirée",
+      "mustDo": false
     },
     {
       "id": "global-harbor-mall",
@@ -2198,7 +2289,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7698562617186569480",
       "price": "Gratuit (accès)",
-      "practical": "10h00-22h00 · Grand mall Putuo"
+      "practical": "10h00-22h00 · Grand mall Putuo",
+      "mustDo": false
     },
     {
       "id": "super-brand-mall",
@@ -2222,7 +2314,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@1hourtravelguides_/photo/7704099385595972895",
       "price": "Gratuit (accès)",
-      "practical": "10h00-22h00 · Lujiazui"
+      "practical": "10h00-22h00 · Lujiazui",
+      "mustDo": false
     },
     {
       "id": "qibao-old-street",
@@ -2245,7 +2338,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@marion.font/photo/7681103012709928225",
       "price": "Gratuit · Snacks ~10-30 ¥",
-      "practical": "09h00-21h00 · ~50 min en métro L9"
+      "practical": "09h00-21h00 · ~50 min en métro L9",
+      "mustDo": false
     },
     {
       "id": "chuansha-ancient-town",
@@ -2268,7 +2362,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@travel_with_zied/photo/7684272230708038934",
       "price": "Gratuit",
-      "practical": "Journée · Proche Disneyland"
+      "practical": "Journée · Proche Disneyland",
+      "mustDo": false
     },
     {
       "id": "yang-space-spa",
@@ -2292,7 +2387,8 @@
       "day": "7",
       "tiktokUrl": "https://www.tiktok.com/@yns.prk/photo/7692465883133873429",
       "price": "~300-500 ¥ (~38-64 €) forfait 18-24h",
-      "practical": "24h/24 · Bains, fruits, repos · Très proche de ton hôtel !"
+      "practical": "24h/24 · Bains, fruits, repos · Très proche de ton hôtel !",
+      "mustDo": true
     },
     {
       "id": "qianshen-hot-spring",
@@ -2315,7 +2411,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@isabella.brown082/photo/7700664648705510678",
       "price": "~250-450 ¥ (~32-58 €)",
-      "practical": "24h/24 · Sources chaudes & spa"
+      "practical": "24h/24 · Sources chaudes & spa",
+      "mustDo": false
     },
     {
       "id": "green-massage-madang",
@@ -2338,7 +2435,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@yns.prk/photo/7692465883133873429",
       "price": "~250-450 ¥/séance (~32-58 €)",
-      "practical": "11h00-23h00 · Réservation conseillée"
+      "practical": "11h00-23h00 · Réservation conseillée",
+      "mustDo": false
     },
     {
       "id": "pudor-spa",
@@ -2363,7 +2461,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@jujujucloe/photo/7688400724966804756",
       "price": "~300-600 ¥ (~38-77 €) buffet inclus",
-      "practical": "Ouvert tard / 24h · Massage 80 min + buffet à volonté + cinéma"
+      "practical": "Ouvert tard / 24h · Massage 80 min + buffet à volonté + cinéma",
+      "mustDo": true
     },
     {
       "id": "suzhou-daytrip",
@@ -2388,7 +2487,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@miatravelschina/video/7705182141520432404",
       "price": "TGV ~40 ¥/trajet (~5 €) · Jardins ~40-80 ¥",
-      "practical": "25 min TGV depuis Hongqiao · Journée complète"
+      "practical": "25 min TGV depuis Hongqiao · Journée complète",
+      "mustDo": false
     },
     {
       "id": "zhujiajiao",
@@ -2412,7 +2512,8 @@
       "day": "5",
       "tiktokUrl": "https://www.tiktok.com/@gochinanow_/photo/7702380748157897997",
       "price": "Métro ~7 ¥ · Village gratuit (barque ~60 ¥)",
-      "practical": "08h30-17h00 · Demi-journée (Ligne 17)"
+      "practical": "08h30-17h00 · Demi-journée (Ligne 17)",
+      "mustDo": true
     },
     {
       "id": "qiandeng",
@@ -2435,7 +2536,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@travel_with_zied/photo/7684272230708038934",
       "price": "~40-60 ¥ entrée (~5-8 €)",
-      "practical": "Demi-journée · Village d'eau calme"
+      "practical": "Demi-journée · Village d'eau calme",
+      "mustDo": false
     },
     {
       "id": "hangzhou-daytrip",
@@ -2459,7 +2561,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@kate.camera.roll/photo/7697147564449090830",
       "price": "TGV ~73 ¥/trajet (~9 €) · Lac gratuit",
-      "practical": "45-60 min TGV depuis Hongqiao · Journée complète"
+      "practical": "45-60 min TGV depuis Hongqiao · Journée complète",
+      "mustDo": false
     },
     {
       "id": "wuxi-daytrip",
@@ -2482,7 +2585,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@kate.camera.roll/photo/7697147564449090830",
       "price": "TGV ~60 ¥/trajet (~8 €)",
-      "practical": "45 min TGV depuis Hongqiao · Journée complète"
+      "practical": "45 min TGV depuis Hongqiao · Journée complète",
+      "mustDo": false
     },
     {
       "id": "huzhou-daytrip",
@@ -2505,7 +2609,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@kate.camera.roll/photo/7697147564449090830",
       "price": "TGV ~70-90 ¥/trajet (~9-11 €)",
-      "practical": "Excursion journée · Villages d'eau & lac"
+      "practical": "Excursion journée · Villages d'eau & lac",
+      "mustDo": false
     },
     {
       "id": "otantik-premium",
@@ -2530,7 +2635,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@aishainchina/photo/7692476684636917000",
       "price": "~120-180 ¥/pers (~15-23 €)",
-      "practical": "11h30-22h30 · Thé offert · Proche Nanjing Rd"
+      "practical": "11h30-22h30 · Thé offert · Proche Nanjing Rd",
+      "mustDo": false
     },
     {
       "id": "mado-nanjing",
@@ -2554,7 +2660,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@aishainchina/photo/7689525774012927239",
       "price": "~80-150 ¥/pers (~10-19 €)",
-      "practical": "Matin & journée · Idéal petit-déjeuner turc"
+      "practical": "Matin & journée · Idéal petit-déjeuner turc",
+      "mustDo": false
     },
     {
       "id": "kadeer-dashu",
@@ -2578,7 +2685,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@alpha_balde06/photo/7690336348879850760",
       "price": "~100-150 ¥/pers (~13-19 €)",
-      "practical": "11h00-22h00 · Pudong"
+      "practical": "11h00-22h00 · Pudong",
+      "mustDo": false
     },
     {
       "id": "changyingsan-brother",
@@ -2602,7 +2710,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@alpha_balde06/photo/7690336348879850760",
       "price": "~130-180 ¥/pers (~17-23 €)",
-      "practical": "11h00-22h30 · Hotpot marmite cuivre"
+      "practical": "11h00-22h30 · Hotpot marmite cuivre",
+      "mustDo": false
     },
     {
       "id": "muslim-ningxia-impression",
@@ -2626,7 +2735,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@alpha_balde06/photo/7690336348879850760",
       "price": "~120-180 ¥/pers (~15-23 €)",
-      "practical": "11h00-21h30 · Spécialité agneau du Ningxia"
+      "practical": "11h00-21h30 · Spécialité agneau du Ningxia",
+      "mustDo": false
     },
     {
       "id": "yershari-xuhui",
@@ -2650,7 +2760,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@alpha_balde06/photo/7690336348879850760",
       "price": "~100-150 ¥/pers (~13-19 €)",
-      "practical": "11h00-22h00 · Ambiance Route de la Soie"
+      "practical": "11h00-22h00 · Ambiance Route de la Soie",
+      "mustDo": false
     },
     {
       "id": "yixin-zhai",
@@ -2674,7 +2785,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@alpha_balde06/photo/7690336348879850760",
       "price": "~40-80 ¥/pers (~5-10 €)",
-      "practical": "07h00-20h30 · Culte pour les raviolis bœuf poêlés"
+      "practical": "07h00-20h30 · Culte pour les raviolis bœuf poêlés",
+      "mustDo": false
     },
     {
       "id": "asa-restaurant",
@@ -2698,7 +2810,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@alpha_balde06/photo/7690336348879850760",
       "price": "~120-180 ¥/pers (~15-23 €)",
-      "practical": "11h30-22h00 · Grillades moyen-orientales"
+      "practical": "11h30-22h00 · Grillades moyen-orientales",
+      "mustDo": false
     },
     {
       "id": "hui-flavour",
@@ -2721,7 +2834,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@thintini/photo/7700251303213010184",
       "price": "~70-110 ¥/pers (~9-14 €)",
-      "practical": "Midi & soir · Centre"
+      "practical": "Midi & soir · Centre",
+      "mustDo": false
     },
     {
       "id": "ren-he-guan",
@@ -2745,7 +2859,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@sellytandian/photo/7701341783367666964",
       "price": "~180-280 ¥/pers (~23-36 €)",
-      "practical": "11h00-14h00 & 17h00-21h30 · 1★ Michelin · Prévoir file ou résa"
+      "practical": "11h00-14h00 & 17h00-21h30 · 1★ Michelin · Prévoir file ou résa",
+      "mustDo": false
     },
     {
       "id": "lost-heaven-bund",
@@ -2769,7 +2884,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@sellytandian/photo/7701341783367666964",
       "price": "~220-350 ¥/pers (~28-45 €)",
-      "practical": "11h30-14h00 & 17h30-22h30 · Réservation conseillée le soir"
+      "practical": "11h30-14h00 & 17h30-22h30 · Réservation conseillée le soir",
+      "mustDo": false
     },
     {
       "id": "lailai-xiaolong",
@@ -2793,7 +2909,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@sellytandian/photo/7701341783367666964",
       "price": "~40-80 ¥/pers (~5-10 €)",
-      "practical": "08h00-20h00 · Bib Gourmand Michelin · Éviter 12h-13h30"
+      "practical": "08h00-20h00 · Bib Gourmand Michelin · Éviter 12h-13h30",
+      "mustDo": false
     },
     {
       "id": "da-hu-chun",
@@ -2817,7 +2934,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@sellytandian/photo/7701341783367666964",
       "price": "~25-45 ¥/pers (~3-6 €)",
-      "practical": "07h00-19h30 · Bib Gourmand · Top au petit-déjeuner"
+      "practical": "07h00-19h30 · Bib Gourmand · Top au petit-déjeuner",
+      "mustDo": false
     },
     {
       "id": "wei-xiang-zhai",
@@ -2841,7 +2959,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@morganedehb/photo/7708445463468395808",
       "price": "~25-45 ¥/pers (~3-6 €)",
-      "practical": "07h00-20h30 · Service express, très fréquenté à midi"
+      "practical": "07h00-20h30 · Service express, très fréquenté à midi",
+      "mustDo": false
     },
     {
       "id": "li-bai-xie",
@@ -2865,7 +2984,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@olove_tour/photo/7698400356203515166",
       "price": "~120-200 ¥/pers (~15-26 €)",
-      "practical": "11h00-22h00 · Demander table fenêtre vue Bund"
+      "practical": "11h00-22h00 · Demander table fenêtre vue Bund",
+      "mustDo": false
     },
     {
       "id": "yangs-dumpling",
@@ -2889,7 +3009,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@olove_tour/photo/7698400356203515166",
       "price": "~20-35 ¥/pers (~3-5 €)",
-      "practical": "07h00-21h30 · Street food incontournable"
+      "practical": "07h00-21h30 · Street food incontournable",
+      "mustDo": false
     },
     {
       "id": "xian-de-lai",
@@ -2913,7 +3034,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@haley.tran_/photo/7688381979481361682",
       "price": "~30-50 ¥/pers (~4-6 €)",
-      "practical": "08h30-21h00 · Spécialité locale rapide"
+      "practical": "08h30-21h00 · Spécialité locale rapide",
+      "mustDo": false
     },
     {
       "id": "jia-jia-tang-bao",
@@ -2936,7 +3058,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@roadtoasiavibes/photo/7699369376868273440",
       "price": "~35-60 ¥/pers (~5-8 €)",
-      "practical": "07h30-20h00 · Souvent en rupture en fin de journée"
+      "practical": "07h30-20h00 · Souvent en rupture en fin de journée",
+      "mustDo": false
     },
     {
       "id": "nanxiang-steamed-bun",
@@ -2960,7 +3083,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@roadtoasiavibes/photo/7699369376868273440",
       "price": "~50-100 ¥/pers (~6-13 €)",
-      "practical": "09h00-21h00 · Queue fréquente au cœur de Yuyuan"
+      "practical": "09h00-21h00 · Queue fréquente au cœur de Yuyuan",
+      "mustDo": false
     },
     {
       "id": "old-jesse",
@@ -2983,7 +3107,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@roadtoasiavibes/photo/7699369376868273440",
       "price": "~200-300 ¥/pers (~26-39 €)",
-      "practical": "11h30-14h00 & 17h00-22h00 · Réservation fortement conseillée"
+      "practical": "11h30-14h00 & 17h00-22h00 · Réservation fortement conseillée",
+      "mustDo": false
     },
     {
       "id": "yangfang-333",
@@ -3007,7 +3132,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@bl.sj/photo/7697870425463835922",
       "price": "~25-150 ¥/pers (~3-19 €)",
-      "practical": "Multi-adresses locales centre Huangpu"
+      "practical": "Multi-adresses locales centre Huangpu",
+      "mustDo": false
     },
     {
       "id": "found-158",
@@ -3031,7 +3157,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@roadtoasiavibes/photo/7699369376868273440",
       "price": "Entrée gratuite · Conso ~60-120 ¥",
-      "practical": "Soirée 19h00-03h00 · Bars & clubs"
+      "practical": "Soirée 19h00-03h00 · Bars & clubs",
+      "mustDo": false
     },
     {
       "id": "le-labo-cafe-xintiandi",
@@ -3055,7 +3182,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@jessykai2/photo/7705394721639828769",
       "price": "~40-65 ¥ (~5-8 €)",
-      "practical": "10h00-22h00 · Xintiandi North Block"
+      "practical": "10h00-22h00 · Xintiandi North Block",
+      "mustDo": false
     },
     {
       "id": "maison-margiela-cafe",
@@ -3079,7 +3207,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@jessykai2/photo/7705394721639828769",
       "price": "~50-95 ¥ (~6-12 €)",
-      "practical": "10h00-22h00 · JC Plaza Jing'an"
+      "practical": "10h00-22h00 · JC Plaza Jing'an",
+      "mustDo": false
     },
     {
       "id": "matcha-wang",
@@ -3103,7 +3232,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@jessykai2/photo/7705394721639828769",
       "price": "~30-48 ¥ (~4-6 €)",
-      "practical": "10h30-21h00 · Latte art panda"
+      "practical": "10h30-21h00 · Latte art panda",
+      "mustDo": false
     },
     {
       "id": "the-matcha-tokyo",
@@ -3127,7 +3257,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@jessykai2/photo/7705394721639828769",
       "price": "~35-60 ¥ (~5-8 €)",
-      "practical": "10h00-21h30 · Matcha & tiramisu"
+      "practical": "10h00-21h30 · Matcha & tiramisu",
+      "mustDo": false
     },
     {
       "id": "plusone-coffee",
@@ -3151,7 +3282,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@kate.camera.roll/photo/7696850905714511118",
       "price": "~35-65 ¥ (~5-8 €)",
-      "practical": "09h30-19h30 · Café & tiramisu"
+      "practical": "09h30-19h30 · Café & tiramisu",
+      "mustDo": false
     },
     {
       "id": "apoli-itabakery",
@@ -3175,7 +3307,8 @@
       "day": "4",
       "tiktokUrl": "https://www.tiktok.com/@franklyfahmida/photo/7704798755609972000",
       "price": "~30-70 ¥ (~4-9 €)",
-      "practical": "09h00-20h00 · Y aller tôt pour avoir tout le choix"
+      "practical": "09h00-20h00 · Y aller tôt pour avoir tout le choix",
+      "mustDo": false
     },
     {
       "id": "sloppy-gin",
@@ -3199,7 +3332,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@morganedehb/photo/7708445463468395808",
       "price": "~35-65 ¥ (~4-8 €)",
-      "practical": "10h00-20h00 · Proche Wukang Rd"
+      "practical": "10h00-20h00 · Proche Wukang Rd",
+      "mustDo": false
     },
     {
       "id": "the-vessel-cafe",
@@ -3224,7 +3358,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@kate.camera.roll/photo/7707894418535124254",
       "price": "~68 ¥ café + gâteau (~9 €)",
-      "practical": "10h00-20h00 · 7e étage Shamei Bldg · Top au coucher du soleil"
+      "practical": "10h00-20h00 · 7e étage Shamei Bldg · Top au coucher du soleil",
+      "mustDo": false
     },
     {
       "id": "molly-tea",
@@ -3248,7 +3383,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@haley.tran_/photo/7688381979481361682",
       "price": "~18-26 ¥ (~2,5-3,5 €)",
-      "practical": "10h00-22h00 · Commande rapide via mini-programme ou comptoir"
+      "practical": "10h00-22h00 · Commande rapide via mini-programme ou comptoir",
+      "mustDo": false
     },
     {
       "id": "te-tea",
@@ -3271,7 +3407,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@pristyq/photo/7700158209549438229",
       "price": "~45-90 ¥ (~6-12 €)",
-      "practical": "Après-midi · Salon de thé minimaliste"
+      "practical": "Après-midi · Salon de thé minimaliste",
+      "mustDo": false
     },
     {
       "id": "museum-of-art-pudong",
@@ -3296,7 +3433,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@kate.camera.roll/photo/7696850905714511118",
       "price": "100-150 ¥ (~13-19 €)",
-      "practical": "10h00-21h00 · Y aller fin d'aprem pour la vue nocturne sur le Bund"
+      "practical": "10h00-21h00 · Y aller fin d'aprem pour la vue nocturne sur le Bund",
+      "mustDo": false
     },
     {
       "id": "power-station-of-art",
@@ -3320,7 +3458,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@dankertlevitsky/photo/7704253879038364950",
       "price": "Gratuit (expos temp. ~60 ¥)",
-      "practical": "Mar-Dim 11h00-19h00 (fermé lun) · Réserver sur WeChat"
+      "practical": "Mar-Dim 11h00-19h00 (fermé lun) · Réserver sur WeChat",
+      "mustDo": false
     },
     {
       "id": "china-art-museum",
@@ -3344,7 +3483,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@coraliedjelil/photo/7710936261980114208",
       "price": "Gratuit (sur résa)",
-      "practical": "Mar-Dim 10h00-18h00 (fermé lun) · Juste à côté de ton hôtel !"
+      "practical": "Mar-Dim 10h00-18h00 (fermé lun) · Juste à côté de ton hôtel !",
+      "mustDo": false
     },
     {
       "id": "shanghai-museum-east",
@@ -3368,7 +3508,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@coraliedjelil/photo/7710936261980114208",
       "price": "Gratuit (sur résa)",
-      "practical": "Mer-Lun 10h00-18h00 (fermé mar) · Réserver sur WeChat avec passeport"
+      "practical": "Mer-Lun 10h00-18h00 (fermé mar) · Réserver sur WeChat avec passeport",
+      "mustDo": false
     },
     {
       "id": "m50-art-district",
@@ -3392,7 +3533,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@coraliedjelil/photo/7710936261980114208",
       "price": "Gratuit",
-      "practical": "10h00-18h00 · Prévoir 1h-1h30"
+      "practical": "10h00-18h00 · Prévoir 1h-1h30",
+      "mustDo": false
     },
     {
       "id": "rockbund-art-museum",
@@ -3416,7 +3558,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@kate.camera.roll/photo/7696850905714511118",
       "price": "Gratuit, ~60 ¥ selon expo",
-      "practical": "Mer-Dim 11h00-20h00 · Prévoir 1h"
+      "practical": "Mer-Dim 11h00-20h00 · Prévoir 1h",
+      "mustDo": false
     },
     {
       "id": "urban-planning-museum",
@@ -3440,7 +3583,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@coraliedjelil/photo/7710936261980114208",
       "price": "30 ¥ (~4 €)",
-      "practical": "Jeu-Mar 09h00-17h00 (fermé mer) · Prévoir 1h30"
+      "practical": "Jeu-Mar 09h00-17h00 (fermé mer) · Prévoir 1h30",
+      "mustDo": false
     },
     {
       "id": "jade-buddha-temple",
@@ -3464,7 +3608,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@morganedehb/photo/7708445463468395808",
       "price": "20 ¥ (~2,5 €)",
-      "practical": "08h00-16h30 · Prévoir 1h"
+      "practical": "08h00-16h30 · Prévoir 1h",
+      "mustDo": false
     },
     {
       "id": "st-ignatius-cathedral",
@@ -3488,7 +3633,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@coraliedjelil/photo/7710936261980114208",
       "price": "Gratuit",
-      "practical": "Mar-Sam 09h00-16h00 · Extérieur libre"
+      "practical": "Mar-Sam 09h00-16h00 · Extérieur libre",
+      "mustDo": false
     },
     {
       "id": "huangpu-ferry-2yuan",
@@ -3513,7 +3659,8 @@
       "day": "0",
       "tiktokUrl": "https://www.tiktok.com/@dankertlevitsky/photo/7704253879038364950",
       "price": "2 ¥ (~0,25 € !)",
-      "practical": "07h00-22h00 · Traversée 10 min · Pont supérieur au coucher du soleil"
+      "practical": "07h00-22h00 · Traversée 10 min · Pont supérieur au coucher du soleil",
+      "mustDo": true
     },
     {
       "id": "lujiazui-exit6-spot",
@@ -3537,7 +3684,8 @@
       "day": "0",
       "tiktokUrl": "https://www.tiktok.com/@pristyq/photo/7700158209549438229",
       "price": "Gratuit",
-      "practical": "24h/24 · Spot photo 15 min"
+      "practical": "24h/24 · Spot photo 15 min",
+      "mustDo": false
     },
     {
       "id": "riluo-changlang",
@@ -3561,7 +3709,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@pristyq/photo/7700158209549438229",
       "price": "Gratuit",
-      "practical": "24h/24 · Idéal coucher du soleil & nuit"
+      "practical": "24h/24 · Idéal coucher du soleil & nuit",
+      "mustDo": false
     },
     {
       "id": "huangpu-park",
@@ -3585,7 +3734,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@iris_wallen241/photo/7701427691362290976",
       "price": "Gratuit",
-      "practical": "05h00-22h00 · Vue de nuit sur Pudong"
+      "practical": "05h00-22h00 · Vue de nuit sur Pudong",
+      "mustDo": false
     },
     {
       "id": "west-bund-waterfront",
@@ -3609,7 +3759,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@kate.camera.roll/photo/7707894418535124254",
       "price": "Gratuit",
-      "practical": "24h/24 · Balade 1h30-2h"
+      "practical": "24h/24 · Balade 1h30-2h",
+      "mustDo": false
     },
     {
       "id": "fuxing-park",
@@ -3633,7 +3784,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@coraliedjelil/photo/7710936261980114208",
       "price": "Gratuit",
-      "practical": "05h00-21h00 · Très animé le matin"
+      "practical": "05h00-21h00 · Très animé le matin",
+      "mustDo": false
     },
     {
       "id": "century-park",
@@ -3657,7 +3809,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@coraliedjelil/photo/7710936261980114208",
       "price": "Gratuit",
-      "practical": "05h00-21h00 · Grand parc Pudong"
+      "practical": "05h00-21h00 · Grand parc Pudong",
+      "mustDo": false
     },
     {
       "id": "binjiang-forest-park",
@@ -3681,7 +3834,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@kate.camera.roll/photo/7696850905714511118",
       "price": "Gratuit",
-      "practical": "08h00-17h00 · Grand parc nature au nord"
+      "practical": "08h00-17h00 · Grand parc nature au nord",
+      "mustDo": false
     },
     {
       "id": "sheshan-forest-basilica",
@@ -3705,7 +3859,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@coraliedjelil/photo/7710936261980114208",
       "price": "Gratuit",
-      "practical": "08h30-17h00 · Demi-journée à l'ouest"
+      "practical": "08h30-17h00 · Demi-journée à l'ouest",
+      "mustDo": false
     },
     {
       "id": "huaihai-flagships",
@@ -3730,7 +3885,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@chinayouth_/photo/7698648895076748566",
       "price": "Budget boutiques ~100-2500 ¥",
-      "practical": "10h00-22h00 · Songmont, PANE, DOCUMENTS, Tamburins"
+      "practical": "10h00-22h00 · Songmont, PANE, DOCUMENTS, Tamburins",
+      "mustDo": false
     },
     {
       "id": "harmay-anfu",
@@ -3755,7 +3911,8 @@
       "day": "4",
       "tiktokUrl": "https://www.tiktok.com/@chinayouth_/photo/7698648895076748566",
       "price": "Budget ~70-700 ¥ (~10-90 €)",
-      "practical": "10h00-22h00 · Harmay, Tagi, To Summer, New Theatre"
+      "practical": "10h00-22h00 · Harmay, Tagi, To Summer, New Theatre",
+      "mustDo": false
     },
     {
       "id": "goodbai-yanqing",
@@ -3779,7 +3936,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@chinayouth_/photo/7698648895076748566",
       "price": "Budget ~150-700 ¥ (~20-90 €)",
-      "practical": "11h00-21h00 · Villa Yanqing Rd"
+      "practical": "11h00-21h00 · Villa Yanqing Rd",
+      "mustDo": false
     },
     {
       "id": "julu-road",
@@ -3803,7 +3961,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@alicevoyageastices123/video/7709446370792344865",
       "price": "Gratuit (balade)",
-      "practical": "11h00-23h00 · Boutiques, cafés & Qipaos Changle Rd"
+      "practical": "11h00-23h00 · Boutiques, cafés & Qipaos Changle Rd",
+      "mustDo": false
     },
     {
       "id": "yongyuan-yuyuan-lu",
@@ -3827,7 +3986,8 @@
       "day": "4",
       "tiktokUrl": "https://www.tiktok.com/@bl.sj/photo/7697870425463835922",
       "price": "Gratuit (balade)",
-      "practical": "10h30-21h30 · Créateurs locaux"
+      "practical": "10h30-21h30 · Créateurs locaux",
+      "mustDo": false
     },
     {
       "id": "qipu-road-market",
@@ -3851,7 +4011,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@franklyfahmida/photo/7704798755609972000",
       "price": "Qipao ~150 ¥ (~20 €) après négo",
-      "practical": "08h00-17h30 · Négocier au tiers du prix annoncé"
+      "practical": "08h00-17h30 · Négocier au tiers du prix annoncé",
+      "mustDo": false
     },
     {
       "id": "south-bund-fabric-market",
@@ -3875,7 +4036,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@coraliedjelil/photo/7710936261980114208",
       "price": "Chemise ~200 ¥ · Costume/Manteau ~800-1500 ¥",
-      "practical": "09h30-18h00 · Prévoir 2-4 jours pour confection + essayage"
+      "practical": "09h30-18h00 · Prévoir 2-4 jours pour confection + essayage",
+      "mustDo": false
     },
     {
       "id": "hongqiao-pearl-market",
@@ -3899,7 +4061,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@coraliedjelil/photo/7710936261980114208",
       "price": "Entrée gratuite · Négocier",
-      "practical": "09h30-19h00 · Perles & souvenirs"
+      "practical": "09h30-19h00 · Perles & souvenirs",
+      "mustDo": false
     },
     {
       "id": "shanghai-woman-vintage-shop",
@@ -3923,7 +4086,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@iris_wallen241/photo/7701427691362290976",
       "price": "Souvenirs ~25-100 ¥ (~3-13 €)",
-      "practical": "09h30-21h30 · Près de Yuyuan"
+      "practical": "09h30-21h30 · Près de Yuyuan",
+      "mustDo": false
     },
     {
       "id": "popmart-miniso-nanjing",
@@ -3947,7 +4111,8 @@
       "day": "2",
       "tiktokUrl": "https://www.tiktok.com/@haley.tran_/photo/7688381979481361682",
       "price": "Figurines ~69 ¥ (~9 €)",
-      "practical": "10h00-22h00 · Nanjing East Rd"
+      "practical": "10h00-22h00 · Nanjing East Rd",
+      "mustDo": false
     },
     {
       "id": "wujiaochang-night-market",
@@ -3971,7 +4136,8 @@
       "day": null,
       "tiktokUrl": "https://www.tiktok.com/@roadtoasiavibes/photo/7699369376868273440",
       "price": "Snacks ~15-50 ¥",
-      "practical": "18h00-23h30 · Marché nocturne animé"
+      "practical": "18h00-23h30 · Marché nocturne animé",
+      "mustDo": false
     },
     {
       "id": "gongyan-palace-banquet",
@@ -3996,7 +4162,8 @@
       "day": "3",
       "tiktokUrl": "https://www.tiktok.com/@isabella.brown082/photo/7700664648705510678",
       "price": "350-600 ¥ (~45-77 €) · +~200 ¥ Hanfu",
-      "practical": "Déj ~12h00 / Dîner ~19h00 · Réservation Trip.com / Klook · Très central"
+      "practical": "Déj ~12h00 / Dîner ~19h00 · Réservation Trip.com / Klook · Très central",
+      "mustDo": true
     },
     {
       "id": "xuyan-north-bund",
@@ -4021,7 +4188,8 @@
       "day": "3",
       "tiktokUrl": "https://www.tiktok.com/@isabella.brown082/photo/7700664648705510678",
       "price": "350-600 ¥ (~45-77 €) · +~200 ¥ Hanfu",
-      "practical": "Déj ~11h50 / Dîner ~18h50 · Réservation Trip.com · Proche de ton hôtel"
+      "practical": "Déj ~11h50 / Dîner ~18h50 · Réservation Trip.com · Proche de ton hôtel",
+      "mustDo": true
     },
     {
       "id": "maison-flora-pain",
@@ -4046,7 +4214,8 @@
         "viral"
       ],
       "day": "6",
-      "tiktokUrl": ""
+      "tiktokUrl": "",
+      "mustDo": false
     },
     {
       "id": "seoul-hotel-tirol",
@@ -4071,7 +4240,8 @@
         "sinsa"
       ],
       "day": null,
-      "tiktokUrl": ""
+      "tiktokUrl": "",
+      "mustDo": false
     },
     {
       "id": "seoul-incheon-airport",
@@ -4096,7 +4266,8 @@
         "arex"
       ],
       "day": "1",
-      "tiktokUrl": ""
+      "tiktokUrl": "",
+      "mustDo": false
     },
     {
       "id": "seoul-incheon-t1",
@@ -4122,7 +4293,8 @@
         "limousine 6009"
       ],
       "day": "5",
-      "tiktokUrl": ""
+      "tiktokUrl": "",
+      "mustDo": false
     },
     {
       "id": "usta-donerci",
@@ -4147,7 +4319,8 @@
         "rapide"
       ],
       "day": "5",
-      "tiktokUrl": "https://www.tiktok.com/@halal.chopsticks/photo/7693218220924292384"
+      "tiktokUrl": "https://www.tiktok.com/@halal.chopsticks/photo/7693218220924292384",
+      "mustDo": false
     },
     {
       "id": "kebi-shushu-kebabs",
@@ -4171,7 +4344,8 @@
         "grillades"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7715371902738500871"
+      "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7715371902738500871",
+      "mustDo": false
     },
     {
       "id": "amir-muslim",
@@ -4195,7 +4369,8 @@
         "nanjing road"
       ],
       "day": "2",
-      "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7715371902738500871"
+      "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7715371902738500871",
+      "mustDo": false
     },
     {
       "id": "turctaj-halal",
@@ -4220,7 +4395,8 @@
         "prière"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7715371902738500871"
+      "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7715371902738500871",
+      "mustDo": false
     },
     {
       "id": "xinjiang-pamir",
@@ -4243,7 +4419,8 @@
         "xinjiang"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7715371902738500871"
+      "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7715371902738500871",
+      "mustDo": false
     },
     {
       "id": "duxing-solo-hotpot",
@@ -4267,7 +4444,8 @@
         "disneyland"
       ],
       "day": "1",
-      "tiktokUrl": "https://www.tiktok.com/@halal.chopsticks/photo/7696030616164371744"
+      "tiktokUrl": "https://www.tiktok.com/@halal.chopsticks/photo/7696030616164371744",
+      "mustDo": false
     },
     {
       "id": "uyghur-cakes-silk-road",
@@ -4291,7 +4469,8 @@
         "ouïghour"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@halal.chopsticks/photo/7693586863126301984"
+      "tiktokUrl": "https://www.tiktok.com/@halal.chopsticks/photo/7693586863126301984",
+      "mustDo": false
     },
     {
       "id": "xian-jianhong-halal",
@@ -4315,7 +4494,8 @@
         "nouilles"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@halal.chopsticks/photo/7713213512650116391"
+      "tiktokUrl": "https://www.tiktok.com/@halal.chopsticks/photo/7713213512650116391",
+      "mustDo": false
     },
     {
       "id": "dicos-halal-anting",
@@ -4339,7 +4519,8 @@
         "poulet frit"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@halal.chopsticks/photo/7710664622315031841"
+      "tiktokUrl": "https://www.tiktok.com/@halal.chopsticks/photo/7710664622315031841",
+      "mustDo": false
     },
     {
       "id": "huxi-mosque",
@@ -4363,7 +4544,8 @@
         "halal"
       ],
       "day": "4",
-      "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7708949836896177426"
+      "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7708949836896177426",
+      "mustDo": false
     },
     {
       "id": "pudong-mosque",
@@ -4387,7 +4569,8 @@
         "prière"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7708949836896177426"
+      "tiktokUrl": "https://www.tiktok.com/@halalkeharamchina_/photo/7708949836896177426",
+      "mustDo": false
     },
     {
       "id": "shuyanfu-eka-tianwu",
@@ -4412,7 +4595,8 @@
         "pudong"
       ],
       "day": "3",
-      "tiktokUrl": "https://www.tiktok.com/@quatre.off/video/7694701427913968928"
+      "tiktokUrl": "https://www.tiktok.com/@quatre.off/video/7694701427913968928",
+      "mustDo": true
     },
     {
       "id": "zhang-shifu-breakfast",
@@ -4436,7 +4620,8 @@
         "pas cher"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@kaelynbzz/video/7719284004616178983"
+      "tiktokUrl": "https://www.tiktok.com/@kaelynbzz/video/7719284004616178983",
+      "mustDo": false
     },
     {
       "id": "haidilao-hotpot",
@@ -4460,7 +4645,8 @@
         "tardif"
       ],
       "day": "5",
-      "tiktokUrl": "https://www.tiktok.com/@kaelynbzz/video/7719284004616178983"
+      "tiktokUrl": "https://www.tiktok.com/@kaelynbzz/video/7719284004616178983",
+      "mustDo": false
     },
     {
       "id": "the-roof-jean-nouvel",
@@ -4485,7 +4671,8 @@
         "gratuit"
       ],
       "day": "3",
-      "tiktokUrl": "https://www.tiktok.com/@iris_wallen241/video/7715904246322859303"
+      "tiktokUrl": "https://www.tiktok.com/@iris_wallen241/video/7715904246322859303",
+      "mustDo": false
     },
     {
       "id": "yoyak-snow-expo-airpark",
@@ -4510,7 +4697,8 @@
         "photo"
       ],
       "day": "6",
-      "tiktokUrl": "https://www.tiktok.com/@iris_wallen241/video/7715133002233204007"
+      "tiktokUrl": "https://www.tiktok.com/@iris_wallen241/video/7715133002233204007",
+      "mustDo": false
     },
     {
       "id": "xmas-jingan-kerry-disneytown",
@@ -4534,7 +4722,8 @@
         "photo"
       ],
       "day": "1",
-      "tiktokUrl": "https://www.tiktok.com/@kate.camera.roll/photo/7714184713988230414"
+      "tiktokUrl": "https://www.tiktok.com/@kate.camera.roll/photo/7714184713988230414",
+      "mustDo": false
     },
     {
       "id": "white-magnolia-deck",
@@ -4559,7 +4748,8 @@
         "north bund"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@chinaface85/video/7680256799005609249"
+      "tiktokUrl": "https://www.tiktok.com/@chinaface85/video/7680256799005609249",
+      "mustDo": false
     },
     {
       "id": "yongjia-road",
@@ -4583,7 +4773,8 @@
         "villas"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@traveltochina666/video/7695993057770032404"
+      "tiktokUrl": "https://www.tiktok.com/@traveltochina666/video/7695993057770032404",
+      "mustDo": false
     },
     {
       "id": "super-zhuanzhuan-luxury",
@@ -4607,7 +4798,8 @@
         "shopping"
       ],
       "day": "5",
-      "tiktokUrl": "https://www.tiktok.com/@fred_zvoyage/video/7714681031449693473"
+      "tiktokUrl": "https://www.tiktok.com/@fred_zvoyage/video/7714681031449693473",
+      "mustDo": false
     },
     {
       "id": "zhangyuan-jingan",
@@ -4632,7 +4824,8 @@
         "photo"
       ],
       "day": "5",
-      "tiktokUrl": "https://www.tiktok.com/@nessahuangg/video/7719071004554808584"
+      "tiktokUrl": "https://www.tiktok.com/@nessahuangg/video/7719071004554808584",
+      "mustDo": false
     },
     {
       "id": "sc-plaza-glasses",
@@ -4656,7 +4849,8 @@
         "shopping"
       ],
       "day": "7",
-      "tiktokUrl": "https://www.tiktok.com/@emfoodie_/video/7719271109283138849"
+      "tiktokUrl": "https://www.tiktok.com/@emfoodie_/video/7719271109283138849",
+      "mustDo": false
     },
     {
       "id": "seoul-seouliya",
@@ -4680,7 +4874,8 @@
         "hongdae"
       ],
       "day": "5",
-      "tiktokUrl": "https://www.tiktok.com/@seouliya_official/video/7715642534994791687"
+      "tiktokUrl": "https://www.tiktok.com/@seouliya_official/video/7715642534994791687",
+      "mustDo": false
     },
     {
       "id": "seoul-eid-halal",
@@ -4705,7 +4900,8 @@
         "itaewon"
       ],
       "day": "4",
-      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7686097698801372434"
+      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7686097698801372434",
+      "mustDo": false
     },
     {
       "id": "seoul-namsan-garden-bbq",
@@ -4729,7 +4925,8 @@
         "myeongdong"
       ],
       "day": "3",
-      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7686097698801372434"
+      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7686097698801372434",
+      "mustDo": false
     },
     {
       "id": "seoul-sammi-gangnam",
@@ -4753,7 +4950,8 @@
         "proche hôtel"
       ],
       "day": "1",
-      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7686097698801372434"
+      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7686097698801372434",
+      "mustDo": false
     },
     {
       "id": "seoul-wingstop-gangnam",
@@ -4778,7 +4976,8 @@
         "gangnam"
       ],
       "day": "1",
-      "tiktokUrl": "https://www.tiktok.com/@melouuu1.9/photo/7693622513451961632"
+      "tiktokUrl": "https://www.tiktok.com/@melouuu1.9/photo/7693622513451961632",
+      "mustDo": false
     },
     {
       "id": "seoul-busanjib-hongdae",
@@ -4802,7 +5001,8 @@
         "hongdae"
       ],
       "day": "5",
-      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7693002298867387655"
+      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7693002298867387655",
+      "mustDo": false
     },
     {
       "id": "seoul-halal-fitzza",
@@ -4826,7 +5026,8 @@
         "hongdae"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7708959349540064520"
+      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7708959349540064520",
+      "mustDo": false
     },
     {
       "id": "seoul-halal-stack-myeongdong",
@@ -4850,7 +5051,8 @@
         "myeongdong"
       ],
       "day": "3",
-      "tiktokUrl": "https://www.tiktok.com/@kasta_sika/video/7702067762734173446"
+      "tiktokUrl": "https://www.tiktok.com/@kasta_sika/video/7702067762734173446",
+      "mustDo": false
     },
     {
       "id": "seoul-halal-king-kondae",
@@ -4875,7 +5077,8 @@
         "seongsu"
       ],
       "day": "4",
-      "tiktokUrl": "https://www.tiktok.com/@yasmineutami/video/7690791098574261512"
+      "tiktokUrl": "https://www.tiktok.com/@yasmineutami/video/7690791098574261512",
+      "mustDo": false
     },
     {
       "id": "seoul-kebab-inn-seongsu",
@@ -4899,7 +5102,8 @@
         "seongsu"
       ],
       "day": "4",
-      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7700919175761415442"
+      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7700919175761415442",
+      "mustDo": false
     },
     {
       "id": "seoul-gosame-sinchon",
@@ -4924,7 +5128,8 @@
         "pas cher"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@koreafoodandtravel/video/7688544396958043410"
+      "tiktokUrl": "https://www.tiktok.com/@koreafoodandtravel/video/7688544396958043410",
+      "mustDo": false
     },
     {
       "id": "seoul-pasha-sinchon",
@@ -4949,7 +5154,8 @@
         "sinchon"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@ryanotherr/photo/7691664719509228832"
+      "tiktokUrl": "https://www.tiktok.com/@ryanotherr/photo/7691664719509228832",
+      "mustDo": false
     },
     {
       "id": "seoul-itaewon-halal-hub",
@@ -4974,7 +5180,8 @@
         "baklava"
       ],
       "day": "4",
-      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7712291033211604232"
+      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7712291033211604232",
+      "mustDo": false
     },
     {
       "id": "seoul-iftar-gyeongbokgung",
@@ -4998,7 +5205,8 @@
         "pratique"
       ],
       "day": "2",
-      "tiktokUrl": "https://www.tiktok.com/@melouuu1.9/photo/7693622513451961632"
+      "tiktokUrl": "https://www.tiktok.com/@melouuu1.9/photo/7693622513451961632",
+      "mustDo": false
     },
     {
       "id": "seoul-chungmuro-jjukkumi",
@@ -5022,7 +5230,8 @@
         "halal-friendly"
       ],
       "day": "3",
-      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7708959349540064520"
+      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7708959349540064520",
+      "mustDo": false
     },
     {
       "id": "seoul-ongsimi-station",
@@ -5047,7 +5256,8 @@
         "seoul station"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@okcoolkr/video/7719887279560461607"
+      "tiktokUrl": "https://www.tiktok.com/@okcoolkr/video/7719887279560461607",
+      "mustDo": false
     },
     {
       "id": "seoul-nangman-siktak",
@@ -5071,7 +5281,8 @@
         "coup de cœur"
       ],
       "day": "5",
-      "tiktokUrl": "https://www.tiktok.com/@louxjayn/video/7716118152781892903"
+      "tiktokUrl": "https://www.tiktok.com/@louxjayn/video/7716118152781892903",
+      "mustDo": false
     },
     {
       "id": "seoul-gwangjujip-bbq",
@@ -5095,7 +5306,8 @@
         "soirée"
       ],
       "day": "2",
-      "tiktokUrl": "https://www.tiktok.com/@maureen.et.antho/video/7698376979476745505"
+      "tiktokUrl": "https://www.tiktok.com/@maureen.et.antho/video/7698376979476745505",
+      "mustDo": false
     },
     {
       "id": "seoul-eulok-dakgalbi",
@@ -5119,7 +5331,8 @@
         "euljiro"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@remi.irl/video/7701998558282632481"
+      "tiktokUrl": "https://www.tiktok.com/@remi.irl/video/7701998558282632481",
+      "mustDo": false
     },
     {
       "id": "seoul-jojo-kalguksu",
@@ -5143,7 +5356,8 @@
         "seongsu"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7700919175761415442"
+      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7700919175761415442",
+      "mustDo": false
     },
     {
       "id": "seoul-alta-bytofu",
@@ -5167,7 +5381,8 @@
         "itaewon"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7713140295155649799"
+      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7713140295155649799",
+      "mustDo": false
     },
     {
       "id": "seoul-gwangjang-market",
@@ -5191,7 +5406,8 @@
         "incontournable"
       ],
       "day": "2",
-      "tiktokUrl": "https://www.tiktok.com/@voyages_by_mae/photo/7688012227768503585"
+      "tiktokUrl": "https://www.tiktok.com/@voyages_by_mae/photo/7688012227768503585",
+      "mustDo": false
     },
     {
       "id": "seoul-myeongdong-night-market",
@@ -5216,7 +5432,8 @@
         "dalgona"
       ],
       "day": "3",
-      "tiktokUrl": "https://www.tiktok.com/@spottedbycelia/photo/7702493031185911073"
+      "tiktokUrl": "https://www.tiktok.com/@spottedbycelia/photo/7702493031185911073",
+      "mustDo": false
     },
     {
       "id": "seoul-namdaemun-market",
@@ -5240,7 +5457,8 @@
         "souvenirs"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7708959349540064520"
+      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7708959349540064520",
+      "mustDo": false
     },
     {
       "id": "seoul-terarosa-posco",
@@ -5265,7 +5483,8 @@
         "gangnam"
       ],
       "day": "1",
-      "tiktokUrl": "https://www.tiktok.com/@okcoolkr/video/7715146848641518881"
+      "tiktokUrl": "https://www.tiktok.com/@okcoolkr/video/7715146848641518881",
+      "mustDo": false
     },
     {
       "id": "seoul-im-donut-seongsu",
@@ -5289,7 +5508,8 @@
         "seongsu"
       ],
       "day": "4",
-      "tiktokUrl": "https://www.tiktok.com/@mame.gyy/video/7693840741004627233"
+      "tiktokUrl": "https://www.tiktok.com/@mame.gyy/video/7693840741004627233",
+      "mustDo": false
     },
     {
       "id": "seoul-jayeondo-salt-bread",
@@ -5314,7 +5534,8 @@
         "halal-friendly"
       ],
       "day": "4",
-      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7700919175761415442"
+      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7700919175761415442",
+      "mustDo": false
     },
     {
       "id": "seoul-super-matcha-seongsu",
@@ -5339,7 +5560,8 @@
         "halal-friendly"
       ],
       "day": "4",
-      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7700919175761415442"
+      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7700919175761415442",
+      "mustDo": false
     },
     {
       "id": "seoul-5to7-pancakes",
@@ -5363,7 +5585,8 @@
         "seongsu"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@arale.san/video/7714789013105790230"
+      "tiktokUrl": "https://www.tiktok.com/@arale.san/video/7714789013105790230",
+      "mustDo": false
     },
     {
       "id": "seoul-mil-toast-ikseon",
@@ -5388,7 +5611,8 @@
         "viral"
       ],
       "day": "2",
-      "tiktokUrl": "https://www.tiktok.com/@fairouz_sr/video/7693052276943981856"
+      "tiktokUrl": "https://www.tiktok.com/@fairouz_sr/video/7693052276943981856",
+      "mustDo": false
     },
     {
       "id": "seoul-saeraul-cafe",
@@ -5412,7 +5636,8 @@
         "yeonhui"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@eloise.lry/photo/7704334954498493729"
+      "tiktokUrl": "https://www.tiktok.com/@eloise.lry/photo/7704334954498493729",
+      "mustDo": false
     },
     {
       "id": "seoul-silent-cafe-seogyo",
@@ -5436,7 +5661,8 @@
         "hidden gem"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@yummines_/video/7710227238288985376"
+      "tiktokUrl": "https://www.tiktok.com/@yummines_/video/7710227238288985376",
+      "mustDo": false
     },
     {
       "id": "seoul-plant-bakery-hbc",
@@ -5461,7 +5687,8 @@
         "hbc"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7713140295155649799"
+      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7713140295155649799",
+      "mustDo": false
     },
     {
       "id": "seoul-leedorim-cafe",
@@ -5485,7 +5712,8 @@
         "gyeongbokgung"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7708959349540064520"
+      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7708959349540064520",
+      "mustDo": false
     },
     {
       "id": "seoul-baraka-cafe",
@@ -5509,7 +5737,8 @@
         "gâteaux"
       ],
       "day": "4",
-      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7687588838016847122"
+      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7687588838016847122",
+      "mustDo": false
     },
     {
       "id": "seoul-mega-coffee-myeongdong",
@@ -5533,7 +5762,8 @@
         "myeongdong"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7713140295155649799"
+      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7713140295155649799",
+      "mustDo": false
     },
     {
       "id": "seoul-7eleven-sajik",
@@ -5558,7 +5788,8 @@
         "viral"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@malauryptl/video/7700253105601957153"
+      "tiktokUrl": "https://www.tiktok.com/@malauryptl/video/7700253105601957153",
+      "mustDo": false
     },
     {
       "id": "seoul-xmas-shinsegae",
@@ -5583,7 +5814,8 @@
         "incontournable"
       ],
       "day": "3",
-      "tiktokUrl": "https://www.tiktok.com/@evamiot7/video/7711434262628650273"
+      "tiktokUrl": "https://www.tiktok.com/@evamiot7/video/7711434262628650273",
+      "mustDo": false
     },
     {
       "id": "seoul-xmas-gwanghwamun",
@@ -5608,7 +5840,8 @@
         "light show"
       ],
       "day": "2",
-      "tiktokUrl": "https://www.tiktok.com/@chestertravelchingu/video/7718409377832652084"
+      "tiktokUrl": "https://www.tiktok.com/@chestertravelchingu/video/7718409377832652084",
+      "mustDo": false
     },
     {
       "id": "seoul-xmas-cheonggyecheon",
@@ -5633,7 +5866,8 @@
         "gratuit"
       ],
       "day": "2",
-      "tiktokUrl": "https://www.tiktok.com/@chestertravelchingu/video/7718409377832652084"
+      "tiktokUrl": "https://www.tiktok.com/@chestertravelchingu/video/7718409377832652084",
+      "mustDo": false
     },
     {
       "id": "seoul-gyeongbokgung",
@@ -5657,7 +5891,8 @@
         "incontournable"
       ],
       "day": "2",
-      "tiktokUrl": "https://www.tiktok.com/@capversailleurs__/photo/7708067521911442721"
+      "tiktokUrl": "https://www.tiktok.com/@capversailleurs__/photo/7708067521911442721",
+      "mustDo": false
     },
     {
       "id": "seoul-changdeokgung",
@@ -5681,7 +5916,8 @@
         "jardin"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7708959349540064520"
+      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7708959349540064520",
+      "mustDo": false
     },
     {
       "id": "seoul-bukchon-hanok",
@@ -5706,7 +5942,8 @@
         "photo"
       ],
       "day": "2",
-      "tiktokUrl": "https://www.tiktok.com/@capversailleurs__/photo/7708067521911442721"
+      "tiktokUrl": "https://www.tiktok.com/@capversailleurs__/photo/7708067521911442721",
+      "mustDo": false
     },
     {
       "id": "seoul-seosullagil-ikseon",
@@ -5731,7 +5968,8 @@
         "tendance"
       ],
       "day": "2",
-      "tiktokUrl": "https://www.tiktok.com/@offwithsam/video/7717025619749424423"
+      "tiktokUrl": "https://www.tiktok.com/@offwithsam/video/7717025619749424423",
+      "mustDo": false
     },
     {
       "id": "seoul-namsan-tower",
@@ -5756,7 +5994,8 @@
         "incontournable"
       ],
       "day": "3",
-      "tiktokUrl": "https://www.tiktok.com/@jeanne.voyage7/photo/7708065406287760662"
+      "tiktokUrl": "https://www.tiktok.com/@jeanne.voyage7/photo/7708065406287760662",
+      "mustDo": false
     },
     {
       "id": "seoul-lotte-world-tower",
@@ -5780,7 +6019,8 @@
         "jamsil"
       ],
       "day": "3",
-      "tiktokUrl": "https://www.tiktok.com/@voyages_by_mae/photo/7688012227768503585"
+      "tiktokUrl": "https://www.tiktok.com/@voyages_by_mae/photo/7688012227768503585",
+      "mustDo": false
     },
     {
       "id": "seoul-yongmasan-skywalk",
@@ -5805,7 +6045,8 @@
         "vue"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@jenn__ali/video/7699154519631973664"
+      "tiktokUrl": "https://www.tiktok.com/@jenn__ali/video/7699154519631973664",
+      "mustDo": false
     },
     {
       "id": "seoul-naksan-ihwa",
@@ -5830,7 +6071,8 @@
         "vue"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@mochi_en_coree/video/7717369490270457121"
+      "tiktokUrl": "https://www.tiktok.com/@mochi_en_coree/video/7717369490270457121",
+      "mustDo": false
     },
     {
       "id": "seoul-starfield-coex",
@@ -5855,7 +6097,8 @@
         "gangnam"
       ],
       "day": "1",
-      "tiktokUrl": "https://www.tiktok.com/@capversailleurs__/photo/7708067521911442721"
+      "tiktokUrl": "https://www.tiktok.com/@capversailleurs__/photo/7708067521911442721",
+      "mustDo": false
     },
     {
       "id": "seoul-forest-ttukseom",
@@ -5880,7 +6123,8 @@
         "seongsu"
       ],
       "day": "4",
-      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7700919175761415442"
+      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7700919175761415442",
+      "mustDo": false
     },
     {
       "id": "seoul-yeouido-hangang",
@@ -5905,7 +6149,8 @@
         "coucher de soleil"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@jadeihope/video/7712546343058771233"
+      "tiktokUrl": "https://www.tiktok.com/@jadeihope/video/7712546343058771233",
+      "mustDo": false
     },
     {
       "id": "seoul-haneul-park",
@@ -5929,7 +6174,8 @@
         "gratuit"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@cha.crc/photo/7703583843466497313"
+      "tiktokUrl": "https://www.tiktok.com/@cha.crc/photo/7703583843466497313",
+      "mustDo": false
     },
     {
       "id": "seoul-buramsan",
@@ -5954,7 +6200,8 @@
         "gratuit"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@dreamymegane/video/7685685176495525127"
+      "tiktokUrl": "https://www.tiktok.com/@dreamymegane/video/7685685176495525127",
+      "mustDo": false
     },
     {
       "id": "seoul-bus-autonome-a01",
@@ -5979,7 +6226,8 @@
         "nuit"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@evamiot7/video/7706209221892721953"
+      "tiktokUrl": "https://www.tiktok.com/@evamiot7/video/7706209221892721953",
+      "mustDo": false
     },
     {
       "id": "seoul-paper-tailor",
@@ -6003,7 +6251,8 @@
         "intérieur"
       ],
       "day": "2",
-      "tiktokUrl": "https://www.tiktok.com/@remi.irl/video/7696172156257963297"
+      "tiktokUrl": "https://www.tiktok.com/@remi.irl/video/7696172156257963297",
+      "mustDo": false
     },
     {
       "id": "seoul-central-mosque",
@@ -6027,7 +6276,8 @@
         "halal"
       ],
       "day": "4",
-      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7712291033211604232"
+      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7712291033211604232",
+      "mustDo": false
     },
     {
       "id": "seoul-masjid-noor",
@@ -6050,7 +6300,8 @@
         "seongsu"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7700919175761415442"
+      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7700919175761415442",
+      "mustDo": false
     },
     {
       "id": "seoul-sinchon-masjid",
@@ -6074,7 +6325,8 @@
         "sinchon"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7693002298867387655"
+      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7693002298867387655",
+      "mustDo": false
     },
     {
       "id": "seoul-myeongdong-shopping",
@@ -6099,7 +6351,8 @@
         "shopping"
       ],
       "day": "3",
-      "tiktokUrl": "https://www.tiktok.com/@queen_laeti_/photo/7711674981008117031"
+      "tiktokUrl": "https://www.tiktok.com/@queen_laeti_/photo/7711674981008117031",
+      "mustDo": false
     },
     {
       "id": "seoul-seongsu-district",
@@ -6124,7 +6377,8 @@
         "incontournable"
       ],
       "day": "4",
-      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7700919175761415442"
+      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7700919175761415442",
+      "mustDo": false
     },
     {
       "id": "seoul-hongdae-street",
@@ -6149,7 +6403,8 @@
         "k-pop"
       ],
       "day": "5",
-      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7693002298867387655"
+      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7693002298867387655",
+      "mustDo": false
     },
     {
       "id": "seoul-zero-space-mangwon",
@@ -6173,7 +6428,8 @@
         "mangwon"
       ],
       "day": "5",
-      "tiktokUrl": "https://www.tiktok.com/@yummines_/video/7705447219305958688"
+      "tiktokUrl": "https://www.tiktok.com/@yummines_/video/7705447219305958688",
+      "mustDo": false
     },
     {
       "id": "seoul-ddp-dongdaemun",
@@ -6198,7 +6454,8 @@
         "prière"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7712291033211604232"
+      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7712291033211604232",
+      "mustDo": false
     },
     {
       "id": "seoul-insadong",
@@ -6222,7 +6479,8 @@
         "souvenirs"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7712291033211604232"
+      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7712291033211604232",
+      "mustDo": false
     },
     {
       "id": "seoul-nami-island",
@@ -6247,7 +6505,8 @@
         "hotteok"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7713140295155649799"
+      "tiktokUrl": "https://www.tiktok.com/@halalkeharamkorea/photo/7713140295155649799",
+      "mustDo": false
     },
     {
       "id": "seoul-suwon-hwaseong",
@@ -6271,7 +6530,8 @@
         "forteresse"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@cha.crc/photo/7703583843466497313"
+      "tiktokUrl": "https://www.tiktok.com/@cha.crc/photo/7703583843466497313",
+      "mustDo": false
     },
     {
       "id": "seoul-incheon-chinatown",
@@ -6294,7 +6554,8 @@
         "ligne 1"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@cha.crc/photo/7703583843466497313"
+      "tiktokUrl": "https://www.tiktok.com/@cha.crc/photo/7703583843466497313",
+      "mustDo": false
     },
     {
       "id": "seoul-busan-ktx",
@@ -6318,7 +6579,8 @@
         "busan"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@capversailleurs__/photo/7708067521911442721"
+      "tiktokUrl": "https://www.tiktok.com/@capversailleurs__/photo/7708067521911442721",
+      "mustDo": false
     },
     {
       "id": "seoul-gyeongju-ktx",
@@ -6342,7 +6604,8 @@
         "histoire"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@capversailleurs__/photo/7708067521911442721"
+      "tiktokUrl": "https://www.tiktok.com/@capversailleurs__/photo/7708067521911442721",
+      "mustDo": false
     },
     {
       "id": "seoul-club-k-spa",
@@ -6368,7 +6631,8 @@
         "massage"
       ],
       "day": "1",
-      "tiktokUrl": ""
+      "tiktokUrl": "",
+      "mustDo": true
     },
     {
       "id": "seoul-aquafield-hanam",
@@ -6394,7 +6658,8 @@
         "détente"
       ],
       "day": "5",
-      "tiktokUrl": ""
+      "tiktokUrl": "",
+      "mustDo": true
     },
     {
       "id": "seoul-cimer-spa",
@@ -6420,7 +6685,8 @@
         "cimer"
       ],
       "day": null,
-      "tiktokUrl": ""
+      "tiktokUrl": "",
+      "mustDo": true
     },
     {
       "id": "seoul-elysian-ski",
@@ -6446,7 +6712,8 @@
         "hiver"
       ],
       "day": "5",
-      "tiktokUrl": ""
+      "tiktokUrl": "",
+      "mustDo": true
     },
     {
       "id": "seoul-vivaldi-ski",
@@ -6472,7 +6739,8 @@
         "hiver"
       ],
       "day": "5",
-      "tiktokUrl": ""
+      "tiktokUrl": "",
+      "mustDo": true
     },
     {
       "id": "sh-uniqlo-global-flagship",
@@ -6498,7 +6766,8 @@
         "vêtements"
       ],
       "day": "4",
-      "tiktokUrl": ""
+      "tiktokUrl": "",
+      "mustDo": false
     },
     {
       "id": "sh-nike-house-of-innovation",
@@ -6524,7 +6793,8 @@
         "shopping"
       ],
       "day": "2",
-      "tiktokUrl": ""
+      "tiktokUrl": "",
+      "mustDo": false
     },
     {
       "id": "sh-iapm-mall",
@@ -6551,7 +6821,8 @@
         "shopping"
       ],
       "day": "4",
-      "tiktokUrl": ""
+      "tiktokUrl": "",
+      "mustDo": false
     },
     {
       "id": "sh-muji-flagship-huaihai",
@@ -6577,7 +6848,8 @@
         "shopping"
       ],
       "day": "4",
-      "tiktokUrl": ""
+      "tiktokUrl": "",
+      "mustDo": false
     },
     {
       "id": "sh-tx-huaihai",
@@ -6603,7 +6875,8 @@
         "shopping"
       ],
       "day": "4",
-      "tiktokUrl": ""
+      "tiktokUrl": "",
+      "mustDo": false
     },
     {
       "id": "sh-ifc-mall-lujiazui",
@@ -6630,7 +6903,8 @@
         "shopping"
       ],
       "day": "0",
-      "tiktokUrl": ""
+      "tiktokUrl": "",
+      "mustDo": false
     },
     {
       "id": "sh-taikoo-li-qiantan",
@@ -6658,7 +6932,8 @@
         "shopping"
       ],
       "day": "6",
-      "tiktokUrl": ""
+      "tiktokUrl": "",
+      "mustDo": false
     },
     {
       "id": "sh-hkri-taikoo-hui",
@@ -6685,7 +6960,8 @@
         "shopping"
       ],
       "day": "5",
-      "tiktokUrl": ""
+      "tiktokUrl": "",
+      "mustDo": false
     },
     {
       "id": "sh-jingan-kerry-centre",
@@ -6713,7 +6989,8 @@
         "shopping"
       ],
       "day": "4",
-      "tiktokUrl": ""
+      "tiktokUrl": "",
+      "mustDo": false
     },
     {
       "id": "sh-florentia-village-outlet",
@@ -6741,7 +7018,8 @@
         "shopping"
       ],
       "day": null,
-      "tiktokUrl": ""
+      "tiktokUrl": "",
+      "mustDo": false
     },
     {
       "id": "seoul-the-hyundai",
@@ -6768,7 +7046,8 @@
         "shopping"
       ],
       "day": "5",
-      "tiktokUrl": ""
+      "tiktokUrl": "",
+      "mustDo": false
     },
     {
       "id": "seoul-lotte-world-mall",
@@ -6796,7 +7075,8 @@
         "shopping"
       ],
       "day": "3",
-      "tiktokUrl": ""
+      "tiktokUrl": "",
+      "mustDo": false
     },
     {
       "id": "seoul-shinsegae-goto-mall",
@@ -6823,7 +7103,8 @@
         "shopping"
       ],
       "day": "1",
-      "tiktokUrl": ""
+      "tiktokUrl": "",
+      "mustDo": false
     },
     {
       "id": "seoul-garosugil-sinsa",
@@ -6851,7 +7132,8 @@
         "shopping"
       ],
       "day": "1",
-      "tiktokUrl": ""
+      "tiktokUrl": "",
+      "mustDo": false
     },
     {
       "id": "seoul-gangnam-station-shopping",
@@ -6879,7 +7161,8 @@
         "shopping"
       ],
       "day": "1",
-      "tiktokUrl": ""
+      "tiktokUrl": "",
+      "mustDo": false
     },
     {
       "id": "seoul-musinsa-uniqlo-myeongdong",
@@ -6906,7 +7189,8 @@
         "shopping"
       ],
       "day": "3",
-      "tiktokUrl": ""
+      "tiktokUrl": "",
+      "mustDo": false
     },
     {
       "id": "seoul-olive-young-n-seongsu",
@@ -6932,7 +7216,8 @@
         "shopping"
       ],
       "day": "4",
-      "tiktokUrl": ""
+      "tiktokUrl": "",
+      "mustDo": false
     },
     {
       "id": "seoul-olive-young-myeongdong",
@@ -6958,7 +7243,8 @@
         "shopping"
       ],
       "day": "3",
-      "tiktokUrl": ""
+      "tiktokUrl": "",
+      "mustDo": false
     },
     {
       "id": "seoul-ak-hongdae-nike-musinsa",
@@ -6985,7 +7271,8 @@
         "shopping"
       ],
       "day": "5",
-      "tiktokUrl": ""
+      "tiktokUrl": "",
+      "mustDo": false
     },
     {
       "id": "seoul-hyundai-outlet-dongdaemun",
@@ -7012,7 +7299,8 @@
         "shopping"
       ],
       "day": null,
-      "tiktokUrl": ""
+      "tiktokUrl": "",
+      "mustDo": false
     },
     {
       "id": "seoul-plaza-ice-rink",
@@ -7038,6 +7326,114 @@
         "1000 won",
         "pas cher"
       ],
+      "day": null,
+      "tiktokUrl": "",
+      "mustDo": true
+    },
+    {
+      "id": "sh-vaso-italian",
+      "city": "shanghai",
+      "name": "VASO Italian Market & Napoli Pizza",
+      "localName": "VASO意式餐厅 · 陆家嘴西路168号正大广场西区6楼",
+      "type": "Restaurant Italien",
+      "category": "food",
+      "neighborhood": "Lujiazui / Super Brand Mall (proche Yihotel)",
+      "address": "6/F, West Zone, Super Brand Mall, 168 Lujiazui West Rd, Pudong, Shanghai",
+      "coords": [
+        121.4995,
+        31.2371
+      ],
+      "price": "~140-220 ¥/pers (~18-28 €)",
+      "practical": "Métro Lujiazui (L2, Sortie 1), 6e étage du Super Brand Mall. Super pratique à 10 min de votre hôtel, plein d'options pizzas/pâtes végétariennes et fruits de mer.",
+      "description": "Restaurant italien et pizzeria napolitaine réputé à Lujiazui, à deux pas de la skyline de Pudong et de votre Yihotel.",
+      "tags": [
+        "italien",
+        "pizza",
+        "vaso",
+        "lujiazui",
+        "pudong"
+      ],
+      "mustDo": true,
+      "day": null,
+      "tiktokUrl": ""
+    },
+    {
+      "id": "sh-bottega-italian",
+      "city": "shanghai",
+      "name": "Bottega (Pizzeria Napolitaine · Concession Française)",
+      "localName": "意库 Bottega · 徐汇区襄阳北路108号嘉华中心1楼",
+      "type": "Restaurant Italien / Pizzeria",
+      "category": "food",
+      "neighborhood": "Concession Française / Huaihai Rd (K.Wah Centre)",
+      "address": "1/F, K.Wah Centre, 108 Xiangyang North Rd, near Huaihai Zhong Rd, Xuhui, Shanghai",
+      "coords": [
+        121.4547,
+        31.2194
+      ],
+      "price": "~150-240 ¥/pers (~19-30 €)",
+      "practical": "Branche flagship historique à 5 min d'IAPM Mall et du grand Uniqlo. Aussi une branche à Jing'an (457 Shaanxi North Rd). Très bonnes pizzas napolitaines (options végé / margherita / burrata).",
+      "description": "L'une des meilleures adresses italiennes et pizzerias napolitaines de Shanghai, tenue par des frères italiens, avec four à bois traditionnel.",
+      "tags": [
+        "italien",
+        "pizza",
+        "bottega",
+        "concession française",
+        "huaihai"
+      ],
+      "mustDo": true,
+      "day": null,
+      "tiktokUrl": ""
+    },
+    {
+      "id": "sh-bottega-xintiandi",
+      "city": "shanghai",
+      "name": "Bottega (Xintiandi Galleria)",
+      "localName": "意库 Bottega 新天地 · 黄浦区吉安路111号",
+      "type": "Restaurant Italien / Pizzeria",
+      "category": "food",
+      "neighborhood": "Xintiandi (Huangpu)",
+      "address": "Unit A-L105, 1/F, Xintiandi Galleria, 111 Ji'an Rd, Huangpu, Shanghai",
+      "coords": [
+        121.4773,
+        31.2193
+      ],
+      "price": "~150-240 ¥/pers (~19-30 €)",
+      "practical": "Belle terrasse et salle moderne en plein Xintiandi, idéal après une balade dans le quartier ou vers Yu Garden.",
+      "description": "La branche Xintiandi de Bottega : pizzas napolitaines au feu de bois, pâtes fraîches et ambiance animée.",
+      "tags": [
+        "italien",
+        "pizza",
+        "bottega",
+        "xintiandi"
+      ],
+      "mustDo": true,
+      "day": null,
+      "tiktokUrl": ""
+    },
+    {
+      "id": "sh-west-bund-ice-rink",
+      "city": "shanghai",
+      "name": "Patinoire géante Gate M West Bund (1 500 m²)",
+      "localName": "西岸梦中心冰场 · 徐汇区龙腾大道2266号",
+      "type": "Patinoire plein air (Déc-Fév)",
+      "category": "christmas",
+      "neighborhood": "West Bund / Gate M Dream Center (bord du fleuve)",
+      "address": "Theater Plaza, Gate M West Bund Dream Center, 2266 Longteng Ave, Xuhui, Shanghai",
+      "coords": [
+        121.4555,
+        31.1642
+      ],
+      "price": "~80-120 ¥/session (~10-15 €, patins inclus)",
+      "practical": "Ouverte du 4 déc 2026 au 21 fév 2027, tous les jours 10h-21h. Métro Longyao Rd ou Yunjin Rd (Ligne 11). Chutes de neige artificielle toutes les heures face au fleuve Huangpu.",
+      "description": "La plus grande patinoire extérieure hivernale de Shanghai (1 500 m² de vraie glace) face au fleuve Huangpu, avec illuminations d'hiver, musique et marché saisonnier.",
+      "tags": [
+        "patinoire",
+        "hiver",
+        "noël",
+        "west bund",
+        "fleuve"
+      ],
+      "mustDo": true,
       "day": null,
       "tiktokUrl": ""
     }
