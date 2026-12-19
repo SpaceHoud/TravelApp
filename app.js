@@ -2899,6 +2899,26 @@ function findMentionedAnchorPlace(userQuery, cityPlaces) {
   return best;
 }
 
+function detectRequestedCategories(userQuery) {
+  const q = normalizeAnchorText(userQuery);
+  const cats = new Set();
+  if (/halal|muslim|musulman/.test(q)) cats.add('halal');
+  if (/mosquee|mosque|prier|priere/.test(q)) cats.add('mosque');
+  if (/cafe|coffee|matcha|the|boulangerie|bakery|patisserie|dessert|brunch/.test(q)) cats.add('cafe');
+  if (/italien|pizza|pates|resto|restaurant|manger|diner|dejeuner|faim|poisson|vege|vegetarien|ramen|noodle|nouilles|hotpot|fondue|bbq|burger/.test(q)) {
+    if (!cats.has('halal')) {
+      cats.add('food');
+      cats.add('halal');
+    }
+  }
+  if (/shop|shopping|mall|centre commercial|uniqlo|nike|vetement|habit|createur|boutique|souvenir|outlet|olive young|musinsa/.test(q)) cats.add('shopping');
+  if (/spa|massage|detente|jjimjil|sauna|bain/.test(q)) cats.add('spa');
+  if (/visite|visiter|activite|musee|museum|parc|park|temple|palais|patinoire|ski|noel|barque|croisiere|vue|rooftop|spot|photo/.test(q)) {
+    ['sight', 'park', 'street', 'christmas', 'daytrip'].forEach((c) => cats.add(c));
+  }
+  return cats;
+}
+
 function buildCityPlacesContext(userQuery) {
   const cityPlaces = getCityPlaces();
   const ref = getEffectiveUserCoords();
@@ -2910,7 +2930,7 @@ function buildCityPlacesContext(userQuery) {
     .map((p) => ({ p, km: haversineKm(originCoords, p.coords) }))
     .sort((a, b) => a.km - b.km);
 
-  const lines = list.map(({ p, km }) => {
+  const formatLine = ({ p, km }) => {
     const st = getPlaceOpenStatus(p);
     const openTxt = st ? st.label : 'Horaires variables';
     const distTxt = km < 1 ? `${Math.round(km * 1000)}m` : `${km.toFixed(1)}km`;
@@ -2918,7 +2938,13 @@ function buildCityPlacesContext(userQuery) {
     const must = p.mustDo ? ' | A_FAIRE' : '';
     const priceShort = getShortEurPrice(p.price || '');
     return `- [[${p.id}]] ${p.name} | ${p.category} (${p.type}) | ${p.neighborhood || ''} | ${distTxt} | ${openTxt} (${p.hours || ''})${priceShort ? ` | ${priceShort}` : ''}${styles}${must}`;
-  });
+  };
+
+  const lines = list.map(formatLine);
+  const reqCats = detectRequestedCategories(userQuery);
+  const topMatching = reqCats.size
+    ? list.filter(({ p }) => reqCats.has(p.category)).slice(0, 10).map(formatLine)
+    : [];
 
   const cityName = state.activeCity === 'seoul' ? 'Séoul (Corée du Sud)' : 'Shanghai (Chine)';
   const localTime = getCityLocalTimeStr(state.activeCity);
@@ -2935,9 +2961,13 @@ function buildCityPlacesContext(userQuery) {
     'RÈGLES STRICTES :',
     '1. Propose UNIQUEMENT des lieux issus de la liste TravelApp ci-dessous (ne mentionne aucun lieu hors de cette liste et aucun lieu de l\'autre ville).',
     '2. Cite chaque lieu recommandé avec son identifiant exact entre doubles crochets sous la forme [[id]] (ex: [[amir-muslim]]). L\'appli remplacera [[id]] par son nom et affichera une carte cliquable.',
-    '3. Respecte strictement la demande (ex: si l\'utilisateur demande un resto halal, propose UNIQUEMENT des restaurants halal, jamais un musée ou autre chose !).',
-    '4. Si l\'utilisateur indique un lieu précis ("je suis au Museum of Art Pudong"), base tes recommandations sur les lieux les plus proches de CET endroit (les distances sont déjà triées du plus proche au plus loin). S\'il n\'y a rien à moins de 500 m, dis-le honnêtement et propose les plus proches (en précisant le temps de métro/Didi).',
-    '5. Privilégie les lieux actuellement OUVERTS sauf si l\'utilisateur demande un plan pour plus tard. Réponds en français naturel, précis et concis (4 à 8 lignes). N\'utilise JAMAIS de tirets longs.',
+    '3. Respecte strictement la catégorie demandée (ex: si l\'utilisateur demande un resto halal, propose UNIQUEMENT des lieux de catégorie halal, jamais un musée ou un ferry).',
+    '4. Choisis TOUJOURS les lieux les plus proches en distance réelle (m/km) depuis le point de référence (même s\'ils sont dans le quartier voisin ou de l\'autre côté du fleuve : un resto à 850 m côté Bund est bien plus proche qu\'un resto à 3 km dans le même arrondissement !).',
+    '5. Ignore les anciens lieux d\'une discussion précédente si l\'utilisateur change de secteur ou pose une nouvelle question.',
+    '6. Privilégie les lieux actuellement OUVERTS sauf si l\'utilisateur demande pour plus tard. Réponds en français naturel, précis et concis (4 à 8 lignes). N\'utilise JAMAIS de tirets longs.',
+    ...(topMatching.length
+      ? ['', 'LES PLUS PROCHES CORRESPONDANT DIRECTEMENT À LA DEMANDE (prioritaires, triés du plus proche au plus loin) :', ...topMatching]
+      : []),
     '',
     `LISTE COMPLÈTE TRAVELAPP (${cityName}, ${list.length} lieux triés par proximité) :`,
     ...lines
@@ -3085,7 +3115,7 @@ async function callGeminiWithHarness(userQuery, audioPayload = null, onTranscrip
       const body = {
         systemInstruction: { parts: [{ text: systemPrompt }] },
         contents: recentTurns,
-        generationConfig: { temperature: 0.4, maxOutputTokens: isHeavyModel ? 2400 : 1600 }
+        generationConfig: { temperature: 0.15, maxOutputTokens: isHeavyModel ? 2400 : 1600 }
       };
 
       const controller = new AbortController();
@@ -3255,7 +3285,7 @@ async function callGeminiWithHarness(userQuery, audioPayload = null, onTranscrip
     const isReasoningOai = provider.id === 'openai' && /^(o1|o3|o4|gpt-5)/i.test(model);
     const payload = isReasoningOai
       ? { model, max_completion_tokens: 1200, messages }
-      : { model, temperature: 0.4, max_tokens: 1200, messages };
+      : { model, temperature: 0.15, max_tokens: 1200, messages };
 
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 25000);
