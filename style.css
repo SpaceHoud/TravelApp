@@ -764,7 +764,34 @@ input {
   border-radius: var(--r-lg);
   box-shadow: var(--shadow);
   padding: 20px;
-  z-index: 25;
+  z-index: 40;
+  transition: right 0.18s ease;
+}
+
+@media (min-width: 821px) {
+  .detail-card.beside-ai {
+    right: 438px;
+    width: min(380px, calc(100vw - 460px));
+  }
+}
+
+.detail-back-ai-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 10px;
+  padding: 5px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-sm);
+  background: var(--bg-subtle);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.detail-back-ai-btn:hover {
+  background: #ebebed;
 }
 
 .detail-close {

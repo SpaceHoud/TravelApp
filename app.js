@@ -1585,6 +1585,7 @@ function showDetailCard(place) {
   const copyText = place.localName || place.address || place.name;
 
   elDetailBody.innerHTML = `
+    ${aiState && aiState.returnOnDetailClose ? `<button id="detail-back-ai-btn" class="detail-back-ai-btn">← Retour à l'Assistant</button>` : ''}
     <div class="detail-kicker">
       <span class="detail-kicker-dot" style="background:${cat.color}"></span>
       <span>${escapeHtml(typeLabel)}${place.neighborhood ? ` / ${escapeHtml(place.neighborhood)}` : ''}</span>
@@ -1621,7 +1622,17 @@ function showDetailCard(place) {
     </div>
   `;
 
+  elDetailCard.classList.toggle('beside-ai', Boolean(aiState && aiState.open && window.innerWidth > 820));
   elDetailCard.classList.remove('hidden');
+
+  const btnBackAi = document.getElementById('detail-back-ai-btn');
+  if (btnBackAi) {
+    btnBackAi.addEventListener('click', () => {
+      elDetailCard.classList.add('hidden');
+      aiState.returnOnDetailClose = false;
+      toggleAiPanel(true);
+    });
+  }
 
   const btnMe = document.getElementById('detail-from-me-btn');
   if (btnMe && state.userLocation) {
@@ -2070,6 +2081,10 @@ elDetailClose.addEventListener('click', () => {
   state.selectedPlaceId = null;
   syncVisibleMarkers();
   renderList();
+  if (aiState && aiState.returnOnDetailClose) {
+    aiState.returnOnDetailClose = false;
+    toggleAiPanel(true);
+  }
 });
 
 elMobileToggle.addEventListener('click', () => elSidebar.classList.add('open'));
@@ -2531,6 +2546,7 @@ const AI_MODEL_STORAGE = 'travelapp_ai_model';
 const aiState = {
   open: false,
   busy: false,
+  returnOnDetailClose: false,
   history: [], // [{ role: 'user'|'model', text: string }]
   availableModels: [], // [{ id, label }]
   modelsLoadedForKey: ''
@@ -3224,7 +3240,12 @@ function appendAiMessage(role, rawText, engineLabel, anchorPlace = null) {
         <span class="ai-place-card-go">Voir →</span>
       `;
       card.addEventListener('click', () => {
-        toggleAiPanel(false);
+        if (window.innerWidth <= 820) {
+          aiState.returnOnDetailClose = true;
+          toggleAiPanel(false);
+        } else {
+          aiState.returnOnDetailClose = false;
+        }
         selectPlace(place);
       });
       cardsBox.appendChild(card);
@@ -3238,9 +3259,12 @@ function appendAiMessage(role, rawText, engineLabel, anchorPlace = null) {
       fitBtn.addEventListener('click', () => {
         const bounds = new maplibregl.LngLatBounds();
         citedPlaces.forEach((p) => bounds.extend(p.coords));
-        toggleAiPanel(false);
+        const isDesktop = window.innerWidth > 820;
+        if (!isDesktop) {
+          toggleAiPanel(false);
+        }
         map.fitBounds(bounds, {
-          padding: { top: 80, bottom: 80, left: window.innerWidth > 820 ? 410 : 35, right: 50 },
+          padding: { top: 80, bottom: 80, left: isDesktop ? 390 : 35, right: isDesktop ? 450 : 50 },
           maxZoom: 15.2,
           pitch: state.is3D ? 50 : 0,
           duration: 900
@@ -3299,7 +3323,11 @@ function toggleAiPanel(forceOpen) {
   if (elAiPanel) elAiPanel.classList.toggle('hidden', !aiState.open);
   if (elAiToggle) elAiToggle.classList.toggle('active', aiState.open);
   if (elMobileAi) elMobileAi.classList.toggle('active', aiState.open);
+  if (elDetailCard) {
+    elDetailCard.classList.toggle('beside-ai', Boolean(aiState.open && window.innerWidth > 820));
+  }
   if (aiState.open) {
+    aiState.returnOnDetailClose = false;
     elSidebar.classList.remove('open');
     if (elWalkHud && state.walkMode) elWalkHud.classList.add('hidden');
     syncAiBadge();
