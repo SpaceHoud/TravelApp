@@ -167,6 +167,21 @@ const CITY_CONFIG = {
       const max = Math.round((min * 1.25) / 500) * 500;
       return `Taxi ~${min.toLocaleString('fr-FR')}-${max.toLocaleString('fr-FR')} ₩ (${formatEurRange(min, max, 'KRW')})`;
     }
+  },
+  paris: {
+    id: 'paris',
+    title: 'TravelApp',
+    country: 'Paris',
+    view: { center: [2.3488, 48.8566], zoom: 12.6, pitch: 56, bearing: -10 },
+    get metroFare() {
+      return '2,50 € (Ticket Métro / RER)';
+    },
+    taxiLabel: 'Uber / Taxi',
+    taxiEstimate: (km) => {
+      const min = Math.max(8, Math.round(6 + km * 1.9));
+      const max = Math.round(min * 1.3);
+      return `Uber ~${min}-${max} €`;
+    }
   }
 };
 
@@ -222,8 +237,8 @@ const state = {
   showZones: false,
   activeZoneId: null,
   hoveredZoneId: null,
-  activeCity: 'shanghai', // 'shanghai' | 'seoul'
-  metros: { shanghai: null, seoul: null },
+  activeCity: 'shanghai', // 'shanghai' | 'seoul' | 'paris'
+  metros: { shanghai: null, seoul: null, paris: null },
   metro: null, // active city metro graph
   showMetro: true,
   activeCategory: 'all',
@@ -258,6 +273,7 @@ const elCityTitle = document.getElementById('city-title');
 const elCityTabs = Array.from(document.querySelectorAll('.city-tab'));
 const elCountShanghai = document.getElementById('count-shanghai');
 const elCountSeoul = document.getElementById('count-seoul');
+const elCountParis = document.getElementById('count-paris');
 const elSidebar = document.getElementById('sidebar');
 const elMobileToggle = document.getElementById('mobile-toggle');
 const elMobileNearby = document.getElementById('mobile-nearby');
@@ -1175,6 +1191,9 @@ function updateCityCounts() {
   if (elCountSeoul) {
     elCountSeoul.textContent = state.places.filter((p) => p.city === 'seoul').length;
   }
+  if (elCountParis) {
+    elCountParis.textContent = state.places.filter((p) => p.city === 'paris').length;
+  }
 }
 
 function switchCity(cityId) {
@@ -1273,7 +1292,7 @@ function getNearbySortScore(place) {
 }
 
 function getCityLocalMinutes(cityId) {
-  const tz = cityId === 'seoul' ? 'Asia/Seoul' : 'Asia/Shanghai';
+  const tz = cityId === 'paris' ? 'Europe/Paris' : cityId === 'seoul' ? 'Asia/Seoul' : 'Asia/Shanghai';
   try {
     const parts = new Intl.DateTimeFormat('en-GB', {
       timeZone: tz,
@@ -1286,7 +1305,7 @@ function getCityLocalMinutes(cityId) {
     return h * 60 + m;
   } catch {
     const now = new Date();
-    const offset = cityId === 'seoul' ? 9 : 8;
+    const offset = cityId === 'paris' ? 1 : cityId === 'seoul' ? 9 : 8;
     const utcMin = now.getUTCHours() * 60 + now.getUTCMinutes();
     return (utcMin + offset * 60) % 1440;
   }
@@ -1380,6 +1399,10 @@ function formatDistanceFromUser(place) {
   if (state.nearbyTravelMode === 'driving') {
     const roadKm = km * 1.28;
     const mins = Math.max(4, Math.round((roadKm / 26) * 60 + 3));
+    if (state.activeCity === 'paris') {
+      const eurVal = Math.max(8, Math.round(6 + roadKm * 1.9));
+      return `~${mins} min Uber · ~${eurVal} €`;
+    }
     const isSeoul = state.activeCity === 'seoul';
     const label = isSeoul ? 'Taxi' : 'Didi';
     const rawVal = isSeoul
@@ -1561,12 +1584,14 @@ function showDetailCard(place) {
   const cat = CATEGORIES[place.category] || CATEGORIES.sight;
   const typeLabel = place.type || cat.label;
   const isSeoul = place.city === 'seoul';
+  const isParis = place.city === 'paris';
   const hotel = getHotelPlace();
   const isHotel = hotel && hotel.id === place.id;
   const openStatus = getPlaceOpenStatus(place);
   const amapQuery = place.localName ? place.localName.split('·')[0].trim() : place.name;
   const amapUrl = `https://uri.amap.com/search?keyword=${encodeURIComponent(amapQuery)}&city=310000&callnative=1`;
   const naverUrl = `https://map.naver.com/p/search/${encodeURIComponent(place.localName ? place.localName.split('·')[0].trim() : place.name)}`;
+  const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${place.name} ${place.address || 'Paris'}`)}`;
 
   // Nearest metro station info
   let nearestHtml = '';
@@ -1624,9 +1649,11 @@ function showDetailCard(place) {
       <button id="detail-measure-btn" class="action-btn">Itinéraire libre</button>
       <button id="detail-copy-cn" class="action-btn">Copier l'adresse</button>
       ${
-        isSeoul
-          ? `<a class="action-btn" href="${naverUrl}" target="_blank" rel="noopener">Ouvrir dans Naver Map</a>`
-          : `<a class="action-btn" href="${amapUrl}" target="_blank" rel="noopener">Ouvrir dans Amap</a>`
+        isParis
+          ? `<a class="action-btn" href="${gmapsUrl}" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>`
+          : isSeoul
+            ? `<a class="action-btn" href="${naverUrl}" target="_blank" rel="noopener">Ouvrir dans Naver Map</a>`
+            : `<a class="action-btn" href="${amapUrl}" target="_blank" rel="noopener">Ouvrir dans Amap</a>`
       }
       ${
         place.tiktokUrl
@@ -1753,11 +1780,14 @@ async function renderRoute() {
 
   const [a, b] = state.measurePoints;
   const isSeoulRoute = state.activeCity === 'seoul';
+  const isParisRoute = state.activeCity === 'paris';
   const amapMode = state.routeMode === 'walking' ? 'walk' : state.routeMode === 'driving' ? 'car' : 'bus';
-  const externalMapLabel = isSeoulRoute ? 'Ouvrir dans Naver Map ↗' : 'Ouvrir dans Amap ↗';
-  const externalMapUrl = isSeoulRoute
-    ? `https://map.naver.com/p/search/${encodeURIComponent(b.localName ? b.localName.split('·')[0].trim() : b.name)}`
-    : `https://uri.amap.com/navigation?from=${a.coords[0]},${a.coords[1]},${encodeURIComponent(a.name)}&to=${b.coords[0]},${b.coords[1]},${encodeURIComponent(b.name)}&mode=${amapMode}&callnative=1`;
+  const externalMapLabel = isParisRoute ? 'Ouvrir dans Google Maps ↗' : isSeoulRoute ? 'Ouvrir dans Naver Map ↗' : 'Ouvrir dans Amap ↗';
+  const externalMapUrl = isParisRoute
+    ? `https://www.google.com/maps/dir/?api=1&origin=${a.coords[1]},${a.coords[0]}&destination=${b.coords[1]},${b.coords[0]}&travelmode=${state.routeMode === 'walking' ? 'walking' : state.routeMode === 'driving' ? 'driving' : 'transit'}`
+    : isSeoulRoute
+      ? `https://map.naver.com/p/search/${encodeURIComponent(b.localName ? b.localName.split('·')[0].trim() : b.name)}`
+      : `https://uri.amap.com/navigation?from=${a.coords[0]},${a.coords[1]},${encodeURIComponent(a.name)}&to=${b.coords[0]},${b.coords[1]},${encodeURIComponent(b.name)}&mode=${amapMode}&callnative=1`;
 
   const endpointsHtml = `
     <div class="measure-endpoints">
@@ -2306,11 +2336,15 @@ async function toggleWalkMode() {
       const gps = [pos.coords.longitude, pos.coords.latitude];
       const distSh = haversineKm(gps, CITY_CONFIG.shanghai.view.center);
       const distSl = haversineKm(gps, CITY_CONFIG.seoul.view.center);
+      const distPa = haversineKm(gps, CITY_CONFIG.paris.view.center);
       if (distSh <= 120) {
         if (state.activeCity !== 'shanghai') switchCity('shanghai');
         enterStreetView(gps, false);
       } else if (distSl <= 120) {
         if (state.activeCity !== 'seoul') switchCity('seoul');
+        enterStreetView(gps, false);
+      } else if (distPa <= 120) {
+        if (state.activeCity !== 'paris') switchCity('paris');
         enterStreetView(gps, false);
       } else {
         fallback();
@@ -2362,7 +2396,7 @@ function updateNearbyBanner() {
       : 'GPS actif : trié du plus proche au plus loin';
   }
   if (elNearbyTaxiLabel) {
-    elNearbyTaxiLabel.textContent = state.activeCity === 'seoul' ? 'Taxi' : 'Didi';
+    elNearbyTaxiLabel.textContent = state.activeCity === 'paris' ? 'Uber' : state.activeCity === 'seoul' ? 'Taxi' : 'Didi';
   }
   elNearbyChips.forEach((btn) =>
     btn.classList.toggle('active', btn.dataset.cat === state.activeCategory)
@@ -2440,6 +2474,7 @@ function activateNearbyMode() {
       const gps = [pos.coords.longitude, pos.coords.latitude];
       const distSh = haversineKm(gps, CITY_CONFIG.shanghai.view.center);
       const distSl = haversineKm(gps, CITY_CONFIG.seoul.view.center);
+      const distPa = haversineKm(gps, CITY_CONFIG.paris.view.center);
 
       if (distSh <= 120) {
         if (state.activeCity !== 'shanghai') switchCity('shanghai');
@@ -2449,8 +2484,12 @@ function activateNearbyMode() {
         if (state.activeCity !== 'seoul') switchCity('seoul');
         applyNearbyLocation(gps, false, true);
         showToast('Position détectée à Séoul');
+      } else if (distPa <= 120) {
+        if (state.activeCity !== 'paris') switchCity('paris');
+        applyNearbyLocation(gps, false, true);
+        showToast('Position GPS détectée à Paris / Île-de-France');
       } else {
-        fallbackToHotel('Hors Chine/Corée : aperçu autour de votre hôtel. Sur place, votre GPS prendra le relais.');
+        fallbackToHotel('Hors zone : aperçu autour de votre hôtel. Sur place, votre GPS prendra le relais.');
         return;
       }
 
@@ -2804,7 +2843,7 @@ function syncAiBadge() {
 }
 
 function getCityLocalTimeStr(cityId) {
-  const tz = cityId === 'seoul' ? 'Asia/Seoul' : 'Asia/Shanghai';
+  const tz = cityId === 'paris' ? 'Europe/Paris' : cityId === 'seoul' ? 'Asia/Seoul' : 'Asia/Shanghai';
   try {
     return new Intl.DateTimeFormat('fr-FR', {
       timeZone: tz,
@@ -2933,14 +2972,22 @@ function computeTravelSummary(originCoords, place) {
   const km = haversineKm(originCoords, place.coords);
   const crossesRiver = crossesHuangpuRiver(originCoords, place.coords);
   const roadKm = km * (crossesRiver ? 1.85 : 1.3);
+  const isParis = state.activeCity === 'paris';
   const isSeoul = state.activeCity === 'seoul';
-  const carLabel = isSeoul ? 'Taxi' : 'Didi';
+  const carLabel = isParis ? 'Uber' : isSeoul ? 'Taxi' : 'Didi';
   const carMin = Math.max(5, Math.round((roadKm / 24) * 60 + (crossesRiver ? 6 : 3)));
-  const carRaw = isSeoul
-    ? Math.max(4800, Math.round((4800 + Math.max(0, roadKm - 1.6) * 1050) / 500) * 500)
-    : Math.max(16, Math.round(14 + Math.max(0, roadKm - 3) * 2.5));
-  const carLocal = isSeoul ? `~${carRaw.toLocaleString('fr-FR')} ₩` : `~${carRaw} ¥`;
-  const carEur = formatEurRange(carRaw, null, isSeoul ? 'KRW' : 'CNY');
+  let carPriceTxt = '';
+  if (isParis) {
+    const eurVal = Math.max(8, Math.round(6 + roadKm * 1.9));
+    carPriceTxt = `~${eurVal} €`;
+  } else {
+    const carRaw = isSeoul
+      ? Math.max(4800, Math.round((4800 + Math.max(0, roadKm - 1.6) * 1050) / 500) * 500)
+      : Math.max(16, Math.round(14 + Math.max(0, roadKm - 3) * 2.5));
+    const carLocal = isSeoul ? `~${carRaw.toLocaleString('fr-FR')} ₩` : `~${carRaw} ¥`;
+    const carEur = formatEurRange(carRaw, null, isSeoul ? 'KRW' : 'CNY');
+    carPriceTxt = `${carLocal} / ${carEur}`;
+  }
 
   const walkMin = crossesRiver ? null : Math.max(1, Math.round(((km * 1.28) / 4.5) * 60));
 
@@ -2953,6 +3000,8 @@ function computeTravelSummary(originCoords, place) {
       if (Array.isArray(mRes.segments) && mRes.segments.length) {
         metroLines = Array.from(new Set(mRes.segments.map((s) => s.lineId))).join('->');
       }
+    } else if (isParis && km >= 1.0) {
+      metroMin = Math.max(10, Math.round((roadKm / 22) * 60 + 7));
     }
   } catch {}
 
@@ -2965,7 +3014,7 @@ function computeTravelSummary(originCoords, place) {
   if (metroMin !== null) {
     parts.push(`~${metroMin} min métro${metroLines ? ` (${metroLines})` : ''}`);
   }
-  parts.push(`~${carMin} min ${carLabel} (${carLocal} / ${carEur})`);
+  parts.push(`~${carMin} min ${carLabel} (${carPriceTxt})`);
 
   const bestRealMin = Math.min(
     walkMin !== null ? walkMin : 999,
@@ -3035,17 +3084,20 @@ function buildCityPlacesContext(userQuery) {
       return `- [[${p.id}]] ${p.name} | ${p.category} (${p.type}) | ${p.neighborhood || ''} | TRAJET RÉEL : ${tr.summary} | ${openTxt} (${p.hours || ''})${priceShort ? ` | ${priceShort}` : ''}`;
     });
 
-  const cityName = state.activeCity === 'seoul' ? 'Séoul (Corée du Sud)' : 'Shanghai (Chine)';
+  const cityName = state.activeCity === 'paris' ? 'Paris / Île-de-France' : state.activeCity === 'seoul' ? 'Séoul (Corée du Sud)' : 'Shanghai (Chine)';
   const localTime = getCityLocalTimeStr(state.activeCity);
   const nearestSt = findNearestStations(originCoords, 1)[0];
   const metroNote = nearestSt ? `Station métro la plus proche : ${nearestSt.name} (${nearestSt.lines.join('/')}, ~${nearestSt.walkMin} min à pied).` : '';
   const originDesc = anchorPlace
     ? `Point de référence détecté dans la question : ${anchorPlace.name} (${anchorPlace.neighborhood || ''}) [${anchorPlace.coords[1].toFixed(4)}, ${anchorPlace.coords[0].toFixed(4)}]. Tous les trajets ci-dessous sont calculés depuis CET endroit.`
     : `Position actuelle : ${ref.label} [${ref.coords[1].toFixed(4)}, ${ref.coords[0].toFixed(4)}]. Tous les trajets ci-dessous sont calculés depuis cette position.`;
+  const fxNote = state.activeCity === 'paris'
+    ? 'Les prix sont directement en euros (€).'
+    : `Taux de change du jour : 1 € = ${fxRates.CNY.toFixed(2)} ¥ = ${Math.round(fxRates.KRW)} ₩ (quand tu parles de prix, donne toujours le montant en monnaie locale ¥ ou ₩ suivi de sa correspondance en euros).`;
 
   const systemPrompt = [
     `Tu es l'assistant IA intégré à TravelApp pour un voyageur français actuellement à ${cityName}.`,
-    `Heure locale actuelle : ${localTime}. Taux de change du jour : 1 € = ${fxRates.CNY.toFixed(2)} ¥ = ${Math.round(fxRates.KRW)} ₩ (quand tu parles de prix, donne toujours le montant en monnaie locale ¥ ou ₩ suivi de sa correspondance en euros).`,
+    `Heure locale actuelle : ${localTime}. ${fxNote}`,
     `${originDesc} ${metroNote}`,
     'RÈGLES STRICTES :',
     '1. Propose UNIQUEMENT des lieux issus de la liste TravelApp ci-dessous (ne mentionne aucun lieu hors de cette liste et aucun lieu de l\'autre ville).',
@@ -3548,7 +3600,7 @@ function loadAiHistoryForCity() {
 
 function initAiWelcome() {
   if (!elAiMessages || elAiMessages.children.length > 0) return;
-  const cityLabel = state.activeCity === 'seoul' ? 'Séoul' : 'Shanghai';
+  const cityLabel = state.activeCity === 'paris' ? 'Paris' : state.activeCity === 'seoul' ? 'Séoul' : 'Shanghai';
   const hasKey = Boolean(getGeminiKey());
   appendAiMessage(
     'assistant',

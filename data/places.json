@@ -8516,6 +8516,1404 @@
       "tiktokUrl": "https://www.tiktok.com/@okcoolkr/photo/7717685695111892263",
       "mustDo": false,
       "hours": "Accès libre (~11:00-22:00)"
+    },
+    {
+      "id": "paris-dal-rosso",
+      "city": "paris",
+      "name": "Pizzeria Dal Rosso",
+      "localName": "88 Av. Aristide-Briand, Montrouge",
+      "type": "Pizzeria Italienne (Four à bois)",
+      "category": "food",
+      "neighborhood": "Montrouge (92120)",
+      "address": "88 Avenue Aristide-Briand, 92120 Montrouge",
+      "coords": [
+        2.3237,
+        48.8172
+      ],
+      "price": "~14-22 €",
+      "practical": "Four à bois importé d'Italie · Ingrédients livrés 3x/semaine de Naples & Sicile · Pizza de la semaine",
+      "description": "Pizzas artisanales entre tradition napolitaine et classique, pâte légère et croustillante, calzones et créations de saison.",
+      "tags": [
+        "italien",
+        "pizza",
+        "montrouge",
+        "four à bois"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@montrougecommerces/video/7706105293955976481",
+      "mustDo": false,
+      "hours": "12:00-14:30 / 19:00-22:30"
+    },
+    {
+      "id": "paris-mu-a-table",
+      "city": "paris",
+      "name": "Mu à Table",
+      "localName": "18 Rue Xavier Privas, Paris 5e",
+      "type": "Chinois Halal & Végétarien",
+      "category": "halal",
+      "neighborhood": "Saint-Michel (Paris 5e)",
+      "address": "18 Rue Xavier Privas, 75005 Paris",
+      "coords": [
+        2.3455,
+        48.8527
+      ],
+      "price": "~10-20 €",
+      "practical": "Halal et options végétariennes · Service rapide et portions copieuses · Top : nouilles Lamian, boeuf braisé, flan thé au lait",
+      "description": "Nouilles Lamian maison, boeuf braisé fondant et desserts asiatiques à deux pas de Saint-Michel.",
+      "tags": [
+        "halal",
+        "chinois",
+        "nouilles",
+        "lamian",
+        "végétarien",
+        "saint-michel"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@knjhel/video/7719437393648012583",
+      "mustDo": false,
+      "hours": "11:30-22:30"
+    },
+    {
+      "id": "paris-yukga",
+      "city": "paris",
+      "name": "Yukga (BBQ Coréen & Japonais)",
+      "localName": "26 Av. de la Porte d'Ivry, Paris 13e",
+      "type": "BBQ Japonais & Coréen Futuriste",
+      "category": "food",
+      "neighborhood": "Porte d'Ivry (Paris 13e)",
+      "address": "26 Avenue de la Porte d'Ivry, 75013 Paris",
+      "coords": [
+        2.3694,
+        48.8219
+      ],
+      "price": "~25-45 €",
+      "practical": "Décor spectaculaire façon vaisseau spatial · BBQ coréen et japonais",
+      "description": "Nouveau barbecue japonais-coréen immersif dans le 13e arrondissement au design futuriste.",
+      "tags": [
+        "bbq",
+        "coréen",
+        "japonais",
+        "paris 13",
+        "design"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@hunterfood.fr/video/7720643950205324577",
+      "mustDo": false,
+      "hours": "12:00-14:30 / 18:30-22:30"
+    },
+    {
+      "id": "paris-selma",
+      "city": "paris",
+      "name": "Selma (Bistrot Turc)",
+      "localName": "128 Rue du Chemin Vert, Paris 11e",
+      "type": "Bistrot Turc Moderne",
+      "category": "food",
+      "neighborhood": "Père-Lachaise / Chemin Vert (Paris 11e)",
+      "address": "128 Rue du Chemin Vert, 75011 Paris",
+      "coords": [
+        2.3827,
+        48.8609
+      ],
+      "price": "~20-35 €",
+      "practical": "Noté 4.8/5 · Manti au veau (23 €), Saint-Jacques (24 €), oeuf mayo harissa (7 €), caille (19 €), flan (13 €)",
+      "description": "Nouveau restaurant turc raffiné dans le 11e arrondissement, entre mezzés travaillés et grands classiques revisités.",
+      "tags": [
+        "turc",
+        "bistrot",
+        "manti",
+        "paris 11"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@lolacg/video/7720010777033182497",
+      "mustDo": false,
+      "hours": "12:00-14:30 / 19:00-22:30"
+    },
+    {
+      "id": "paris-wonderland-brunchy",
+      "city": "paris",
+      "name": "Wonderland Brunchy Notre-Dame",
+      "localName": "4 Quai d'Orléans, Île Saint-Louis",
+      "type": "Brunch 100 % Halal",
+      "category": "halal",
+      "neighborhood": "Île Saint-Louis / Notre-Dame (Paris 4e)",
+      "address": "4 Quai d'Orléans, 75004 Paris",
+      "coords": [
+        2.3578,
+        48.8511
+      ],
+      "price": "~18-30 €",
+      "practical": "100 % Halal · Vue Seine & Notre-Dame · Pancakes, brioches perdues, brunch salé & sucré XXL",
+      "description": "Adresse brunch halal très gourmande sur les quais de l'Île Saint-Louis.",
+      "tags": [
+        "halal",
+        "brunch",
+        "café",
+        "notre-dame",
+        "paris 4"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@shawty_yy/photo/7719296904575634727",
+      "mustDo": false,
+      "hours": "09:30-18:00"
+    },
+    {
+      "id": "paris-nouilles-braisees-13",
+      "city": "paris",
+      "name": "Nouilles Braisées Chinoises (Paris 13)",
+      "localName": "10 Rue Jacques Lacan, Paris 13e",
+      "type": "Nouilles Braisées (Poulet Halal & Végé)",
+      "category": "halal",
+      "neighborhood": "Bibliothèque François-Mitterrand (Paris 13e)",
+      "address": "10 Rue Jacques Lacan, 75013 Paris",
+      "coords": [
+        2.3752,
+        48.8286
+      ],
+      "price": "~10-16 € (Menu étudiant 9 €)",
+      "practical": "Poulet halal (vérifier sur place) & options végé · Menu entrée/plat/dessert 19 € · Métro Bibliothèque F. Mitterrand",
+      "description": "Spécialiste des nouilles braisées chinoises dès 10 € dans le 13e arrondissement.",
+      "tags": [
+        "halal",
+        "chinois",
+        "nouilles",
+        "pas cher",
+        "végétarien",
+        "paris 13"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@panameafaim/video/7719289039836302625",
+      "mustDo": false,
+      "hours": "11:30-22:00"
+    },
+    {
+      "id": "paris-anar",
+      "city": "paris",
+      "name": "ANAR (Cuisine Perse / Iranienne)",
+      "localName": "29 Rue Taitbout, Paris 9e",
+      "type": "Restaurant Iranien / Perse",
+      "category": "food",
+      "neighborhood": "Opéra / Chaussée d'Antin (Paris 9e)",
+      "address": "29 Rue Taitbout, 75009 Paris",
+      "coords": [
+        2.3357,
+        48.8732
+      ],
+      "price": "~18-30 €",
+      "practical": "Cuisine iranienne parfumée au safran, grenade et herbes fraîches",
+      "description": "Belle adresse perse méconnue dans le 9e arrondissement pour découvrir la gastronomie iranienne.",
+      "tags": [
+        "iranien",
+        "perse",
+        "paris 9",
+        "opéra"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@hunterfood.fr/video/7718849867006643489",
+      "mustDo": false,
+      "hours": "12:00-14:30 / 19:00-22:30"
+    },
+    {
+      "id": "paris-andaaz",
+      "city": "paris",
+      "name": "Andaaz (Indien Halal)",
+      "localName": "6 Place du Maréchal Juin, Paris 17e",
+      "type": "Brasserie Indienne Halal",
+      "category": "halal",
+      "neighborhood": "Pereire (Paris 17e)",
+      "address": "6 Place du Maréchal Juin, 75017 Paris",
+      "coords": [
+        2.2977,
+        48.8849
+      ],
+      "price": "~22-38 €",
+      "practical": "Cuisine indienne & pakistanaise halal · Mention spéciale Dum Biryani et jarret d'agneau fondant",
+      "description": "Brasserie indienne élégante et généreuse dans le 17e, réputée pour son Dum Biryani et son accueil.",
+      "tags": [
+        "halal",
+        "indien",
+        "biryani",
+        "paris 17"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@carrementbon/video/7718762132350815521",
+      "mustDo": false,
+      "hours": "12:00-14:30 / 19:00-22:30"
+    },
+    {
+      "id": "paris-orson",
+      "city": "paris",
+      "name": "Orson (Chef Esu Lee)",
+      "localName": "5 Rue du Dragon, Paris 6e",
+      "type": "Coréen Contemporain & Braise",
+      "category": "food",
+      "neighborhood": "Saint-Germain-des-Prés (Paris 6e)",
+      "address": "5 Rue du Dragon, 75006 Paris",
+      "coords": [
+        2.3309,
+        48.8529
+      ],
+      "price": "~35-60 €",
+      "practical": "Cuisine coréenne au feu de bois par Esu Lee · Toasts crevettes, sashimis, araignée de mer tteokbokki",
+      "description": "Table coréenne coup de coeur à Saint-Germain-des-Prés autour du gril au feu de bois et des fermentations.",
+      "tags": [
+        "coréen",
+        "gastronomie",
+        "saint-germain",
+        "paris 6"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@parisinsider/photo/7716970044026031382",
+      "mustDo": false,
+      "hours": "12:00-14:30 / 19:00-22:30"
+    },
+    {
+      "id": "paris-red-dumpling",
+      "city": "paris",
+      "name": "Red Dumpling (Raviolis Chinois Halal)",
+      "localName": "50 Rue Dauphine, Paris 6e",
+      "type": "Dumplings & Chinois (Poulet/Boeuf Halal)",
+      "category": "halal",
+      "neighborhood": "Odéon / Saint-Germain (Paris 6e)",
+      "address": "50 Rue Dauphine, 75006 Paris",
+      "coords": [
+        2.3396,
+        48.8548
+      ],
+      "price": "~13-22 € (Entrées 6-9 €)",
+      "practical": "Poulet & boeuf halal (vérifier sur place) + options végé · À tester : dumplings, creamy sesame, boeuf braisé",
+      "description": "Le temple des dumplings chinois faits maison à Odéon, idéal à partager.",
+      "tags": [
+        "halal",
+        "chinois",
+        "dumplings",
+        "raviolis",
+        "odéon",
+        "paris 6"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@panameafaim/video/7718120643102903585",
+      "mustDo": false,
+      "hours": "11:30-22:30"
+    },
+    {
+      "id": "paris-tsukizi",
+      "city": "paris",
+      "name": "Tsukizi (Plus ancien bar à sushis de Paris)",
+      "localName": "2 bis Rue des Ciseaux, Paris 6e",
+      "type": "Sushi Traditionnel Japonais",
+      "category": "food",
+      "neighborhood": "Saint-Germain-des-Prés (Paris 6e)",
+      "address": "2 bis Rue des Ciseaux, 75006 Paris",
+      "coords": [
+        2.3346,
+        48.8529
+      ],
+      "price": "~30-55 €",
+      "practical": "Fondé en 1981 · Adresse familiale, poissons tranchés à la commande au comptoir · Réservation conseillée",
+      "description": "Le plus ancien restaurant de sushis de Paris, tenu par la même famille depuis 1981 avec une fraîcheur exceptionnelle.",
+      "tags": [
+        "japonais",
+        "sushi",
+        "poisson",
+        "saint-germain",
+        "paris 6"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@loveonthemenu_/video/7712483443023662369",
+      "mustDo": true,
+      "hours": "12:00-14:00 / 19:00-22:00 (fermé dim/lun)"
+    },
+    {
+      "id": "paris-chez-baba-boulogne",
+      "city": "paris",
+      "name": "Chez Baba (Boulogne-Billancourt)",
+      "localName": "51 Av. Édouard Vaillant, Boulogne",
+      "type": "Restaurant Halal",
+      "category": "halal",
+      "neighborhood": "Boulogne-Billancourt (92100)",
+      "address": "51 Avenue Édouard Vaillant, 92100 Boulogne-Billancourt",
+      "coords": [
+        2.2485,
+        48.8339
+      ],
+      "price": "~18-30 €",
+      "practical": "100 % Halal · Métro Marcel Sembat (L9)",
+      "description": "Bonne adresse halal conviviale à Boulogne-Billancourt (Baba Group).",
+      "tags": [
+        "halal",
+        "boulogne",
+        "92"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@wb.9.7/video/7713925174910864673",
+      "mustDo": false,
+      "hours": "12:00-14:30 / 19:00-23:00"
+    },
+    {
+      "id": "paris-akira-back",
+      "city": "paris",
+      "name": "Akira Back Paris (Prince de Galles)",
+      "localName": "33 Av. George V, Paris 8e",
+      "type": "Japonais Fusion Chic",
+      "category": "food",
+      "neighborhood": "Champs-Élysées / George V (Paris 8e)",
+      "address": "33 Avenue George V, 75008 Paris",
+      "coords": [
+        2.3005,
+        48.8686
+      ],
+      "price": "~65-110 €",
+      "practical": "Cadre luxueux au Prince de Galles · Idéal pour un dîner chic / date · Réservation obligatoire",
+      "description": "Cuisine japonaise contemporaine aux accents coréens du chef Akira Back dans un décor sublime.",
+      "tags": [
+        "japonais",
+        "chic",
+        "date",
+        "champs-élysées",
+        "paris 8"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@punkt.app/video/7716211605129710887",
+      "mustDo": false,
+      "hours": "12:00-14:30 / 19:00-22:30"
+    },
+    {
+      "id": "paris-enni-udon",
+      "city": "paris",
+      "name": "Enni Udon",
+      "localName": "6 Rue de la Renaissance, Paris 8e",
+      "type": "Udon Japonais Artisanal",
+      "category": "food",
+      "neighborhood": "Triangle d'Or / Alma (Paris 8e)",
+      "address": "6 Rue de la Renaissance, 75008 Paris",
+      "coords": [
+        2.3036,
+        48.8669
+      ],
+      "price": "~18-32 €",
+      "practical": "Udon faits maison façon traditionnelle japonaise & tempuras croustillantes",
+      "description": "Excellente adresse spécialisée dans les udons artisanaux chauds ou froids dans le 8e.",
+      "tags": [
+        "japonais",
+        "udon",
+        "nouilles",
+        "paris 8"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@punkt.app/video/7714370925633850657",
+      "mustDo": false,
+      "hours": "12:00-14:30 / 19:00-22:00"
+    },
+    {
+      "id": "paris-le-cedre",
+      "city": "paris",
+      "name": "Le Cèdre (Libanais Halal)",
+      "localName": "6 Rue Mouffetard, Paris 5e",
+      "type": "Sandwichs & Wraps Libanais Halal",
+      "category": "halal",
+      "neighborhood": "Quartier Latin / Mouffetard (Paris 5e)",
+      "address": "6 Rue Mouffetard, 75005 Paris",
+      "coords": [
+        2.3495,
+        48.8448
+      ],
+      "price": "~7-10 €",
+      "practical": "Wraps libanais à 7-8 € · Super rapport qualité/prix dans le Quartier Latin",
+      "description": "Comptoir libanais culte du 5e arrondissement pour un sandwich chawarma ou falafel à prix doux.",
+      "tags": [
+        "halal",
+        "libanais",
+        "sandwich",
+        "pas cher",
+        "quartier latin"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@sexyfood.paris/photo/7714035228674673953",
+      "mustDo": false,
+      "hours": "11:30-23:00"
+    },
+    {
+      "id": "paris-shwi-canal",
+      "city": "paris",
+      "name": "SHWI Canal (Sandwichs Halal)",
+      "localName": "Canal Saint-Martin, Paris 10e",
+      "type": "Street Food & Sandwichs Halal",
+      "category": "halal",
+      "neighborhood": "Canal Saint-Martin (Paris 10e)",
+      "address": "Près du Canal Saint-Martin, 75010 Paris",
+      "coords": [
+        2.3646,
+        48.8717
+      ],
+      "price": "~8-14 €",
+      "practical": "Viandes grillées & pain à la mélasse de grenade · Parfait à emporter au bord du canal",
+      "description": "Comptoir street-food halal très apprécié près du Canal Saint-Martin.",
+      "tags": [
+        "halal",
+        "sandwich",
+        "street food",
+        "canal saint-martin",
+        "paris 10"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@sexyfood.paris/photo/7708875491029028128",
+      "mustDo": false,
+      "hours": "11:30-22:30"
+    },
+    {
+      "id": "paris-smoked-meat-bastille",
+      "city": "paris",
+      "name": "The Smoked Meat (Bastille · Pastrami Halal)",
+      "localName": "Bastille, Paris 11e",
+      "type": "Pastrami Fumé Halal (Style NY)",
+      "category": "halal",
+      "neighborhood": "Bastille (Paris 11e)",
+      "address": "Quartier Bastille, 75011 Paris",
+      "coords": [
+        2.3712,
+        48.8536
+      ],
+      "price": "~12-16 €",
+      "practical": "Pastrami fumé maison 100 % halal façon deli new-yorkais",
+      "description": "Sandwichs au pastrami fumé fondant dignes de New York, en version 100 % halal à Bastille.",
+      "tags": [
+        "halal",
+        "pastrami",
+        "sandwich",
+        "bastille",
+        "paris 11"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@sexyfood.paris/photo/7708875491029028128",
+      "mustDo": false,
+      "hours": "11:30-22:30"
+    },
+    {
+      "id": "paris-smoked-meat-convention",
+      "city": "paris",
+      "name": "The Smoked Meat (Convention · Paris 15)",
+      "localName": "Convention, Paris 15e",
+      "type": "Pastrami Fumé Halal (Style NY)",
+      "category": "halal",
+      "neighborhood": "Convention (Paris 15e)",
+      "address": "Quartier Convention, 75015 Paris",
+      "coords": [
+        2.2966,
+        48.8376
+      ],
+      "price": "~12-16 €",
+      "practical": "Pastrami fumé maison 100 % halal dans le 15e arrondissement",
+      "description": "L'adresse rive gauche de The Smoked Meat pour un pastrami halal généreux à emporter ou sur place.",
+      "tags": [
+        "halal",
+        "pastrami",
+        "sandwich",
+        "convention",
+        "paris 15"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@sexyfood.paris/photo/7708875491029028128",
+      "mustDo": false,
+      "hours": "11:30-22:30"
+    },
+    {
+      "id": "paris-urfa-durum",
+      "city": "paris",
+      "name": "Urfa Dürüm (Kurde / Feu de bois)",
+      "localName": "58 Rue du Faubourg Saint-Denis, Paris 10e",
+      "type": "Dürüm Kurde Halal au Feu de Bois",
+      "category": "halal",
+      "neighborhood": "Strasbourg Saint-Denis / Château d'Eau (Paris 10e)",
+      "address": "58 Rue du Faubourg Saint-Denis, 75010 Paris",
+      "coords": [
+        2.3547,
+        48.8726
+      ],
+      "price": "~8-12 € (Lahmacun dès 3,50 € dans le quartier)",
+      "practical": "Galettes cuites minute au feu de bois · Brochettes d'agneau ou poulet marinées au charbon",
+      "description": "Institution de la street-food kurde à Paris : dürüms au feu de bois et pain maison ultra frais.",
+      "tags": [
+        "halal",
+        "kurde",
+        "turc",
+        "sandwich",
+        "pas cher",
+        "paris 10"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@sexyfood.paris/photo/7714035228674673953",
+      "mustDo": false,
+      "hours": "11:30-22:30 (fermé dim)"
+    },
+    {
+      "id": "paris-la-croisiere-yousra",
+      "city": "paris",
+      "name": "La Croisière : Chez Yousra (Tunisien Halal)",
+      "localName": "2 Rue de Marivaux, Paris 2e",
+      "type": "Restaurant Tunisien Halal",
+      "category": "halal",
+      "neighborhood": "Opéra-Comique / Richelieu-Drouot (Paris 2e)",
+      "address": "2 Rue de Marivaux, 75002 Paris",
+      "coords": [
+        2.3374,
+        48.8707
+      ],
+      "price": "~14-24 €",
+      "practical": "100 % Halal · Spécialités tunisiennes maison en plein centre de Paris",
+      "description": "Cuisine tunisienne généreuse et authentique à deux pas de l'Opéra-Comique.",
+      "tags": [
+        "halal",
+        "tunisien",
+        "opéra",
+        "paris 2"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@lavie2eren/video/7715787334792318241",
+      "mustDo": false,
+      "hours": "11:30-22:30"
+    },
+    {
+      "id": "paris-hando-champs",
+      "city": "paris",
+      "name": "Hando Champs-Élysées (Handrolls Japonais)",
+      "localName": "Champs-Élysées, Paris 8e",
+      "type": "Bar à Handrolls Japonais",
+      "category": "food",
+      "neighborhood": "Champs-Élysées (Paris 8e)",
+      "address": "Quartier Champs-Élysées, 75008 Paris",
+      "coords": [
+        2.3065,
+        48.8704
+      ],
+      "price": "~22-38 €",
+      "practical": "Algue nori ultra croustillante, poisson cru préparé minute au comptoir",
+      "description": "Bar à handrolls japonais au design épuré près des Champs-Élysées.",
+      "tags": [
+        "japonais",
+        "sushi",
+        "handroll",
+        "poisson",
+        "paris 8"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@punktapp/video/7705110031636729120",
+      "mustDo": false,
+      "hours": "12:00-14:30 / 19:00-22:30"
+    },
+    {
+      "id": "paris-honest-greens",
+      "city": "paris",
+      "name": "Honest Greens (La Défense)",
+      "localName": "Westfield Les 4 Temps, La Défense",
+      "type": "Healthy & Laptop Friendly",
+      "category": "food",
+      "neighborhood": "La Défense (92800)",
+      "address": "La Défense, 92800 Puteaux",
+      "coords": [
+        2.2381,
+        48.8907
+      ],
+      "price": "~14-22 €",
+      "practical": "Ouvert fin 2026 · Grand espace laptop friendly · Plats frais faits sur place & à emporter",
+      "description": "La célèbre enseigne healthy venue de Londres et Madrid enfin à La Défense, idéale pour déjeuner ou bosser.",
+      "tags": [
+        "healthy",
+        "végétarien",
+        "laptop",
+        "la défense"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@minitessy_/video/7709855746346716448",
+      "mustDo": false,
+      "hours": "08:30-22:30"
+    },
+    {
+      "id": "paris-nuage-cafe",
+      "city": "paris",
+      "name": "Nuage Café (Café Coworking)",
+      "localName": "14 Rue des Carmes, Paris 5e",
+      "type": "Café Coworking (8 €/h café à volonté)",
+      "category": "cafe",
+      "neighborhood": "Maubert-Mutualité (Paris 5e)",
+      "address": "14 Rue des Carmes, 75005 Paris",
+      "coords": [
+        2.3489,
+        48.8495
+      ],
+      "price": "8 €/heure (boissons & café à volonté)",
+      "practical": "Prises partout, Wi-Fi rapide, atmosphère calme pour travailler sans pression",
+      "description": "Café coworking lumineux dans le 5e où l'on paie à l'heure avec café et boissons chaudes à volonté.",
+      "tags": [
+        "café",
+        "coworking",
+        "wifi",
+        "télétravail",
+        "paris 5"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@corner.paris/photo/7709613603392982304",
+      "mustDo": false,
+      "hours": "09:00-20:00"
+    },
+    {
+      "id": "paris-saint-pearl",
+      "city": "paris",
+      "name": "Saint Pearl (Coffee Shop & Brunch)",
+      "localName": "38 Rue des Saints-Pères, Paris 7e",
+      "type": "Coffee Shop & Brunch",
+      "category": "cafe",
+      "neighborhood": "Saint-Germain-des-Prés (Paris 7e)",
+      "address": "38 Rue des Saints-Pères, 75007 Paris",
+      "coords": [
+        2.3302,
+        48.8555
+      ],
+      "price": "~6-20 €",
+      "practical": "Café de spécialité, pâtisseries & coin agréable pour travailler",
+      "description": "Coffee shop chaleureux de Saint-Germain-des-Prés pour un bon latte ou un brunch.",
+      "tags": [
+        "café",
+        "brunch",
+        "wifi",
+        "saint-germain",
+        "paris 7"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@corner.paris/photo/7709613603392982304",
+      "mustDo": false,
+      "hours": "08:30-18:30"
+    },
+    {
+      "id": "paris-naya-champs",
+      "city": "paris",
+      "name": "Naya Champs-Élysées (Brunch 100 % Halal)",
+      "localName": "8 Rue des Acacias, Paris 17e",
+      "type": "Brunch & Coffee Shop 100 % Halal",
+      "category": "halal",
+      "neighborhood": "Arc de Triomphe / Argentine (Paris 17e)",
+      "address": "8 Rue des Acacias, 75017 Paris",
+      "coords": [
+        2.2929,
+        48.8763
+      ],
+      "price": "~14-24 € (Boissons dès 3,50 €)",
+      "practical": "100 % Halal · Grande salle idéale en groupe · Oeufs Bénédicte, French Toasts, pancakes, matcha",
+      "description": "Grand spot de brunch 100 % halal à deux pas de l'Arc de Triomphe, sucré et salé préparés minute.",
+      "tags": [
+        "halal",
+        "brunch",
+        "café",
+        "pancakes",
+        "matcha",
+        "paris 17"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@paris.guide.fr/photo/7707728292614327584",
+      "mustDo": false,
+      "hours": "10:00-18:00"
+    },
+    {
+      "id": "paris-cult",
+      "city": "paris",
+      "name": "Cult Paris (Brunch & Chicken Sandwich Halal)",
+      "localName": "13 Rue La Fayette, Paris 9e",
+      "type": "Coffee Shop & Brunch Halal",
+      "category": "halal",
+      "neighborhood": "Opéra / Chaussée d'Antin (Paris 9e)",
+      "address": "13 Rue La Fayette, 75009 Paris",
+      "coords": [
+        2.3347,
+        48.8742
+      ],
+      "price": "~14-22 €",
+      "practical": "À tester absolument : le Cult Chicken Sandwich sauce mayo truffe · Très bon brunch halal",
+      "description": "Coffee shop branché du 9e validé 10/10 pour son chicken sandwich à la truffe et son brunch.",
+      "tags": [
+        "halal",
+        "brunch",
+        "café",
+        "sandwich",
+        "opéra",
+        "paris 9"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@nmreats/video/7706970168181656854",
+      "mustDo": false,
+      "hours": "08:30-18:00"
+    },
+    {
+      "id": "paris-brasserie-nesle",
+      "city": "paris",
+      "name": "Brasserie Le Nesle (Burger Halal)",
+      "localName": "22 Rue Dauphine, Paris 6e",
+      "type": "Brasserie & Smash Burger Halal",
+      "category": "halal",
+      "neighborhood": "Odéon / Pont Neuf (Paris 6e)",
+      "address": "22 Rue Dauphine, 75006 Paris",
+      "coords": [
+        2.3401,
+        48.8558
+      ],
+      "price": "~18-30 €",
+      "practical": "Réservation fortement conseillée · Célèbre pour son smash burger nappé de sauce aux champignons",
+      "description": "Brasserie parisienne halal très prisée à Saint-Germain, culte pour son burger sauce champignons.",
+      "tags": [
+        "halal",
+        "burger",
+        "brasserie",
+        "odéon",
+        "paris 6"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@nmreats/video/7708076452377414934",
+      "mustDo": true,
+      "hours": "12:00-23:00"
+    },
+    {
+      "id": "paris-rocheman",
+      "city": "paris",
+      "name": "Rocheman (Charcuterie Fine 100 % Halal)",
+      "localName": "37 Rue Saint-Maur, Paris 11e",
+      "type": "Épicerie Fine & Charcuterie Halal",
+      "category": "halal",
+      "neighborhood": "Saint-Maur / Voltaire (Paris 11e)",
+      "address": "37 Rue Saint-Maur, 75011 Paris",
+      "coords": [
+        2.3812,
+        48.8606
+      ],
+      "price": "~12-25 €",
+      "practical": "100 % Halal · Charcuteries artisanales découpées minute & planches gourmandes",
+      "description": "La référence parisienne de la charcuterie fine et traiteur 100 % halal dans le 11e arrondissement.",
+      "tags": [
+        "halal",
+        "charcuterie",
+        "épicerie fine",
+        "paris 11"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@rocheman.paris/video/7707658715251363104",
+      "mustDo": false,
+      "hours": "10:30-20:30"
+    },
+    {
+      "id": "paris-isshin-ramen-neuilly",
+      "city": "paris",
+      "name": "Isshin Ramen (Neuilly · Options Halal)",
+      "localName": "207 Av. Charles de Gaulle, Neuilly",
+      "type": "Ramen Japonais (Options Halal)",
+      "category": "halal",
+      "neighborhood": "Neuilly-sur-Seine (92200)",
+      "address": "207 Avenue Charles de Gaulle, 92200 Neuilly-sur-Seine",
+      "coords": [
+        2.2571,
+        48.8857
+      ],
+      "price": "~15-24 €",
+      "practical": "Ramens riches, gyozas et desserts japonais avec options halal · Métro Pont de Neuilly (L1)",
+      "description": "Adresse japonaise réputée à Neuilly proposant des ramens savoureux et des options halal.",
+      "tags": [
+        "halal",
+        "japonais",
+        "ramen",
+        "gyoza",
+        "neuilly"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@gnssaar/video/7705132987649641760",
+      "mustDo": false,
+      "hours": "12:00-14:30 / 18:45-22:30"
+    },
+    {
+      "id": "paris-too-restaurant",
+      "city": "paris",
+      "name": "TOO Restaurant & TOO TacTac Skybar",
+      "localName": "65 Rue Bruneseau, Paris 13e (Tours Duo)",
+      "type": "Restaurant & Rooftop Panoramique",
+      "category": "sight",
+      "neighborhood": "Tours Duo / Avenue de France (Paris 13e)",
+      "address": "65 Rue Bruneseau, 75013 Paris",
+      "coords": [
+        2.3822,
+        48.8266
+      ],
+      "price": "~40-75 € (Skybar dès 16 €)",
+      "practical": "Vue vertigineuse à 120 m au-dessus de tout Paris & de la Seine · Réservation indispensable",
+      "description": "L'un des plus hauts restaurants et rooftops panoramiques de Paris, perché au sommet des Tours Duo.",
+      "tags": [
+        "rooftop",
+        "vue",
+        "restaurant",
+        "paris 13",
+        "date"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@toohotelparis/video/7698420886407286048",
+      "mustDo": false,
+      "hours": "12:00-14:30 / 18:00-00:30"
+    },
+    {
+      "id": "paris-bonnie-rooftop",
+      "city": "paris",
+      "name": "Bonnie (Rooftop Tour Morland)",
+      "localName": "10 Rue Agrippa d'Aubigné, Paris 4e",
+      "type": "Restaurant & Rooftop Panoramique",
+      "category": "sight",
+      "neighborhood": "Sully-Morland / Bastille (Paris 4e)",
+      "address": "10 Rue Agrippa d'Aubigné, 75004 Paris",
+      "coords": [
+        2.3627,
+        48.8498
+      ],
+      "price": "~45-80 €",
+      "practical": "Vue 360° sur la Seine, l'Île Saint-Louis et la Tour Eiffel · 15e/16e étages",
+      "description": "Rooftop spectaculaire au plafond miroir surplombant la Seine et les monuments de Paris.",
+      "tags": [
+        "rooftop",
+        "vue",
+        "paris 4"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@toitoi_montoit/photo/7696582949780737313",
+      "mustDo": false,
+      "hours": "12:00-01:30"
+    },
+    {
+      "id": "paris-windo-skybar",
+      "city": "paris",
+      "name": "Windo Skybar (Hyatt Étoile · 34e étage)",
+      "localName": "3 Place du Général Koenig, Paris 17e",
+      "type": "Skybar Panoramique",
+      "category": "sight",
+      "neighborhood": "Porte Maillot (Paris 17e)",
+      "address": "3 Place du Général Koenig, 75017 Paris",
+      "coords": [
+        2.2842,
+        48.8806
+      ],
+      "price": "~18-26 €",
+      "practical": "34e étage avec vue directe sur la Tour Eiffel et La Défense",
+      "description": "Bar panoramique vertigineux perché au 34e étage face à la Tour Eiffel.",
+      "tags": [
+        "rooftop",
+        "vue",
+        "tour eiffel",
+        "paris 17"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@toitoi_montoit/photo/7696582949780737313",
+      "mustDo": false,
+      "hours": "17:00-00:30"
+    },
+    {
+      "id": "paris-muku",
+      "city": "paris",
+      "name": "Muku (Izakaya Japonais)",
+      "localName": "8 Rue Suger, Paris 6e",
+      "type": "Izakaya Japonais Intimiste",
+      "category": "food",
+      "neighborhood": "Saint-Michel (Paris 6e)",
+      "address": "8 Rue Suger, 75006 Paris",
+      "coords": [
+        2.3426,
+        48.8531
+      ],
+      "price": "~30-50 €",
+      "practical": "Cave voûtée en pierres apparentes · Chef Ryota Suzuki · Comptoir en bois intimiste",
+      "description": "Izakaya japonais discret et plein de caractère dans une ancienne cave à deux pas de Saint-Michel.",
+      "tags": [
+        "japonais",
+        "izakaya",
+        "saint-michel",
+        "paris 6"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@parisfoodguide/photo/7701740311130819873",
+      "mustDo": false,
+      "hours": "18:30-22:30 (fermé dim/lun)"
+    },
+    {
+      "id": "paris-mori-yoshida",
+      "city": "paris",
+      "name": "Mori Yoshida (Pâtisserie Franco-Japonaise)",
+      "localName": "65 Av. de Breteuil, Paris 7e",
+      "type": "Pâtisserie d'Exception",
+      "category": "cafe",
+      "neighborhood": "Breteuil / Invalides (Paris 7e)",
+      "address": "65 Avenue de Breteuil, 75007 Paris",
+      "coords": [
+        2.3121,
+        48.8473
+      ],
+      "price": "~6-9 € la pâtisserie",
+      "practical": "Célèbre pour son fraisier japonais ultra léger et son flan · Validé Gault&Millau",
+      "description": "L'une des meilleures pâtisseries de Paris mêlant tradition française et précision japonaise.",
+      "tags": [
+        "pâtisserie",
+        "japonais",
+        "fraisier",
+        "café",
+        "paris 7"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@gaultetmillaufr/video/7514599796758383894",
+      "mustDo": false,
+      "hours": "10:00-19:15 (fermé lun/mar)"
+    },
+    {
+      "id": "paris-best-bread-boba",
+      "city": "paris",
+      "name": "Best Bread Boba (Shokupan Japonais)",
+      "localName": "14 Rue Civiale, Paris 10e",
+      "type": "Boulangerie Japonaise & Matcha",
+      "category": "cafe",
+      "neighborhood": "Belleville / Goncourt (Paris 10e)",
+      "address": "14 Rue Civiale, 75010 Paris",
+      "coords": [
+        2.3752,
+        48.8716
+      ],
+      "price": "~5-12 €",
+      "practical": "Shokupan (pain de mie japonais ultra moelleux) et shio pan + matcha & boba",
+      "description": "Café-boulangerie spécialisé dans le shokupan japonais à la farine d'Hokkaido près de Belleville.",
+      "tags": [
+        "café",
+        "boulangerie",
+        "shokupan",
+        "japonais",
+        "matcha",
+        "paris 10"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@womogr/video/7681998437096623392",
+      "mustDo": false,
+      "hours": "10:30-19:30"
+    },
+    {
+      "id": "paris-grande-kuna",
+      "city": "paris",
+      "name": "Grandé Kuna (Naan Raclette & Bowls Halal)",
+      "localName": "39 Rue Jean-Baptiste Pigalle, Paris 9e",
+      "type": "Street Food Indienne Halal",
+      "category": "halal",
+      "neighborhood": "Pigalle / Saint-Georges (Paris 9e)",
+      "address": "39 Rue Jean-Baptiste Pigalle, 75009 Paris",
+      "coords": [
+        2.3347,
+        48.8797
+      ],
+      "price": "~11-16 €",
+      "practical": "Noté 9/10 · Naan boeuf effiloché raclette, naan tikka et bowls tikka",
+      "description": "Street-food indienne revisitée très gourmande à Pigalle, connue pour ses naans garnis généreux.",
+      "tags": [
+        "halal",
+        "indien",
+        "naan",
+        "street food",
+        "pigalle",
+        "paris 9"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@theworld_travelerr/photo/7569185240829414678",
+      "mustDo": false,
+      "hours": "11:45-22:30"
+    },
+    {
+      "id": "paris-le-baba-montgeron",
+      "city": "paris",
+      "name": "Le Baba (Boucherie & Resto Halal Achahada)",
+      "localName": "ZAC Maurice Garin, 91230 Montgeron",
+      "type": "Steakhouse & Boucherie 100 % Halal",
+      "category": "halal",
+      "neighborhood": "Montgeron (91230 · Essonne)",
+      "address": "ZAC Maurice Garin, 91230 Montgeron",
+      "coords": [
+        2.4631,
+        48.7024
+      ],
+      "price": "~22-45 €",
+      "practical": "Certifié Achahada · +60 viandes au choix façon boucher · Accompagnements à volonté · Grande salle",
+      "description": "Concept boucherie-restaurant 100 % halal Achahada en Essonne où vous choisissez votre pièce de viande préparée minute.",
+      "tags": [
+        "halal",
+        "viande",
+        "steakhouse",
+        "achahada",
+        "montgeron",
+        "91"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@restaurant_lebaba/video/7700565451801185569",
+      "mustDo": false,
+      "hours": "12:00-14:30 / 19:00-23:00"
+    },
+    {
+      "id": "paris-jjin-bbq",
+      "city": "paris",
+      "name": "JJIN (BBQ Coréen Halal)",
+      "localName": "35 Rue de la Gaîté, Paris 14e",
+      "type": "Barbecue Coréen 100 % Halal",
+      "category": "halal",
+      "neighborhood": "Montparnasse / Gaîté (Paris 14e)",
+      "address": "35 Rue de la Gaîté, 75014 Paris",
+      "coords": [
+        2.3238,
+        48.8399
+      ],
+      "price": "~20-35 € (Entrées dès 9 €)",
+      "practical": "Boeuf & poulet halal premium · Accompagnements & légumes à volonté · Très copieux",
+      "description": "Excellent barbecue coréen halal à Montparnasse avec viandes premium et banchan à volonté.",
+      "tags": [
+        "halal",
+        "coréen",
+        "bbq",
+        "montparnasse",
+        "paris 14"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@nessoooou/video/7700313517676596513",
+      "mustDo": true,
+      "hours": "12:00-14:30 / 19:00-23:00"
+    },
+    {
+      "id": "paris-kok-ping",
+      "city": "paris",
+      "name": "Kok Ping (Thaï & Asiatique Halal)",
+      "localName": "4 Rue Balzac, Paris 8e",
+      "type": "Thaï & Asiatique Certifié Halal",
+      "category": "halal",
+      "neighborhood": "Champs-Élysées / George V (Paris 8e)",
+      "address": "4 Rue Balzac, 75008 Paris",
+      "coords": [
+        2.2995,
+        48.8732
+      ],
+      "price": "~22-38 €",
+      "practical": "Certifié Halal · Cadre chic à deux pas des Champs-Élysées",
+      "description": "Pépite thaïlandaise et asiatique élégante et certifiée halal près des Champs-Élysées.",
+      "tags": [
+        "halal",
+        "thaï",
+        "asiatique",
+        "chic",
+        "champs-élysées",
+        "paris 8"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@theworldofnia/video/7696817682980572448",
+      "mustDo": false,
+      "hours": "12:00-14:30 / 19:00-22:30"
+    },
+    {
+      "id": "paris-kome-kome",
+      "city": "paris",
+      "name": "Komé Komé (Onigiri Japonais Halal)",
+      "localName": "43 Rue de Caumartin, Paris 9e",
+      "type": "Onigiri & Inari Japonais Halal",
+      "category": "halal",
+      "neighborhood": "Opéra / Saint-Lazare (Paris 9e)",
+      "address": "43 Rue de Caumartin, 75009 Paris",
+      "coords": [
+        2.3282,
+        48.8726
+      ],
+      "price": "~10-16 €",
+      "practical": "Viandes halal · Onigiris et inari sushis artisanaux préparés minute",
+      "description": "Comptoir japonais halal dans le 9e spécialisé dans les onigiris artisanaux et inari sushis.",
+      "tags": [
+        "halal",
+        "japonais",
+        "onigiri",
+        "pas cher",
+        "opéra",
+        "paris 9"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@ririne.bakery/video/7696650959295876384",
+      "mustDo": false,
+      "hours": "11:30-21:00"
+    },
+    {
+      "id": "paris-crazy-for-momo",
+      "city": "paris",
+      "name": "Crazy for Momo",
+      "localName": "91 Rue Marguerite de Rochechouart, Paris 9e",
+      "type": "Momos Tibétains / Népalais",
+      "category": "food",
+      "neighborhood": "Anvers / Rochechouart (Paris 9e)",
+      "address": "91 Rue Marguerite de Rochechouart, 75009 Paris",
+      "coords": [
+        2.3455,
+        48.8825
+      ],
+      "price": "~12-18 €",
+      "practical": "Raviolis vapeur et grillés tibétains/népalais faits maison · Options végé",
+      "description": "Petite adresse chaleureuse du 9e dédiée aux momos maison vapeur et grillés.",
+      "tags": [
+        "momos",
+        "raviolis",
+        "végétarien",
+        "paris 9"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@feyfey213/video/7685057520754232608",
+      "mustDo": false,
+      "hours": "12:00-14:30 / 18:30-22:30"
+    },
+    {
+      "id": "paris-shu-da-xia",
+      "city": "paris",
+      "name": "Shu Da Xia Hotpot (Fondue Sichuan Halal)",
+      "localName": "9 Rue Saint-Sabin, Paris 11e",
+      "type": "Fondue Chinoise Sichuan (Viandes Halal)",
+      "category": "halal",
+      "neighborhood": "Bastille (Paris 11e)",
+      "address": "9 Rue Saint-Sabin, 75011 Paris",
+      "coords": [
+        2.3702,
+        48.8548
+      ],
+      "price": "~19-35 € (Menu midi 18,90 €)",
+      "practical": "Viandes certifiées halal (poulet, boeuf, agneau) + options végé · Décor palais chinois immersif + tenues traditionnelles photo · Bar à sauces à volonté",
+      "description": "Célèbre chaîne de hotpot du Sichuan dans un décor spectaculaire de palais impérial à Bastille, avec viandes halal.",
+      "tags": [
+        "halal",
+        "hotpot",
+        "fondue",
+        "chinois",
+        "sichuan",
+        "bastille",
+        "paris 11"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@imperatricewu/video/7681704958982393120",
+      "mustDo": true,
+      "hours": "12:00-15:00 / 18:00-23:00"
+    },
+    {
+      "id": "paris-pizza-uskudar",
+      "city": "paris",
+      "name": "Pizza Uskudar (Pide Turque Halal)",
+      "localName": "18 Rue de l'Échiquier, Paris 10e",
+      "type": "Pide & Pizza Turque Halal",
+      "category": "halal",
+      "neighborhood": "Strasbourg Saint-Denis (Paris 10e)",
+      "address": "18 Rue de l'Échiquier, 75010 Paris",
+      "coords": [
+        2.3526,
+        48.8712
+      ],
+      "price": "~11-13 €",
+      "practical": "100 % Halal · Excellent rapport qualité/prix (11-13 €)",
+      "description": "Pides et pizzas turques cuites minute, croustillantes et ultra abordables dans le 10e.",
+      "tags": [
+        "halal",
+        "turc",
+        "pizza",
+        "pide",
+        "pas cher",
+        "paris 10"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@lavie2eren/video/7696556466056023329",
+      "mustDo": false,
+      "hours": "11:30-23:00"
+    },
+    {
+      "id": "paris-milano-pizzeria",
+      "city": "paris",
+      "name": "Milano Pizzeria (Italien 100 % Halal)",
+      "localName": "24 Rue Blondel, Paris 2e",
+      "type": "Restaurant Italien 100 % Halal",
+      "category": "halal",
+      "neighborhood": "Strasbourg Saint-Denis (Paris 2e)",
+      "address": "24 Rue Blondel, 75002 Paris",
+      "coords": [
+        2.3536,
+        48.8689
+      ],
+      "price": "~14-24 €",
+      "practical": "Cuisine italienne 100 % halal : pizzas, pâtes et tiramisu en plein Paris 2e",
+      "description": "Restaurant italien 100 % halal au coeur du 2e arrondissement.",
+      "tags": [
+        "halal",
+        "italien",
+        "pizza",
+        "pâtes",
+        "paris 2"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@tapedanslplat/video/7695094022083251488",
+      "mustDo": false,
+      "hours": "12:00-14:30 / 19:00-23:00"
+    },
+    {
+      "id": "paris-mi-yuk",
+      "city": "paris",
+      "name": "Mi Yuk (BBQ Coréen Halal · Madeleine)",
+      "localName": "27 Rue Cambacérès, Paris 8e",
+      "type": "Barbecue Coréen Halal",
+      "category": "halal",
+      "neighborhood": "Madeleine / Miromesnil (Paris 8e)",
+      "address": "27 Rue Cambacérès, 75008 Paris",
+      "coords": [
+        2.3177,
+        48.8726
+      ],
+      "price": "~12-20 €",
+      "practical": "Halal · À deux pas de la place de la Madeleine · Prix très doux pour le 8e",
+      "description": "Barbecue coréen halal accessible et savoureux tout près de la Madeleine.",
+      "tags": [
+        "halal",
+        "coréen",
+        "bbq",
+        "madeleine",
+        "paris 8"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@resto.halal/video/7695708278847819041",
+      "mustDo": false,
+      "hours": "12:00-14:30 / 19:00-22:30"
+    },
+    {
+      "id": "paris-chez-baya",
+      "city": "paris",
+      "name": "Chez Baya (Tunisien Halal)",
+      "localName": "156 Rue Oberkampf, Paris 11e",
+      "type": "Restaurant Tunisien Halal",
+      "category": "halal",
+      "neighborhood": "Oberkampf / Ménilmontant (Paris 11e)",
+      "address": "156 Rue Oberkampf, 75011 Paris",
+      "coords": [
+        2.3822,
+        48.8664
+      ],
+      "price": "~12-20 €",
+      "practical": "Spécialités tunisiennes maison & sandwichs généreux rue Oberkampf",
+      "description": "Adresse tunisienne conviviale et généreuse rue Oberkampf.",
+      "tags": [
+        "halal",
+        "tunisien",
+        "oberkampf",
+        "paris 11"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@chezbaya/video/7694706452761546016",
+      "mustDo": false,
+      "hours": "11:30-23:00"
+    },
+    {
+      "id": "paris-ismail-rivoli",
+      "city": "paris",
+      "name": "Ismaïl (Fusion Indienne & Libanaise)",
+      "localName": "Rivoli (1er) · Saint-Georges & Trudaine (9e)",
+      "type": "Fusion Indienne & Libanaise",
+      "category": "food",
+      "neighborhood": "Rivoli (1er) & Saint-Georges (9e)",
+      "address": "Rue de Rivoli (Paris 1er) & Rue Saint-Georges (Paris 9e)",
+      "coords": [
+        2.3372,
+        48.8768
+      ],
+      "price": "~18-30 €",
+      "practical": "3 adresses à Paris : Saint-Georges (brunch), Trudaine (9e) et Rivoli (1er)",
+      "description": "Mariage super réussi entre cuisine libanaise et indienne, aussi réputé pour son brunch dans le 9e.",
+      "tags": [
+        "libanais",
+        "indien",
+        "brunch",
+        "paris 9",
+        "rivoli"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@hunterfood.fr/video/7694008083131026720",
+      "mustDo": false,
+      "hours": "12:00-14:30 / 19:00-22:30"
+    },
+    {
+      "id": "paris-maison-olivine",
+      "city": "paris",
+      "name": "Maison Olivine (Tunisien & Méditerranéen)",
+      "localName": "42 Rue Jean Jaurès, 92800 Puteaux",
+      "type": "Cuisine Tunisienne & Méditerranéenne",
+      "category": "halal",
+      "neighborhood": "Puteaux / La Défense (92800)",
+      "address": "42 Rue Jean Jaurès, 92800 Puteaux",
+      "coords": [
+        2.2389,
+        48.8842
+      ],
+      "price": "~16-28 €",
+      "practical": "Ouvert tous les jours en continu de 12h à 22h30 · Proche La Défense",
+      "description": "Cuisine tunisienne et méditerranéenne raffinée et chaleureuse entre Tunis et Paris, à Puteaux.",
+      "tags": [
+        "halal",
+        "tunisien",
+        "méditerranéen",
+        "puteaux",
+        "la défense"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@maison.olivine/video/7682736395315662113",
+      "mustDo": false,
+      "hours": "12:00-22:30"
+    },
+    {
+      "id": "paris-famille-georgienne",
+      "city": "paris",
+      "name": "Famille Géorgienne (+ Karaoké)",
+      "localName": "25 Bd de Bonne Nouvelle, Paris 2e",
+      "type": "Restaurant Géorgien Authentique",
+      "category": "food",
+      "neighborhood": "Bonne Nouvelle / Grands Boulevards (Paris 2e)",
+      "address": "25 Boulevard de Bonne Nouvelle, 75002 Paris",
+      "coords": [
+        2.3504,
+        48.8703
+      ],
+      "price": "~16-23 € (Formule midi 20 €)",
+      "practical": "3 étages de déco géorgienne traditionnelle + karaoké au sous-sol · Options végétariennes (khachapuri)",
+      "description": "Pépite géorgienne 100 % maison sur 3 étages avec khachapuris fondants et ambiance festive.",
+      "tags": [
+        "géorgien",
+        "végétarien",
+        "karaoké",
+        "bonne nouvelle",
+        "paris 2"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@paname_in_my_belly/video/7648189912990190880",
+      "mustDo": false,
+      "hours": "12:00-15:00 / 18:30-23:00"
+    },
+    {
+      "id": "paris-katsu-katsu",
+      "city": "paris",
+      "name": "Katsu Katsu (Japonais Halal · Opéra)",
+      "localName": "25 Rue Saint-Augustin, Paris 2e",
+      "type": "Katsu & Curry Japonais Halal",
+      "category": "halal",
+      "neighborhood": "Opéra / Pyramides (Paris 2e)",
+      "address": "25 Rue Saint-Augustin, 75002 Paris",
+      "coords": [
+        2.3342,
+        48.8689
+      ],
+      "price": "~15-24 €",
+      "practical": "100 % Halal · Spécialiste du katsu croustillant et curry japonais près de la rue Sainte-Anne",
+      "description": "Adresse japonaise halal réputée près d'Opéra pour ses katsu dorés et currys japonais.",
+      "tags": [
+        "halal",
+        "japonais",
+        "katsu",
+        "curry",
+        "opéra",
+        "paris 2"
+      ],
+      "day": null,
+      "tiktokUrl": "https://www.tiktok.com/@katsukatsu.paris/video/7679129552332803360",
+      "mustDo": false,
+      "hours": "12:00-14:30 / 19:00-22:30"
     }
   ]
 }
