@@ -1998,7 +1998,7 @@
     {
       "id": "shanghai-science-museum",
       "city": "shanghai",
-      "name": "Shanghai Science & Technology Museum",
+      "name": "Shanghai Science & Tech Museum (Cinéma Dôme 8K)",
       "localName": "上海科技馆",
       "type": "Musée",
       "category": "park",
@@ -2008,18 +2008,18 @@
         121.5425,
         31.2192
       ],
-      "description": "Grand musée interactif des sciences, juste à côté du Fake Market AP Plaza (#42). Ne pas manquer la salle cinéma dôme 8K !",
+      "description": "Rouvert après sa grande rénovation : 10 galeries high-tech + le fameux cinéma Dôme 8K / écran géant au niveau B1 (expérience immersive 3D/dôme virale sur TikTok).",
       "tags": [
         "musée",
         "sciences",
         "intérieur"
       ],
       "day": null,
-      "tiktokUrl": "https://www.tiktok.com/@little.journey.tr3/photo/7694961522820304161",
-      "price": "45 ¥ (~6 €)",
-      "practical": "Mar-Dim 09h00-17h00 · Vérifier réouverture expo",
-      "mustDo": false,
-      "hours": "09:00-17:00"
+      "tiktokUrl": "https://www.tiktok.com/@wen.william/video/7717548547297643783",
+      "price": "Entrée ~45 ¥ (~6 €) · Cinéma Dôme 8K / IMAX en supplément (~30-45 ¥)",
+      "practical": "Métro Ligne 2 (Shanghai Science & Tech Museum, Sortie 7), juste au-dessus du Fake Market ! Réserver sur Trip.com (le plus simple en anglais) ou sur WeChat « 上海科技馆 » (ouverture 7 jours avant à 10h, passeport obligatoire). Le billet Dôme 8K (niveau B1) se prend à part (en ligne ou aux bornes B1 sur place).",
+      "mustDo": true,
+      "hours": "09:00-17:00 (fermé lun)"
     },
     {
       "id": "shanghai-ocean-aquarium",
