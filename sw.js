@@ -1,4 +1,4 @@
-const CACHE_NAME = 'travelapp-data-v20261219ai';
+const CACHE_NAME = 'travelapp-data-v20261219aj';
 const DATA_ASSETS = [
   './data/places.json',
   './data/zones.json',
